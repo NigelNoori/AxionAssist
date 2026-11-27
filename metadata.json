@@ -1,0 +1,6 @@
+{
+  "name": "Axoin Assist",
+  "description": "Next-generation digital agency engineering high-converting 3D websites, interactive parallax experiences, enterprise platforms, and custom autonomous AI agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
