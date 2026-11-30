@@ -1,0 +1,380 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { ArrowDown, ArrowRight, Bot, Boxes, LineChart, Sparkles, Zap } from "lucide-react";
+import { AxionMark } from "@/components/brand/AxionLogo";
+import { MagneticButton } from "@/components/marketing/MagneticButton";
+import { useMarketing } from "@/components/site/MarketingShell";
+import { useTheme } from "@/components/theme/ThemeProvider";
+import type { AxionSceneHandle } from "./axionScene";
+
+/* ------------------------------------------------------------------ */
+/* Chapter content                                                     */
+/* ------------------------------------------------------------------ */
+
+const CHAPTERS = [
+  {
+    key: "build",
+    index: "01",
+    kicker: "Build",
+    title: "Websites that feel alive.",
+    body: "Three.js scenes, scroll-driven storytelling and sub-second loads. Every interaction is engineered to hold attention and convert.",
+    tags: ["Three.js & WebGL", "Parallax storytelling", "99+ Lighthouse"],
+    icon: Boxes,
+    range: [0.14, 0.2, 0.36, 0.42] as const,
+  },
+  {
+    key: "automate",
+    index: "02",
+    kicker: "Automate",
+    title: "Agents that work while you sleep.",
+    body: "Custom AI agents on Claude, Gemini and GPT that qualify leads, answer from your knowledge base and ship code to GitHub — 24/7.",
+    tags: ["Multi-model", "RAG memory", "GitHub · CRM · Slack"],
+    icon: Bot,
+    range: [0.42, 0.48, 0.62, 0.68] as const,
+  },
+  {
+    key: "grow",
+    index: "03",
+    kicker: "Grow",
+    title: "Marketing that compounds.",
+    body: "AI-generated campaigns, content and analytics in one dashboard, so every launch keeps paying you back.",
+    tags: ["Campaign engine", "Content AI", "Live analytics"],
+    icon: LineChart,
+    range: [0.68, 0.74, 0.86, 0.91] as const,
+  },
+];
+
+const AGENT_LOG = [
+  "› agent.lead-qualifier  started",
+  "  ↳ reading CRM: 14 new leads",
+  "  ↳ scoring with claude-sonnet-5.5",
+  "  ↳ 3 high-intent · booking calls",
+  "  ↳ github: opened PR #128 (landing v2)",
+  "✓ run complete · 41s · 18 credits",
+];
+
+/* ------------------------------------------------------------------ */
+/* Helpers                                                             */
+/* ------------------------------------------------------------------ */
+
+function useChapterStyle(progress: MotionValue<number>, range: readonly [number, number, number, number]) {
+  const opacity = useTransform(progress, [...range], [0, 1, 1, 0]);
+  const y = useTransform(progress, [...range], [60, 0, 0, -60]);
+  const blur = useTransform(progress, [...range], [8, 0, 0, 8]);
+  const filter = useTransform(blur, (b) => `blur(${b}px)`);
+  return { opacity, y, filter };
+}
+
+function Chapter({ chapter, progress, align }: { chapter: (typeof CHAPTERS)[number]; progress: MotionValue<number>; align: "left" | "right" }) {
+  const style = useChapterStyle(progress, chapter.range);
+  const Icon = chapter.icon;
+  const logCount = useTransform(progress, [chapter.range[1], chapter.range[2]], [0, AGENT_LOG.length]);
+  const [visibleLines, setVisibleLines] = useState(0);
+  useMotionValueEvent(logCount, "change", (v) => setVisibleLines(Math.round(v)));
+
+  return (
+    <motion.div
+      style={style}
+      className={`pointer-events-none absolute inset-x-0 bottom-24 md:bottom-auto md:top-1/2 md:-translate-y-1/2 px-4 sm:px-6 lg:px-10 flex ${
+        align === "left" ? "justify-start" : "justify-end"
+      }`}
+    >
+      <div className="max-w-[1320px] w-full mx-auto flex" style={{ justifyContent: align === "left" ? "flex-start" : "flex-end" }}>
+        <div className="w-full md:max-w-md rounded-3xl border border-[#D5E1E3]/80 dark:border-[#22222C] bg-white/70 dark:bg-[#0B0B10]/60 backdrop-blur-xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(11,18,21,0.08)] dark:shadow-[0_0_60px_rgba(0,229,209,0.06)]">
+          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1]">
+            <span className="w-9 h-9 rounded-xl border border-[#008A7E]/30 dark:border-[#00E5D1]/30 bg-[#00E5D1]/10 flex items-center justify-center">
+              <Icon className="w-4 h-4" />
+            </span>
+            <span>
+              {chapter.index} / {chapter.kicker}
+            </span>
+          </div>
+          <h2 className="mt-4 md:mt-5 font-heading text-2xl sm:text-4xl font-semibold leading-[1.08] text-[#0B1215] dark:text-white">
+            {chapter.title}
+          </h2>
+          <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-zinc-300">{chapter.body}</p>
+
+          {chapter.key === "automate" && (
+            <div className="hidden sm:block mt-5 rounded-2xl bg-[#070709] border border-[#22222C] p-4 font-mono text-[12px] leading-[1.7] text-[#B8FFF8] min-h-[150px]">
+              {AGENT_LOG.slice(0, visibleLines).map((line) => (
+                <div key={line} className={line.startsWith("✓") ? "text-[#00E5D1]" : ""}>
+                  {line}
+                </div>
+              ))}
+              <span className="inline-block w-2 h-4 bg-[#00E5D1] align-middle animate-pulse" />
+            </div>
+          )}
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {chapter.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1.5 rounded-full border border-[#D5E1E3] dark:border-[#2A2A38] bg-[#F5F8F8]/80 dark:bg-[#111116]/80 font-mono text-[11px] text-slate-700 dark:text-zinc-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+/** Giant outlined words that slide past at a different depth (parallax). */
+function DepthWord({ word, progress, range, from, to }: { word: string; progress: MotionValue<number>; range: [number, number]; from: string; to: string }) {
+  const x = useTransform(progress, range, [from, to]);
+  const opacity = useTransform(progress, [range[0], range[0] + 0.05, range[1] - 0.05, range[1]], [0, 1, 1, 0]);
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ x, opacity, WebkitTextStroke: "1px currentColor" }}
+      className="absolute top-1/2 -translate-y-1/2 left-0 whitespace-nowrap font-heading font-bold uppercase leading-none text-[22vw] tracking-[-0.04em] text-transparent [color:rgba(0,138,126,0.16)] dark:[color:rgba(0,229,209,0.2)] select-none"
+    >
+      <span className="text-transparent" style={{ WebkitTextStroke: "1.5px currentColor" }}>
+        {word}
+      </span>
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+
+export function AxionHero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<AxionSceneHandle | null>(null);
+  const [webgl, setWebgl] = useState<"pending" | "on" | "off">("pending");
+  const reduceMotion = useReducedMotion();
+  const { theme } = useTheme();
+  const { openQuote, openAi } = useMarketing();
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
+
+  // Intro copy fades and lifts away as the story starts
+  const introOpacity = useTransform(progress, [0, 0.1, 0.15], [1, 1, 0]);
+  const introY = useTransform(progress, [0, 0.15], [0, -90]);
+  const introScale = useTransform(progress, [0, 0.15], [1, 0.96]);
+  const cueOpacity = useTransform(progress, [0, 0.05], [1, 0]);
+
+  // Finale CTA
+  const finaleOpacity = useTransform(progress, [0.9, 0.96], [0, 1]);
+  const finaleY = useTransform(progress, [0.9, 1], [50, 0]);
+  const finalePointer = useTransform(finaleOpacity, (o) => (o > 0.5 ? "auto" : "none"));
+
+  // Background glow follows the story
+  const glowScale = useTransform(progress, [0, 0.5, 1], [1, 1.6, 1.1]);
+  const glowX = useTransform(progress, [0, 0.3, 0.6, 1], ["-10%", "15%", "-15%", "0%"]);
+  const gridY = useTransform(progress, [0, 1], ["0%", "-30%"]);
+
+  // Chapter rail
+  const railHeight = useTransform(progress, [0, 1], ["0%", "100%"]);
+
+  // Fallback (no WebGL): animate the SVG mark with scroll
+  const fbRotate = useTransform(progress, [0, 0.5, 1], [0, 180, 360]);
+  const fbScale = useTransform(progress, [0, 0.4, 0.9, 1], [1, 1.25, 0.9, 1]);
+
+  // Mount the Three.js scene lazily (keeps three out of the first JS chunk)
+  useEffect(() => {
+    let disposed = false;
+    let handle: AxionSceneHandle | null = null;
+    let io: IntersectionObserver | null = null;
+    (async () => {
+      const mod = await import("./axionScene");
+      if (disposed || !canvasRef.current) return;
+      const support = mod.detectWebGL();
+      if (!support.ok) {
+        setWebgl("off");
+        return;
+      }
+      try {
+        const isSmall = window.matchMedia("(max-width: 768px)").matches;
+        handle = mod.createAxionScene(canvasRef.current, {
+          theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+          lowPower: support.software || isSmall,
+        });
+        sceneRef.current = handle;
+        handle.setProgress(scrollYProgress.get());
+        setWebgl("on");
+        // Pause rendering when the hero is off-screen
+        io = new IntersectionObserver(([entry]) => handle?.setActive(entry.isIntersecting), { threshold: 0 });
+        if (sectionRef.current) io.observe(sectionRef.current);
+      } catch {
+        setWebgl("off");
+      }
+    })();
+    return () => {
+      disposed = true;
+      io?.disconnect();
+      handle?.dispose();
+      sceneRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    sceneRef.current?.setTheme(theme);
+  }, [theme, webgl]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => sceneRef.current?.setProgress(v));
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = -((e.clientY / window.innerHeight) * 2 - 1);
+      sceneRef.current?.setPointer(x, y);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  /* Reduced motion: no pinned scroll story, just a calm static hero. */
+  if (reduceMotion) {
+    return (
+      <section id="hero" className="relative overflow-hidden bg-architectural-grid border-b border-[#D5E1E3] dark:border-[#22222C]/70">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-24 grid lg:grid-cols-2 gap-12 items-center">
+          <HeroIntro onQuote={() => openQuote()} onAi={() => openAi()} />
+          <div className="flex justify-center">
+            <AxionMark size={150} />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section ref={sectionRef} id="hero" aria-label="Axion Assist introduction" className="relative h-[420vh] md:h-[460vh]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden border-b border-[#D5E1E3] dark:border-[#22222C]/70">
+        {/* Layer 0 — parallax grid + glow (slowest) */}
+        <motion.div aria-hidden="true" style={{ y: gridY }} className="absolute inset-0 -bottom-1/3 bg-architectural-grid" />
+        <motion.div
+          aria-hidden="true"
+          style={{ scale: glowScale, x: glowX }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] amber-glow-radial"
+        />
+
+        {/* Layer 1 — giant depth words */}
+        <div className="absolute inset-0 overflow-hidden">
+          <DepthWord word="Build" progress={progress} range={[0.12, 0.44]} from="40%" to="-60%" />
+          <DepthWord word="Automate" progress={progress} range={[0.4, 0.7]} from="30%" to="-90%" />
+          <DepthWord word="Grow" progress={progress} range={[0.66, 0.93]} from="50%" to="-40%" />
+        </div>
+
+        {/* Layer 2 — the 3D logo */}
+        <div ref={canvasRef} aria-hidden="true" className="absolute inset-0" />
+        {webgl === "off" && (
+          <motion.div
+            aria-hidden="true"
+            style={{ rotateY: fbRotate, scale: fbScale }}
+            className="absolute inset-0 flex items-center justify-center [perspective:1200px]"
+          >
+            <AxionMark size={180} />
+          </motion.div>
+        )}
+        <div aria-hidden="true" className="absolute inset-0 noise-overlay pointer-events-none" />
+
+        {/* Layer 3 — intro copy (fastest) */}
+        <motion.div style={{ opacity: introOpacity, y: introY, scale: introScale }} className="absolute inset-0 flex items-end pb-10 md:pb-0 md:items-center">
+          <div className="max-w-[1320px] w-full mx-auto px-6 lg:px-10">
+            <div className="max-w-2xl lg:max-w-[46%]">
+              <HeroIntro onQuote={() => openQuote()} onAi={() => openAi()} />
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Layer 3 — chapters */}
+        <Chapter chapter={CHAPTERS[0]} progress={progress} align="left" />
+        <Chapter chapter={CHAPTERS[1]} progress={progress} align="right" />
+        <Chapter chapter={CHAPTERS[2]} progress={progress} align="left" />
+
+        {/* Layer 3 — finale */}
+        <motion.div
+          style={{ opacity: finaleOpacity, y: finaleY, pointerEvents: finalePointer }}
+          className="absolute inset-x-0 bottom-[9vh] px-6 text-center"
+        >
+          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#008A7E] dark:text-[#00E5D1]">One studio · One platform</p>
+          <h2 className="mt-3 font-heading text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#0B1215] dark:text-white">
+            Let’s build what’s <span className="text-axion-gradient">next</span>.
+          </h2>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton variant="primary" size="lg" onClick={() => openQuote()}>
+              Start a Project <ArrowRight className="w-4 h-4" />
+            </MagneticButton>
+            <MagneticButton variant="glass" size="lg" onClick={() => (window.location.href = "/signup")}>
+              <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try the platform
+            </MagneticButton>
+          </div>
+        </motion.div>
+
+        {/* Chapter rail (desktop) */}
+        <div aria-hidden="true" className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
+          <span className="font-mono text-[10px] tracking-[0.22em] text-slate-400 dark:text-zinc-500 [writing-mode:vertical-rl]">
+            BUILD · AUTOMATE · GROW
+          </span>
+          <div className="w-[2px] h-28 bg-[#D5E1E3] dark:bg-[#22222C] rounded-full overflow-hidden">
+            <motion.div style={{ height: railHeight }} className="w-full bg-[#008A7E] dark:bg-[#00E5D1]" />
+          </div>
+        </div>
+
+        {/* Scroll cue */}
+        <motion.div
+          style={{ opacity: cueOpacity }}
+          aria-hidden="true"
+          className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-slate-500 dark:text-zinc-400"
+        >
+          SCROLL TO EXPLORE
+          <ArrowDown className="w-4 h-4 animate-bounce text-[#008A7E] dark:text-[#00E5D1]" />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="space-y-5 sm:space-y-7"
+    >
+      <div className="hidden sm:inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-slate-600 dark:text-zinc-300 uppercase">
+        <span aria-hidden="true" className="w-6 h-[2px] bg-[#008A7E] dark:bg-[#00E5D1]" />
+        Web · 3D Motion · AI Agents · Marketing
+      </div>
+      <h1 className="font-heading text-[2.35rem] sm:text-[3.6rem] lg:text-[4.4rem] leading-[1.02] font-semibold tracking-[-0.035em] text-[#0B1215] dark:text-white">
+        Engineering <span className="text-axion-gradient">digital worlds</span> &amp; intelligent agents.
+      </h1>
+      <p className="text-[15px] sm:text-[17px] leading-[1.6] sm:leading-[1.68] text-slate-600 dark:text-zinc-300 max-w-xl">
+        Axion Assist designs 3D websites, full-stack platforms and custom AI agents that automate your work and turn
+        visitors into customers.
+      </p>
+      <div className="flex flex-wrap items-center gap-4">
+        <MagneticButton variant="primary" size="lg" onClick={onQuote}>
+          Launch Your Project <ArrowRight className="w-4 h-4" />
+        </MagneticButton>
+        <MagneticButton variant="glass" size="lg" onClick={onAi}>
+          <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try Live AI Demo
+        </MagneticButton>
+      </div>
+      <div className="hidden sm:flex pt-5 border-t border-[#D5E1E3] dark:border-[#22222C] flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#0B1215] dark:text-zinc-200">
+        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />60FPS WebGL</span>
+        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Claude · Gemini · GPT</span>
+        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Built to convert</span>
+      </div>
+    </motion.div>
+  );
+}
