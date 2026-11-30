@@ -1,0 +1,51 @@
+{
+  "name": "@axion/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.112",
+    "@ai-sdk/google": "^4.0.129",
+    "@ai-sdk/openai": "^4.0.126",
+    "@ai-sdk/react": "^4.0.190",
+    "@auth/drizzle-adapter": "^1.11.3",
+    "@axion/db": "workspace:*",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@monaco-editor/react": "^4.7.0",
+    "@next/mdx": "^16.4.6",
+    "@xyflow/react": "^13.0.3",
+    "ai": "^7.0.185",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
+    "next": "^16.4.6",
+    "next-auth": "5.0.0-beta.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.11.3",
+    "remark-gfm": "^4.0.1",
+    "resend": "^6.41.0",
+    "server-only": "^0.0.1",
+    "stripe": "^23.2.0",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

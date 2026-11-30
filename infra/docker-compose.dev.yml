@@ -1,0 +1,15 @@
+# Local development: just the data services.  pnpm infra:up
+name: axion-dev
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_USER: axion, POSTGRES_PASSWORD: axion, POSTGRES_DB: axion }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pg_dev:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+volumes:
+  pg_dev:

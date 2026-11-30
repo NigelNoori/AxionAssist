@@ -1,0 +1,20 @@
+# Automatic HTTPS (Let's Encrypt). Set DOMAIN in infra/.env, e.g. axionassist.com
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	# SSE for live agent logs: don't buffer
+	@sse path /api/runs/*/stream
+	reverse_proxy @sse web:3000 {
+		flush_interval -1
+	}
+	reverse_proxy web:3000
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

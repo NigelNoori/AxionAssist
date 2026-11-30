@@ -1,0 +1,44 @@
+import { generateText } from "ai";
+import { z } from "zod";
+import { getLanguageModel } from "@/lib/ai/provider";
+import { SALES_AGENT_SYSTEM } from "@/lib/ai/prompts";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
+
+const Body = z.object({
+  messages: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(2000) }))
+    .min(1)
+    .max(40),
+});
+
+/** Public website chatbot (marketing pages). Non-streaming for the drawer widget. */
+export async function POST(req: Request) {
+  const limit = rateLimit(`ai-agent:${clientIp(req)}`, 20, 60_000);
+  if (!limit.ok) return Response.json({ error: "You're sending messages too quickly. Try again in a minute." }, { status: 429 });
+
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return Response.json({ error: "Please provide at least one message." }, { status: 400 });
+
+  const resolved = getLanguageModel(process.env.AXION_SITE_CHAT_MODEL);
+  if (!resolved) {
+    return Response.json(
+      { error: "The AI agent isn't configured yet. Add ANTHROPIC_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY." },
+      { status: 503 },
+    );
+  }
+
+  try {
+    const { text } = await generateText({
+      model: resolved.model,
+      system: SALES_AGENT_SYSTEM,
+      messages: parsed.data.messages.slice(-12),
+      maxOutputTokens: 600,
+    });
+    const reply = text.trim();
+    if (!reply) return Response.json({ error: "Axion AI returned an empty response. Please try again." }, { status: 502 });
+    return Response.json({ reply });
+  } catch (err) {
+    console.error("[ai-agent]", err);
+    return Response.json({ error: "Axion AI is temporarily unavailable. Please try again." }, { status: 500 });
+  }
+}
