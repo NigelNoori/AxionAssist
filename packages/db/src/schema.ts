@@ -95,6 +95,8 @@ export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name"),
   email: text("email").notNull().unique(),
+  /** Optional sign-in name for username + password login. */
+  username: text("username").unique(),
   emailVerified: timestamp("email_verified", { withTimezone: true, mode: "date" }),
   image: text("image"),
   passwordHash: text("password_hash"),

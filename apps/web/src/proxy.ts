@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_COOKIE, canAccess } from "@/lib/admin/roles";
 import { verifyAdminToken } from "@/lib/admin/token";
+import { CLIENT_COOKIE, verifyClientToken } from "@/lib/auth/client-session";
 
 /**
  * Lightweight gate for private areas. Real permission checks also happen
@@ -25,7 +26,9 @@ export async function proxy(req: NextRequest) {
   if (demo) return NextResponse.next();
 
   const hasSession =
-    req.cookies.has("authjs.session-token") || req.cookies.has("__Secure-authjs.session-token");
+    req.cookies.has("authjs.session-token") ||
+    req.cookies.has("__Secure-authjs.session-token") ||
+    !!(await verifyClientToken(req.cookies.get(CLIENT_COOKIE)?.value));
   if (!hasSession) {
     const url = new URL("/login", req.url);
     url.searchParams.set("callbackUrl", pathname);

@@ -100,7 +100,17 @@ Industries strip → the problems small businesses have and how we fix them → 
 
 ## Client dashboard
 
-Clients sign in at `/login` with **Google or an email link** (no passwords). Accounts are created by the Axion team — there is no public signup.
+Clients sign in at `/login` three ways: **Google**, an **email link**, or **username (or email) + password**. Accounts are created by the Axion team — there is no public signup.
+
+Create a client login with a password:
+
+```bash
+DATABASE_URL=... CLIENT_EMAIL=owner@business.ca CLIENT_USERNAME=bowriver \
+CLIENT_PASSWORD='…' CLIENT_BUSINESS="Bow River Plumbing & Heating" \
+pnpm --filter @axion/db seed:client
+```
+
+Passwords are stored as scrypt hashes; a password sign-in sets an HMAC-signed, httpOnly cookie (14 days), rate-limited to 10 tries / 15 min per IP. Without a database, one review account can be set with `CLIENT_REVIEW_*` in `.env.local`.
 
 | Overview | Inbox |
 |---|---|

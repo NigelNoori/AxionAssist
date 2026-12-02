@@ -138,6 +138,7 @@ export function SiteFooter() {
             <button type="button" onClick={() => window.dispatchEvent(new Event("axion:consent"))} className="hover:text-[#0B1215] dark:hover:text-zinc-200 cursor-pointer">
               Cookie settings
             </button>
+            <Link href="/admin/login" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Team login</Link>
           </div>
         </div>
       </div>

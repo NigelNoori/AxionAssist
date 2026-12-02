@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
 import { findAdminByEmail } from "./accounts";
-import { verifyPassword } from "./password";
+import { verifyPassword } from "@/lib/auth/password";
 import { ADMIN_COOKIE, ADMIN_SESSION_HOURS } from "./roles";
 import { signAdminToken } from "./token";
 

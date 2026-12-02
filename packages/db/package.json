@@ -15,7 +15,8 @@
     "studio": "drizzle-kit studio",
     "typecheck": "tsc --noEmit",
     "seed:admins": "node scripts/seed-admins.mjs",
-    "hash-password": "node scripts/hash-password.mjs"
+    "hash-password": "node scripts/hash-password.mjs",
+    "seed:client": "node scripts/seed-client.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",

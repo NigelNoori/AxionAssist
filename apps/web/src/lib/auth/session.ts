@@ -2,7 +2,9 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { getDb, workspaceMembers, workspaces, users } from "@axion/db";
+import { cookies } from "next/headers";
 import { auth } from "./index";
+import { CLIENT_COOKIE, verifyClientToken } from "./client-session";
 import { authConfigured, demoMode } from "./config";
 import { DEMO_USER, DEMO_WORKSPACE } from "@/lib/demo-data";
 
@@ -25,7 +27,13 @@ export async function getViewer(): Promise<Viewer> {
     return { demo: true, user: DEMO_USER, workspace: DEMO_WORKSPACE, role: "owner" };
   }
   const session = await auth();
-  if (!session?.user?.id) redirect("/login");
+  let userId = session?.user?.id;
+  if (!userId) {
+    // Username/password sign-in uses its own signed cookie.
+    const t = await verifyClientToken((await cookies()).get(CLIENT_COOKIE)?.value);
+    if (t && !t.sub.startsWith("env:")) userId = t.sub;
+  }
+  if (!userId) redirect("/login");
 
   const db = getDb()!;
   const [row] = await db
@@ -37,7 +45,7 @@ export async function getViewer(): Promise<Viewer> {
     .from(workspaceMembers)
     .innerJoin(workspaces, eq(workspaces.id, workspaceMembers.workspaceId))
     .innerJoin(users, eq(users.id, workspaceMembers.userId))
-    .where(eq(workspaceMembers.userId, session.user.id))
+    .where(eq(workspaceMembers.userId, userId))
     .limit(1);
 
   if (!row) redirect("/login?error=no_workspace");
