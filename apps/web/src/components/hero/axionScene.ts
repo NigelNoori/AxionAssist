@@ -31,22 +31,27 @@ const SILVER = new THREE.Color("#EEF4F5");
 
 // Logo centre-lines (from the SVG mark, mapped to world units, y up).
 const LEFT_POINTS = [
-  [-2.15, -0.7],
-  [-1.68, -0.02],
-  [-1.3, 0.5],
-  [-1.05, 0.8],
-  [-0.8, 0.5],
-  [-0.33, -0.17],
-  [0.15, -0.85],
+  [-2.07, -0.67],
+  [-1.62, 0.08],
+  [-1.3, 0.56],
+  [-0.97, 0.83],
+  [-0.64, 0.56],
+  [-0.34, 0.08],
+  [-0.06, -0.32],
 ] as const;
+// Turquoise ribbon: right leg up to the peak, down the left leg, then it folds
+// into the flat band along the bottom (the dark triangle in the logo).
 const RIGHT_POINTS = [
-  [-0.2, -0.85],
-  [0.3, -0.17],
-  [0.8, 0.5],
-  [1.05, 0.8],
-  [1.3, 0.5],
-  [1.68, -0.02],
-  [2.15, -0.7],
+  [1.97, -0.67],
+  [1.52, 0.08],
+  [1.24, 0.56],
+  [0.97, 0.83],
+  [0.66, 0.56],
+  [0.34, 0.1],
+  [0.06, -0.3],
+  [0.22, -0.44],
+  [0.62, -0.46],
+  [1.02, -0.46],
 ] as const;
 const TUBE_RADIUS = 0.3;
 
@@ -63,6 +68,7 @@ function lerp(a: number, b: number, t: number) {
 }
 
 function buildArch(points: readonly (readonly [number, number])[], z: number) {
+  // centripetal Catmull-Rom keeps the rounded peaks and the tight fold
   const curve = new THREE.CatmullRomCurve3(
     points.map(([x, y]) => new THREE.Vector3(x, y, z)),
     false,

@@ -1,19 +1,14 @@
 import {
-  BarChart3,
-  Bell,
   Bot,
+  CalendarCheck,
   CreditCard,
-  FileStack,
-  FolderGit2,
-  KeyRound,
+  Globe,
+  Inbox,
   LayoutDashboard,
-  LayoutTemplate,
   LifeBuoy,
-  Megaphone,
-  MessageSquare,
-  Plug,
   Settings,
-  Users,
+  Star,
+  Store,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,34 +18,30 @@ export interface NavItem {
   icon: LucideIcon;
 }
 
+/** Client (business owner) dashboard navigation. */
 export const DASHBOARD_NAV: { group: string; items: NavItem[] }[] = [
   {
-    group: "Workspace",
+    group: "Your business",
     items: [
       { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-      { label: "AI Chat", href: "/dashboard/chat", icon: MessageSquare },
-      { label: "Agents", href: "/dashboard/agents", icon: Bot },
-      { label: "Projects", href: "/dashboard/projects", icon: FolderGit2 },
-      { label: "Templates", href: "/dashboard/templates", icon: LayoutTemplate },
+      { label: "Inbox", href: "/dashboard/inbox", icon: Inbox },
+      { label: "Leads & bookings", href: "/dashboard/leads", icon: CalendarCheck },
+      { label: "Reviews", href: "/dashboard/reviews", icon: Star },
     ],
   },
   {
-    group: "Grow",
+    group: "Your services",
     items: [
-      { label: "Marketing Hub", href: "/dashboard/marketing", icon: Megaphone },
-      { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-      { label: "Files & Knowledge", href: "/dashboard/files", icon: FileStack },
-      { label: "Integrations", href: "/dashboard/integrations", icon: Plug },
+      { label: "AI assistants", href: "/dashboard/assistants", icon: Bot },
+      { label: "Website", href: "/dashboard/website", icon: Globe },
+      { label: "Business info", href: "/dashboard/business-info", icon: Store },
     ],
   },
   {
     group: "Account",
     items: [
-      { label: "Team", href: "/dashboard/team", icon: Users },
+      { label: "Requests & help", href: "/dashboard/requests", icon: LifeBuoy },
       { label: "Billing", href: "/dashboard/billing", icon: CreditCard },
-      { label: "API Keys", href: "/dashboard/api-keys", icon: KeyRound },
-      { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
-      { label: "Support", href: "/dashboard/support", icon: LifeBuoy },
       { label: "Settings", href: "/dashboard/settings", icon: Settings },
     ],
   },

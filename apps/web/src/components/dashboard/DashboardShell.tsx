@@ -3,19 +3,24 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, ChevronsLeft, ChevronsRight, LogOut, Menu, Search, Shield, Sparkles, X, Zap } from "lucide-react";
+import { Bell, ChevronsLeft, ChevronsRight, LifeBuoy, LogOut, Menu, Phone, Search, Shield, X } from "lucide-react";
 import { AxionLogo, AxionMark } from "@/components/brand/AxionLogo";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { DASHBOARD_NAV } from "./nav";
+import { adminNavFor } from "@/components/admin/nav";
+import { ADMIN_ROLE_LABEL, type AdminRole } from "@/lib/admin/roles";
+import { NOTIFICATIONS } from "@/lib/demo-data";
+import { SITE } from "@/lib/site";
 
 export interface ShellViewer {
   demo: boolean;
   name: string;
   email: string;
+  /** Client: business name. Admin: "Axion Assist". */
   workspace: string;
-  plan: string;
-  credits: number;
-  isSuperadmin: boolean;
+  plan?: string;
+  /** Set for the admin panel. */
+  adminRole?: AdminRole;
 }
 
 export function DashboardShell({
@@ -28,6 +33,9 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const admin = !!viewer.adminRole;
+  const nav = viewer.adminRole ? adminNavFor(viewer.adminRole) : DASHBOARD_NAV;
+  const home = admin ? "/admin" : "/dashboard";
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -58,22 +66,22 @@ export function DashboardShell({
     });
   };
 
-  const isActive = (href: string) => (href === "/dashboard" ? pathname === href : pathname.startsWith(href));
+  const isActive = (href: string) => (href === home ? pathname === href || pathname === href + "/" : pathname.startsWith(href));
   const initials = viewer.name.split(" ").map((p) => p[0]).slice(0, 2).join("");
 
   const sidebar = (compact: boolean) => (
     <div className="flex h-full flex-col">
       <div className={`flex items-center h-16 px-4 ${compact ? "justify-center" : "justify-between"}`}>
-        <Link href="/dashboard" aria-label="Dashboard home">{compact ? <AxionMark size={20} /> : <AxionLogo size="sm" />}</Link>
+        <Link href={home} aria-label="Home">{compact ? <AxionMark size={20} /> : <AxionLogo size="sm" />}</Link>
       </div>
       {!compact && (
         <div className="mx-3 mb-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] px-3 py-2.5">
-          <div className="text-[11px] text-slate-500 dark:text-zinc-500">Workspace</div>
-          <div className="text-sm font-semibold truncate">{viewer.workspace}</div>
+          <div className="text-[11px] text-slate-500 dark:text-zinc-500">{admin ? "Signed in as" : "Your business"}</div>
+          <div className="text-sm font-semibold truncate">{admin ? ADMIN_ROLE_LABEL[viewer.adminRole!] : viewer.workspace}</div>
         </div>
       )}
       <nav aria-label="Dashboard" className="flex-1 overflow-y-auto px-3 pb-4 space-y-5">
-        {DASHBOARD_NAV.map((group) => (
+        {nav.map((group) => (
           <div key={group.group}>
             {!compact && <div className="px-2 mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate-400 dark:text-zinc-500">{group.group}</div>}
             <ul className="space-y-0.5">
@@ -100,25 +108,21 @@ export function DashboardShell({
             </ul>
           </div>
         ))}
-        {viewer.isSuperadmin && (
-          <Link href="/admin" className={`flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13.5px] text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-[#16161D] ${compact ? "justify-center" : ""}`}>
-            <Shield className="w-4 h-4" /> {!compact && "Admin"}
-          </Link>
-        )}
       </nav>
-      {!compact && (
-        <div className="m-3 rounded-xl border border-[#00E5D1]/30 bg-[#00E5D1]/8 p-3.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium capitalize">{viewer.plan} plan</span>
-            <Link href="/dashboard/billing" className="text-[#008A7E] dark:text-[#00E5D1]">Upgrade</Link>
+      {!compact && !admin && (
+        <div className="m-3 rounded-xl border border-[#00E5D1]/30 bg-[#00E5D1]/8 p-3.5 text-xs">
+          <div className="font-medium">Need a hand?</div>
+          <p className="mt-1 text-slate-600 dark:text-zinc-400">Your Axion team is a message away.</p>
+          <div className="mt-2.5 flex flex-col gap-1.5">
+            <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#008A7E] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
+            <a href={`tel:${SITE.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400"><Phone className="w-3.5 h-3.5" /> {SITE.phone}</a>
           </div>
-          <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-600 dark:text-zinc-400">
-            <Zap className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />
-            <span className="tabular-nums">{viewer.credits.toLocaleString("en-CA")}</span> credits left
-          </div>
-          <div className="mt-2 h-1.5 rounded-full bg-[#D5E1E3] dark:bg-[#22222C] overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#008A7E] to-[#00E5D1]" style={{ width: `${Math.min(100, (viewer.credits / 50000) * 100)}%` }} />
-          </div>
+        </div>
+      )}
+      {!compact && admin && (
+        <div className="m-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-3 text-xs flex items-center gap-2">
+          <Shield className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />
+          <span className="text-slate-600 dark:text-zinc-400">{viewer.adminRole === "master_admin" ? "Full access" : "Agents, builds, leads & marketing"}</span>
         </div>
       )}
     </div>
@@ -128,7 +132,7 @@ export function DashboardShell({
     <div className="min-h-screen bg-[#F3F6F7] dark:bg-[#08080B]">
       {viewer.demo && (
         <div className="bg-[#00E5D1] text-[#070709] text-xs font-medium text-center px-4 py-1.5">
-          Demo mode — sample data. Connect a database and auth to go live. <Link href="/docs/getting-started" className="underline">Setup guide</Link>
+          {admin ? "Admin panel — sample client data until the database is connected." : "Demo mode — sample data for an example business."}
         </div>
       )}
       <div className="flex">
@@ -167,24 +171,27 @@ export function DashboardShell({
               <kbd className="ml-auto hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#D5E1E3] dark:border-[#2A2A38]">⌘K</kbd>
             </button>
             <div className="ml-auto flex items-center gap-2">
-              <Link href="/dashboard/chat" className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#00E5D1] text-[#070709] text-sm font-semibold"><Sparkles className="w-4 h-4" /> Ask AI</Link>
-              <Link href="/dashboard/notifications" aria-label="Notifications" className="relative w-9 h-9 rounded-lg border border-[#D5E1E3] dark:border-[#22222C] flex items-center justify-center">
-                <Bell className="w-4 h-4" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00E5D1]" />
-              </Link>
+              {admin ? (
+                <span className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-red-500/12 text-red-600 dark:text-red-300 text-xs font-mono"><Shield className="w-3.5 h-3.5" /> {ADMIN_ROLE_LABEL[viewer.adminRole!].toUpperCase()}</span>
+              ) : (
+                <>
+                  <Link href="/dashboard/requests" className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#00E5D1] text-[#070709] text-sm font-semibold"><LifeBuoy className="w-4 h-4" /> Request a change</Link>
+                  <Notifications />
+                </>
+              )}
               <ThemeToggle className="!w-9 !h-9 !rounded-lg" />
-              <UserMenu initials={initials} name={viewer.name} email={viewer.email} signOut={signOut} />
+              <UserMenu initials={initials} name={viewer.name} email={viewer.email} signOut={signOut} admin={admin} />
             </div>
           </header>
           <main id="main" className="px-4 sm:px-6 lg:px-8 py-8 max-w-[1400px] mx-auto">{children}</main>
         </div>
       </div>
-      {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
+      {paletteOpen && <CommandPalette nav={nav} admin={admin} onClose={() => setPaletteOpen(false)} />}
     </div>
   );
 }
 
-function UserMenu({ initials, name, email, signOut }: { initials: string; name: string; email: string; signOut: () => Promise<void> }) {
+function UserMenu({ initials, name, email, signOut, admin }: { initials: string; name: string; email: string; signOut: () => Promise<void>; admin: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -204,8 +211,12 @@ function UserMenu({ initials, name, email, signOut }: { initials: string; name: 
             <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">{email}</div>
           </div>
           <div className="h-px my-1 bg-[#D5E1E3] dark:bg-[#22222C]" />
-          <Link href="/dashboard/settings" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Settings</Link>
-          <Link href="/dashboard/billing" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Billing</Link>
+          {!admin && (
+            <>
+              <Link href="/dashboard/settings" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Settings</Link>
+              <Link href="/dashboard/billing" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Billing</Link>
+            </>
+          )}
           <Link href="/" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Website</Link>
           <form action={signOut}>
             <button className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D] cursor-pointer"><LogOut className="w-4 h-4" /> Sign out</button>
@@ -216,22 +227,23 @@ function UserMenu({ initials, name, email, signOut }: { initials: string; name: 
   );
 }
 
-function CommandPalette({ onClose }: { onClose: () => void }) {
+function CommandPalette({ onClose, nav, admin }: { onClose: () => void; nav: typeof DASHBOARD_NAV; admin: boolean }) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const items = useMemo(() => {
     const all = [
-      ...DASHBOARD_NAV.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href, hint: g.group }))),
-      { label: "New agent", href: "/dashboard/agents/new", hint: "Action" },
-      { label: "New chat", href: "/dashboard/chat", hint: "Action" },
-      { label: "New website project", href: "/dashboard/projects?new=1", hint: "Action" },
-      { label: "Invite teammate", href: "/dashboard/team", hint: "Action" },
-      { label: "Buy credits", href: "/dashboard/billing", hint: "Action" },
-      { label: "Docs", href: "/docs", hint: "Help" },
+      ...nav.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href, hint: g.group }))),
+      ...(admin
+        ? [{ label: "Open agent builder", href: "/admin/agents", hint: "Action" }]
+        : [
+            { label: "Request a website change", href: "/dashboard/requests", hint: "Action" },
+            { label: "Update business hours", href: "/dashboard/business-info", hint: "Action" },
+            { label: "Reply to reviews", href: "/dashboard/reviews", hint: "Action" },
+          ]),
     ];
     return all.filter((i) => i.label.toLowerCase().includes(q.toLowerCase()));
-  }, [q]);
+  }, [q, nav, admin]);
 
   const go = (href: string) => {
     onClose();
@@ -276,6 +288,40 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
           {items.length === 0 && <li className="px-3 py-6 text-center text-sm text-slate-500">No results</li>}
         </ul>
       </div>
+    </div>
+  );
+}
+
+function Notifications() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const unread = NOTIFICATIONS.filter((n) => n.unread).length;
+  useEffect(() => {
+    const close = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+  return (
+    <div ref={ref} className="relative">
+      <button onClick={() => setOpen((v) => !v)} aria-label={`Notifications (${unread} unread)`} aria-expanded={open} className="relative w-9 h-9 rounded-lg border border-[#D5E1E3] dark:border-[#22222C] flex items-center justify-center cursor-pointer">
+        <Bell className="w-4 h-4" />
+        {unread > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00E5D1]" />}
+      </button>
+      {open && (
+        <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] shadow-2xl p-1.5 text-sm z-40">
+          <div className="px-3 py-2 text-xs font-semibold text-slate-500 dark:text-zinc-400">Notifications</div>
+          {NOTIFICATIONS.map((n) => (
+            <Link key={n.id} href={n.href} onClick={() => setOpen(false)} className="flex gap-2.5 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">
+              <span className={`mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full ${n.unread ? "bg-[#00E5D1]" : "bg-transparent"}`} />
+              <span className="min-w-0">
+                <span className="block font-medium truncate">{n.title}</span>
+                <span className="block text-xs text-slate-500 dark:text-zinc-400 truncate">{n.body}</span>
+                <span className="block text-[11px] font-mono text-slate-400 mt-0.5">{n.time}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

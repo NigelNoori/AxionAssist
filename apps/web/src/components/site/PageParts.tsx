@@ -90,8 +90,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function CtaBanner({
-  title = "Ready to build what’s next?",
-  body = "Tell us what you’re building. A senior architect replies within one business day.",
+  title = "Ready to stop missing customers?",
+  body = "Book a free 20-minute call. We’ll show you what we’d do for your business — no obligation.",
 }: {
   title?: string;
   body?: string;
@@ -106,10 +106,10 @@ export function CtaBanner({
         </div>
         <div className="relative flex flex-wrap gap-3">
           <Link href="/contact" className="inline-flex items-center px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] transition-colors">
-            Start a project
+            Book a free call
           </Link>
-          <Link href="/signup" className="inline-flex items-center px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm font-medium hover:border-[#00E5D1] transition-colors">
-            Try the platform
+          <Link href="/pricing" className="inline-flex items-center px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm font-medium hover:border-[#00E5D1] transition-colors">
+            See pricing
           </Link>
         </div>
       </div>

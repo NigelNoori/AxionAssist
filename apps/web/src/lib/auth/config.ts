@@ -8,7 +8,6 @@ export const authConfigured = Boolean(process.env.AUTH_SECRET && process.env.DAT
 export const demoMode = process.env.DEMO_MODE ? process.env.DEMO_MODE === "true" : !authConfigured;
 
 export const enabledProviders = {
-  github: Boolean(process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET),
   google: Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET),
   email: Boolean(process.env.RESEND_API_KEY),
 };

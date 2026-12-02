@@ -1,40 +1,38 @@
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { agentRuns, agents, getDb } from "@axion/db";
-import { getViewer } from "@/lib/auth/session";
-import { hasCredits } from "@/lib/billing/credits";
+import { getAdmin } from "@/lib/admin/session";
 
 const Body = z.object({ input: z.record(z.string(), z.unknown()).optional().default({}) });
 
 /**
- * Start an agent run: create the run row, then hand it to the Python
+ * Admin-only. Start an agent run (test run from the builder): create the run row, then hand it to the Python
  * agents service (apps/agents) which executes it and streams logs via Redis.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const viewer = await getViewer();
+  const admin = await getAdmin();
+  if (!admin) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const body = Body.safeParse(await req.json().catch(() => ({})));
   if (!body.success) return Response.json({ error: "Invalid input." }, { status: 400 });
-  if (viewer.demo) return Response.json({ runId: `run_demo_${Date.now().toString(36)}`, status: "queued", demo: true });
-  if (!(await hasCredits(viewer.workspace.id, false))) return Response.json({ error: "Out of credits." }, { status: 402 });
-
-  const db = getDb()!;
+  const db = getDb();
+  if (!db) return Response.json({ runId: `run_demo_${Date.now().toString(36)}`, status: "queued", demo: true });
   const [agent] = await db
     .select()
     .from(agents)
-    .where(and(eq(agents.id, id), eq(agents.workspaceId, viewer.workspace.id)))
+    .where(eq(agents.id, id))
     .limit(1);
   if (!agent) return Response.json({ error: "Agent not found." }, { status: 404 });
 
   const [run] = await db
     .insert(agentRuns)
-    .values({ agentId: agent.id, agentVersionId: agent.currentVersionId, workspaceId: viewer.workspace.id, triggeredById: viewer.user.id, trigger: "manual", input: body.data.input })
+    .values({ agentId: agent.id, agentVersionId: agent.currentVersionId, workspaceId: agent.workspaceId, triggeredById: admin.sub.startsWith("env:") ? null : admin.sub, trigger: "manual", input: body.data.input })
     .returning({ id: agentRuns.id });
 
   const res = await fetch(`${process.env.AGENTS_SERVICE_URL ?? "http://agents:8000"}/runs`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.AGENTS_SERVICE_TOKEN ?? ""}` },
-    body: JSON.stringify({ run_id: run.id, agent_id: agent.id, workspace_id: viewer.workspace.id, input: body.data.input }),
+    body: JSON.stringify({ run_id: run.id, agent_id: agent.id, workspace_id: agent.workspaceId, input: body.data.input }),
   }).catch(() => null);
 
   if (!res?.ok) {

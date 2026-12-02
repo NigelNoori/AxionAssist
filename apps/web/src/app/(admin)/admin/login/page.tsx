@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Shield } from "lucide-react";
+import { AxionLogo } from "@/components/brand/AxionLogo";
+import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
+import { getAdmin } from "@/lib/admin/session";
+
+export const metadata = { title: "Admin sign in" };
+export const dynamic = "force-dynamic";
+
+export default async function AdminLoginPage() {
+  if (await getAdmin()) redirect("/admin");
+  return (
+    <main className="min-h-screen flex items-center justify-center px-4 bg-[#F3F6F7] dark:bg-[#08080B]">
+      <div className="w-full max-w-sm">
+        <div className="flex flex-col items-center text-center mb-8">
+          <AxionLogo size="md" />
+          <span className="mt-5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/12 text-red-600 dark:text-red-300 text-[11px] font-mono"><Shield className="w-3 h-3" /> AXION TEAM ONLY</span>
+          <h1 className="mt-3 font-heading text-2xl font-semibold">Admin sign in</h1>
+        </div>
+        <div className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] p-6">
+          <AdminLoginForm />
+        </div>
+        <p className="mt-6 text-center text-xs text-slate-500 dark:text-zinc-500">
+          Are you a client? <Link href="/login" className="text-[#008A7E] dark:text-[#00E5D1]">Sign in to your dashboard</Link>
+        </p>
+      </div>
+    </main>
+  );
+}

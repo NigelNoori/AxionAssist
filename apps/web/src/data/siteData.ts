@@ -435,7 +435,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
 ];
 
 export const QUICK_AI_PROMPTS = [
-  "Estimate my 3D website",
-  "How do AI agents save 20hrs/wk?",
-  "Book a discovery call",
+  "How much is a website?",
+  "Can AI answer my phone?",
+  "Book a free call",
 ] as const;

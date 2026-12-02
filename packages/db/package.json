@@ -13,7 +13,9 @@
     "generate": "drizzle-kit generate",
     "migrate": "node migrate.mjs",
     "studio": "drizzle-kit studio",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed:admins": "node scripts/seed-admins.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",

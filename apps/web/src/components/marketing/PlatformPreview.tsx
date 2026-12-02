@@ -28,20 +28,19 @@ export function PlatformPreview() {
     <section ref={ref} id="platform" className="relative py-24 px-6 lg:px-10 overflow-hidden border-t border-[#D5E1E3] dark:border-[#22222C]/70">
       <div className="max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="font-mono text-xs tracking-[0.2em] text-[#008A7E] dark:text-[#00E5D1] uppercase">The Axion Platform</p>
+          <p className="font-mono text-xs tracking-[0.2em] text-[#008A7E] dark:text-[#00E5D1] uppercase">Your dashboard</p>
           <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.95rem] font-semibold leading-[1.1] text-[#0B1215] dark:text-white">
-            Your agents, sites and campaigns — in one dashboard
+            See every call, chat, lead and review in one place
           </h2>
           <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">
-            Chat with Claude, Gemini and GPT, build agents on a visual canvas, ship websites to GitHub and track
-            every result live.
+            Every client gets a simple dashboard: read conversations, see new leads and bookings, reply to reviews, and track your website project — from your phone or computer.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/signup" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] transition-colors">
-              Start free <ArrowRight className="w-4 h-4" />
+            <Link href="/pricing" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] transition-colors">
+              See pricing <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/dashboard" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm font-medium hover:border-[#00E5D1] transition-colors">
-              View live demo
+              View demo dashboard
             </Link>
           </div>
         </div>
@@ -56,15 +55,15 @@ export function PlatformPreview() {
               <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-              <span className="ml-4 font-mono text-[11px] text-slate-500 dark:text-zinc-500">app.axionassist.com/dashboard</span>
+              <span className="ml-4 font-mono text-[11px] text-slate-500 dark:text-zinc-500">axionassist.com/dashboard</span>
             </div>
             <div className="grid grid-cols-12 min-h-[420px]">
               <aside className="hidden md:flex col-span-3 flex-col gap-1 p-4 border-r border-[#D5E1E3] dark:border-[#22222C] text-[13px]">
                 <div className="mb-3"><AxionMark size={18} /></div>
-                {["Overview", "AI Chat", "Agents", "Projects", "Marketing", "Analytics", "Billing"].map((item, i) => (
+                {["Overview", "Inbox", "Leads & Bookings", "Reviews", "AI Assistants", "Website", "Billing"].map((item, i) => (
                   <div
                     key={item}
-                    className={`px-3 py-2 rounded-lg ${i === 2 ? "bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] font-medium" : "text-slate-600 dark:text-zinc-400"}`}
+                    className={`px-3 py-2 rounded-lg ${i === 1 ? "bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] font-medium" : "text-slate-600 dark:text-zinc-400"}`}
                   >
                     {item}
                   </div>
@@ -73,10 +72,10 @@ export function PlatformPreview() {
               <div className="col-span-12 md:col-span-9 p-5 sm:p-6 space-y-5">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
-                    ["Agent runs", "12,480"],
-                    ["Leads qualified", "1,932"],
-                    ["Sites live", "37"],
-                    ["Credits left", "48.2k"],
+                    ["Calls answered", "214"],
+                    ["New leads", "38"],
+                    ["Bookings", "61"],
+                    ["Google rating", "4.9★"],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-3.5">
                       <div className="text-[11px] text-slate-500 dark:text-zinc-500">{label}</div>
@@ -86,8 +85,8 @@ export function PlatformPreview() {
                 </div>
                 <div className="rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-4">
                   <div className="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-500">
-                    <span>Conversions · last 12 weeks</span>
-                    <span className="text-[#008A7E] dark:text-[#00E5D1] font-mono">+164%</span>
+                    <span>Leads per week · last 12 weeks</span>
+                    <span className="text-[#008A7E] dark:text-[#00E5D1] font-mono">sample data</span>
                   </div>
                   <div className="mt-4 flex items-end gap-2 h-32">
                     {BARS.map((h, i) => (
@@ -104,10 +103,10 @@ export function PlatformPreview() {
                 </div>
                 <div className="grid sm:grid-cols-2 gap-3 text-[13px]">
                   <div className="rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-3.5 flex items-center gap-3">
-                    <Bot className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Lead qualifier · <span className="text-[#008A7E] dark:text-[#00E5D1]">running</span>
+                    <Bot className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> AI receptionist · <span className="text-[#008A7E] dark:text-[#00E5D1]">answering</span>
                   </div>
                   <div className="rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-3.5 flex items-center gap-3">
-                    <GitPullRequest className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> PR #128 · landing v2 · <span className="text-slate-500">deployed</span>
+                    <GitPullRequest className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Website · <span className="text-slate-500">design review</span>
                   </div>
                 </div>
               </div>
@@ -121,8 +120,8 @@ export function PlatformPreview() {
           >
             <MessageSquare className="w-5 h-5 mt-0.5 text-[#008A7E] dark:text-[#00E5D1] shrink-0" />
             <div className="text-xs leading-relaxed text-slate-600 dark:text-zinc-300">
-              <div className="font-semibold text-[#0B1215] dark:text-white mb-1">AI Chat · Claude</div>
-              “Draft a launch email for the new 3D configurator…”
+              <div className="font-semibold text-[#0B1215] dark:text-white mb-1">New text · 9:47 pm</div>
+              “Hi, my furnace stopped working — can someone come tomorrow?”
             </div>
           </motion.div>
           <motion.div
@@ -131,15 +130,15 @@ export function PlatformPreview() {
           >
             <TrendingUp className="w-5 h-5 text-[#008A7E] dark:text-[#00E5D1]" />
             <div>
-              <div className="font-heading text-2xl font-semibold tabular-nums">3.4×</div>
-              <div className="text-[11px] text-slate-500 dark:text-zinc-400">avg. conversion lift</div>
+              <div className="font-heading text-2xl font-semibold tabular-nums">+12</div>
+              <div className="text-[11px] text-slate-500 dark:text-zinc-400">new Google reviews</div>
             </div>
           </motion.div>
           <motion.div
             style={reduce ? undefined : { y: cardC }}
             className="hidden lg:flex absolute right-24 -bottom-6 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#111116]/95 px-4 py-2.5 shadow-xl items-center gap-2 text-xs"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#00B8A8]" /> Agent run complete · 41s
+            <CheckCircle2 className="w-4 h-4 text-[#00B8A8]" /> Appointment booked · Tue 8:00 am
             <Sparkles className="w-3.5 h-3.5 text-[#00E5D1]" />
           </motion.div>
         </div>

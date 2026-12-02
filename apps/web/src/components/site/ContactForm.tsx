@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { SERVICES } from "@/data/marketing";
+import { PACKAGES, SERVICES } from "@/data/marketing";
 
-const BUDGETS = ["Under $10k", "$10k – $25k", "$25k – $50k", "$50k – $100k", "$100k+", "Not sure yet"];
+const BUDGETS = ["Under $2,000", "$2,000 – $5,000", "$5,000+", "Monthly plan only", "Not sure yet"];
 
 export function ContactForm({ defaultService }: { defaultService?: string }) {
-  const initialService = SERVICES.find((s) => s.slug === defaultService)?.name ?? "Web Development";
+  const initialService =
+    SERVICES.find((s) => s.slug === defaultService)?.name ??
+    (PACKAGES.find((p) => p.id === defaultService) ? `${PACKAGES.find((p) => p.id === defaultService)!.name} package` : "Not sure yet");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const [ref, setRef] = useState<string | null>(null);
@@ -38,8 +40,8 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
     return (
       <div role="status" className="rounded-3xl border border-[#00E5D1]/50 bg-[#00E5D1]/8 p-10 text-center">
         <CheckCircle2 className="mx-auto w-10 h-10 text-[#00B8A8]" />
-        <h2 className="mt-4 font-heading text-2xl font-semibold">Brief received</h2>
-        <p className="mt-2 text-slate-600 dark:text-zinc-300">We’ll reply within one business day. Your reference is <span className="font-mono font-semibold">{ref}</span>.</p>
+        <h2 className="mt-4 font-heading text-2xl font-semibold">Message received</h2>
+        <p className="mt-2 text-slate-600 dark:text-zinc-300">Thanks! We’ll reply within one business day. Your reference is <span className="font-mono font-semibold">{ref}</span>.</p>
       </div>
     );
   }
@@ -55,37 +57,45 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
           <input name="name" required autoComplete="name" className={`mt-1.5 ${field}`} />
         </label>
         <label className="block">
-          <span className="text-sm font-medium">Work email *</span>
+          <span className="text-sm font-medium">Email *</span>
           <input name="email" type="email" required autoComplete="email" className={`mt-1.5 ${field}`} />
         </label>
       </div>
       <div className="grid sm:grid-cols-2 gap-5">
         <label className="block">
-          <span className="text-sm font-medium">Company</span>
-          <input name="company" autoComplete="organization" className={`mt-1.5 ${field}`} />
+          <span className="text-sm font-medium">Phone</span>
+          <input name="phone" type="tel" autoComplete="tel" className={`mt-1.5 ${field}`} />
         </label>
         <label className="block">
-          <span className="text-sm font-medium">Service</span>
+          <span className="text-sm font-medium">Business name</span>
+          <input name="company" autoComplete="organization" className={`mt-1.5 ${field}`} />
+        </label>
+      </div>
+      <div className="grid sm:grid-cols-2 gap-5">
+        <label className="block">
+          <span className="text-sm font-medium">Interested in</span>
           <select name="service" defaultValue={initialService} className={`mt-1.5 ${field}`}>
             {SERVICES.map((s) => (
               <option key={s.slug}>{s.name}</option>
             ))}
-            <option>Platform (self-serve)</option>
-            <option>Something else</option>
+            {PACKAGES.map((p) => (
+              <option key={p.id}>{p.name} package</option>
+            ))}
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium">Budget (optional)</span>
+          <select name="budget" defaultValue="Not sure yet" className={`mt-1.5 ${field}`}>
+            {BUDGETS.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
           </select>
         </label>
       </div>
       <label className="block">
-        <span className="text-sm font-medium">Budget</span>
-        <select name="budget" defaultValue="Not sure yet" className={`mt-1.5 ${field}`}>
-          {BUDGETS.map((b) => (
-            <option key={b}>{b}</option>
-          ))}
-        </select>
-      </label>
-      <label className="block">
-        <span className="text-sm font-medium">What are you building?</span>
-        <textarea name="details" rows={5} className={`mt-1.5 ${field} resize-y`} placeholder="Goals, timeline, links…" />
+        <span className="text-sm font-medium">How can we help?</span>
+        <textarea name="details" rows={5} className={`mt-1.5 ${field} resize-y`} placeholder="Your business, your current website (if any), and what you’d like help with" />
       </label>
       {error && <p role="alert" className="text-sm text-amber-600 dark:text-amber-400">{error}</p>}
       <button
@@ -93,7 +103,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         disabled={state === "sending"}
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] disabled:opacity-60 transition-colors cursor-pointer"
       >
-        {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />} Send project brief
+        {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />} Send message
       </button>
       <p className="text-xs text-slate-500 dark:text-zinc-500">By submitting you agree to our privacy policy. We never share your details.</p>
     </form>

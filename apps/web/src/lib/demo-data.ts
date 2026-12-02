@@ -1,307 +1,376 @@
 /**
- * Sample data for demo mode (no database yet) and for the client showcase.
- * When DATABASE_URL + AUTH_SECRET are set and DEMO_MODE=false, pages read
- * from Postgres instead (see lib/data/*).
+ * Sample data for demo mode (no database yet).
+ * Client side: one example Calgary business. Admin side: several clients.
+ * All names, numbers and messages here are fictional.
  */
+
+/* ================================================================== */
+/* Client (business owner) view                                        */
+/* ================================================================== */
 
 export const DEMO_USER = {
   id: "00000000-0000-4000-8000-000000000001",
-  name: "Nigel Noori",
-  email: "nigel@axionassist.com",
+  name: "Sarah Chen",
+  email: "sarah@bowriverplumbing.ca",
   image: null,
-  isSuperadmin: true,
 };
 
 export const DEMO_WORKSPACE = {
   id: "00000000-0000-4000-8000-0000000000aa",
-  name: "Axion Studio",
-  slug: "axion-studio",
-  plan: "pro",
-  creditBalance: 48_240,
+  name: "Bow River Plumbing & Heating",
+  slug: "bow-river-plumbing",
+  plan: "growth",
+  creditBalance: 0,
 };
 
-export const OVERVIEW_STATS = [
-  { label: "Agent runs (30d)", value: "12,480", delta: "+18%", up: true },
-  { label: "Leads qualified", value: "1,932", delta: "+24%", up: true },
-  { label: "Sites live", value: "37", delta: "+3", up: true },
-  { label: "Avg. response time", value: "1.4s", delta: "-0.3s", up: true },
+export const CLIENT_STATS = [
+  { label: "Calls answered", value: "214", delta: "+31 vs last month", up: true },
+  { label: "Chats & texts", value: "386", delta: "+18%", up: true },
+  { label: "New leads", value: "38", delta: "+9", up: true },
+  { label: "Bookings", value: "61", delta: "+12", up: true },
 ];
 
-export const USAGE_SERIES = Array.from({ length: 30 }, (_, i) => {
+export const ACTIVITY_SERIES = Array.from({ length: 30 }, (_, i) => {
   const d = new Date(Date.UTC(2026, 10, 1 + i));
-  const base = 900 + Math.round(400 * Math.sin(i / 4) + i * 28);
+  const weekend = [0, 6].includes(d.getUTCDay());
   return {
     date: d.toISOString().slice(5, 10),
-    credits: base + (i % 7 === 5 ? -300 : 0),
-    runs: Math.round(base / 2.2),
-    visitors: 1800 + Math.round(600 * Math.sin(i / 3)) + i * 40,
-    conversions: 40 + Math.round(15 * Math.cos(i / 5)) + Math.round(i * 1.4),
+    conversations: Math.round((weekend ? 8 : 15) + 6 * Math.sin(i / 3) + i * 0.3),
+    leads: Math.max(0, Math.round((weekend ? 0.6 : 1.4) + Math.cos(i / 4) + i * 0.02)),
   };
 });
 
-export const MODEL_SPLIT = [
-  { name: "Claude Sonnet", value: 46 },
-  { name: "Gemini Flash", value: 31 },
-  { name: "GPT", value: 15 },
-  { name: "Claude Haiku", value: 8 },
-];
-
-export const ACTIVITY = [
-  { id: "a1", icon: "bot", text: "Lead qualifier booked 3 discovery calls", time: "4 min ago" },
-  { id: "a2", icon: "git", text: "PR #128 opened on axion/landing-v2 by Site Builder agent", time: "22 min ago" },
-  { id: "a3", icon: "rocket", text: "kinetix-arch.com deployed to production", time: "1 h ago" },
-  { id: "a4", icon: "mail", text: "Campaign “Black Friday 3D” sent to 4,210 contacts", time: "3 h ago" },
-  { id: "a5", icon: "user", text: "Maya Chen joined the workspace", time: "Yesterday" },
-];
-
-export const CONVERSATIONS = [
-  { id: "c1", title: "Landing page copy for Aether EV", model: "claude-sonnet-5-5", updated: "2 min ago", pinned: true },
-  { id: "c2", title: "RAG chunking strategy for legal docs", model: "claude-sonnet-5-5", updated: "1 h ago" },
-  { id: "c3", title: "Q4 social calendar ideas", model: "gemini-3.5-flash", updated: "Yesterday" },
-  { id: "c4", title: "Fix hydration error in Next.js", model: "gpt-6-astra", updated: "Nov 24" },
-];
-
-export type AgentStatus = "active" | "paused" | "draft";
-export interface DemoAgent {
+export type Channel = "call" | "chat" | "sms" | "form" | "review";
+export interface InboxItem {
   id: string;
-  name: string;
-  description: string;
-  status: AgentStatus;
-  model: string;
-  runs: number;
-  successRate: number;
-  lastRun: string;
-  tools: string[];
-  trigger: string;
+  channel: Channel;
+  from: string;
+  contact: string;
+  preview: string;
+  time: string;
+  status: "new" | "handled" | "needs reply";
+  outcome?: string;
+  transcript: { who: "customer" | "assistant" | "you"; text: string }[];
 }
 
-export const AGENTS: DemoAgent[] = [
+export const INBOX: InboxItem[] = [
   {
-    id: "lead-qualifier",
-    name: "Lead Qualifier",
-    description: "Scores inbound leads from the website and HubSpot, then books calls for high-intent ones.",
-    status: "active",
-    model: "claude-sonnet-5-5",
-    runs: 6_212,
-    successRate: 98.4,
-    lastRun: "4 min ago",
-    tools: ["HubSpot", "Google Calendar", "Email"],
-    trigger: "Webhook · new lead",
+    id: "m1",
+    channel: "call",
+    from: "Mike Daniels",
+    contact: "(403) 555-0142",
+    preview: "Furnace stopped working, needs someone tomorrow morning.",
+    time: "9:47 pm",
+    status: "handled",
+    outcome: "Booked: Tue 8:00 am · Furnace repair",
+    transcript: [
+      { who: "assistant", text: "Thanks for calling Bow River Plumbing & Heating, this is the virtual assistant. How can I help?" },
+      { who: "customer", text: "Hi, my furnace stopped working tonight. Can someone come tomorrow?" },
+      { who: "assistant", text: "I'm sorry to hear that. I have 8:00 am or 1:00 pm tomorrow in Tuscany. Which works better?" },
+      { who: "customer", text: "8 am please." },
+      { who: "assistant", text: "You're booked for Tuesday at 8:00 am. You'll get a text confirmation, and the technician will call when on the way." },
+    ],
   },
   {
-    id: "site-builder",
-    name: "Site Builder",
-    description: "Turns a brief into a Next.js + Tailwind site, opens a GitHub PR and deploys a preview.",
-    status: "active",
-    model: "claude-sonnet-5-5",
-    runs: 412,
-    successRate: 93.1,
-    lastRun: "22 min ago",
-    tools: ["GitHub", "Sandbox", "Vercel"],
-    trigger: "Manual",
+    id: "m2",
+    channel: "sms",
+    from: "(587) 555-0199",
+    contact: "(587) 555-0199",
+    preview: "Do you do hot water tank replacements? How much roughly?",
+    time: "8:12 pm",
+    status: "needs reply",
+    transcript: [
+      { who: "assistant", text: "Sorry we missed your call! This is Bow River Plumbing. How can we help?" },
+      { who: "customer", text: "Do you do hot water tank replacements? How much roughly?" },
+      { who: "assistant", text: "Yes! Most 40–50 gal tank replacements are $1,800–$2,600 installed, depending on the model. Would you like a free quote visit?" },
+      { who: "customer", text: "Can someone call me to talk about tankless?" },
+    ],
   },
   {
-    id: "support-concierge",
-    name: "Support Concierge",
-    description: "Answers customer questions from the knowledge base with citations; escalates to Slack.",
-    status: "active",
-    model: "gemini-3.5-flash",
-    runs: 5_390,
-    successRate: 96.7,
-    lastRun: "1 min ago",
-    tools: ["Knowledge base", "Slack"],
-    trigger: "Chat widget",
+    id: "m3",
+    channel: "chat",
+    from: "Website visitor",
+    contact: "jen.k@example.com",
+    preview: "Asked about service area (Airdrie) and left email for a quote.",
+    time: "4:30 pm",
+    status: "new",
+    outcome: "Lead captured · Kitchen sink & dishwasher install",
+    transcript: [
+      { who: "customer", text: "Do you service Airdrie?" },
+      { who: "assistant", text: "Yes, we serve Airdrie, Cochrane, Okotoks and all of Calgary. What can we help with?" },
+      { who: "customer", text: "New kitchen sink and dishwasher install. Can I get a quote?" },
+      { who: "assistant", text: "Absolutely. What's the best email or phone for our team to send the quote?" },
+      { who: "customer", text: "jen.k@example.com" },
+    ],
   },
   {
-    id: "content-engine",
-    name: "Content Engine",
-    description: "Drafts weekly blog posts and social threads from product updates.",
-    status: "paused",
-    model: "gpt-6-astra",
-    runs: 466,
-    successRate: 99.1,
-    lastRun: "3 days ago",
-    tools: ["Web search", "Marketing Hub"],
-    trigger: "Schedule · Mondays 9:00",
+    id: "m4",
+    channel: "review",
+    from: "Priya S.",
+    contact: "Google",
+    preview: "★★★★★ “Fast, friendly and tidy. Fixed our leak the same day.”",
+    time: "Yesterday",
+    status: "needs reply",
+    transcript: [{ who: "customer", text: "Fast, friendly and tidy. Fixed our leak the same day. Highly recommend!" }],
   },
   {
-    id: "invoice-chaser",
-    name: "Invoice Chaser",
-    description: "Follows up on overdue Stripe invoices with polite, escalating reminders.",
-    status: "draft",
-    model: "claude-haiku-5-5",
-    runs: 0,
-    successRate: 0,
-    lastRun: "Never",
-    tools: ["Stripe", "Email"],
-    trigger: "Schedule · daily",
+    id: "m5",
+    channel: "form",
+    from: "Tom Becker",
+    contact: "(403) 555-0177",
+    preview: "Quote request: basement bathroom rough-in.",
+    time: "Yesterday",
+    status: "new",
+    transcript: [{ who: "customer", text: "Looking for a quote to rough in a basement bathroom in Evanston. Flexible on timing." }],
   },
 ];
 
-export const RUNS = [
-  { id: "run_8f2c1a", agent: "Lead Qualifier", status: "succeeded", duration: "41s", credits: 18, started: "4 min ago", trigger: "webhook" },
-  { id: "run_8f2b77", agent: "Support Concierge", status: "succeeded", duration: "3s", credits: 4, started: "6 min ago", trigger: "chat" },
-  { id: "run_8f2a10", agent: "Site Builder", status: "running", duration: "2m 10s", credits: 96, started: "9 min ago", trigger: "manual" },
-  { id: "run_8f2913", agent: "Lead Qualifier", status: "failed", duration: "12s", credits: 3, started: "48 min ago", trigger: "webhook" },
-  { id: "run_8f27c0", agent: "Content Engine", status: "succeeded", duration: "1m 22s", credits: 140, started: "3 days ago", trigger: "schedule" },
+export const LEADS = [
+  { id: "l1", name: "Jen K.", contact: "jen.k@example.com", need: "Kitchen sink & dishwasher install", source: "Website chat", status: "new", date: "Today" },
+  { id: "l2", name: "(587) 555-0199", contact: "(587) 555-0199", need: "Tankless water heater", source: "Text", status: "contacted", date: "Today" },
+  { id: "l3", name: "Tom Becker", contact: "(403) 555-0177", need: "Basement bathroom rough-in", source: "Website form", status: "new", date: "Yesterday" },
+  { id: "l4", name: "Alicia M.", contact: "(403) 555-0108", need: "Water softener", source: "Phone", status: "quoted", date: "Nov 28" },
+  { id: "l5", name: "Greg P.", contact: "greg@example.com", need: "Drain cleaning", source: "Website chat", status: "won", date: "Nov 27" },
 ];
 
-export const RUN_LOGS = [
-  { t: "00:00.000", level: "info", step: "trigger", msg: "Webhook received: lead jane@northwind.io" },
-  { t: "00:00.412", level: "info", step: "enrich", msg: "HubSpot: found company Northwind (120 employees, SaaS)" },
-  { t: "00:02.118", level: "info", step: "score", msg: "Model claude-sonnet-5-5 → score 87/100 (budget fit, urgent timeline)" },
-  { t: "00:02.120", level: "debug", step: "score", msg: "tokens in=1,842 out=312 · cost $0.0102" },
-  { t: "00:03.904", level: "info", step: "calendar", msg: "Found 3 open slots Tue–Thu" },
-  { t: "00:05.551", level: "info", step: "email", msg: "Sent booking email to jane@northwind.io" },
-  { t: "00:05.602", level: "warn", step: "crm", msg: "HubSpot rate limit hit, retrying in 2s" },
-  { t: "00:07.640", level: "info", step: "crm", msg: "Lead stage → Qualified" },
-  { t: "00:07.641", level: "info", step: "done", msg: "Run complete · 18 credits" },
+export const BOOKINGS = [
+  { id: "b1", customer: "Mike Daniels", service: "Furnace repair", when: "Tue, Dec 2 · 8:00 am", area: "Tuscany", source: "Phone (AI)", status: "confirmed" },
+  { id: "b2", customer: "Lena Ortiz", service: "Annual furnace tune-up", when: "Tue, Dec 2 · 1:00 pm", area: "Signal Hill", source: "Website", status: "confirmed" },
+  { id: "b3", customer: "Raj Patel", service: "Leaky faucet", when: "Wed, Dec 3 · 10:30 am", area: "Mahogany", source: "Text (AI)", status: "reminder sent" },
+  { id: "b4", customer: "Chris W.", service: "Quote visit — hot water tank", when: "Thu, Dec 4 · 9:00 am", area: "Airdrie", source: "Website chat", status: "confirmed" },
+];
+
+export const REVIEW_STATS = { rating: 4.9, total: 142, newThisMonth: 12, requestsSent: 58, responseRate: "21%" };
+
+export const REVIEWS = [
+  {
+    id: "r1",
+    author: "Priya S.",
+    rating: 5,
+    text: "Fast, friendly and tidy. Fixed our leak the same day. Highly recommend!",
+    date: "Yesterday",
+    replied: false,
+    draft: "Thank you so much, Priya! We're glad we could fix that leak quickly for you. — Sarah & the Bow River team",
+  },
+  {
+    id: "r2",
+    author: "Daniel R.",
+    rating: 5,
+    text: "Booked through their text line at 10 pm and had a tech here first thing in the morning. Great service.",
+    date: "Nov 28",
+    replied: true,
+    draft: "",
+  },
+  {
+    id: "r3",
+    author: "Megan L.",
+    rating: 4,
+    text: "Good work on the water heater. Arrival window was a bit wide but they called ahead.",
+    date: "Nov 25",
+    replied: false,
+    draft: "Thanks for the feedback, Megan! Glad the new water heater is working well. We're working on tighter arrival windows — appreciate you letting us know.",
+  },
+];
+
+export interface Assistant {
+  id: string;
+  name: string;
+  type: "chat" | "phone" | "sms" | "reviews";
+  enabled: boolean;
+  status: string;
+  handled30d: number;
+  detail: string;
+  greeting: string;
+}
+
+export const ASSISTANTS: Assistant[] = [
+  { id: "a1", name: "Website chat assistant", type: "chat", enabled: true, status: "Live on bowriverplumbing.ca", handled30d: 247, detail: "Answers questions, captures leads, books appointments", greeting: "Hi! I'm the Bow River assistant. How can we help today?" },
+  { id: "a2", name: "AI phone receptionist", type: "phone", enabled: true, status: "Answering (403) 555-0100 after hours", handled30d: 214, detail: "Answers after-hours & overflow calls, books jobs, flags emergencies", greeting: "Thanks for calling Bow River Plumbing & Heating…" },
+  { id: "a3", name: "Missed-call text back", type: "sms", enabled: true, status: "On", handled30d: 139, detail: "Texts anyone you miss within seconds", greeting: "Sorry we missed your call! How can we help?" },
+  { id: "a4", name: "Google review requests", type: "reviews", enabled: true, status: "Sends 2 hours after each job", handled30d: 58, detail: "Asks every customer for an honest review, one reminder", greeting: "Thanks for choosing Bow River! Would you leave us a quick review?" },
+];
+
+export const WEBSITE_PROJECT = {
+  name: "bowriverplumbing.ca — redesign",
+  progress: 72,
+  stage: "Your review",
+  previewUrl: "https://preview.axionassist.com/bow-river",
+  liveUrl: "https://bowriverplumbing.ca",
+  manager: "Axion Assist team",
+  stages: [
+    { name: "Discovery call", status: "done", date: "Nov 10" },
+    { name: "Design", status: "done", date: "Nov 17" },
+    { name: "Build", status: "done", date: "Nov 26" },
+    { name: "Your review", status: "current", date: "Due Dec 4" },
+    { name: "Launch", status: "upcoming", date: "Target Dec 8" },
+  ],
+  updates: [
+    { date: "Nov 30", text: "All pages built. Preview link ready for your review." },
+    { date: "Nov 26", text: "Booking form connected to your Google Calendar." },
+    { date: "Nov 19", text: "Homepage design approved." },
+  ],
+};
+
+export const BUSINESS_INFO = {
+  hours: [
+    { day: "Mon–Fri", time: "7:00 am – 6:00 pm" },
+    { day: "Saturday", time: "8:00 am – 2:00 pm" },
+    { day: "Sunday", time: "Emergencies only" },
+  ],
+  serviceArea: "Calgary, Airdrie, Cochrane, Okotoks, Chestermere",
+  services: [
+    { name: "Furnace repair", price: "Service call $129 + parts" },
+    { name: "Hot water tank replacement", price: "$1,800–$2,600 installed" },
+    { name: "Drain cleaning", price: "From $189" },
+    { name: "Leak repair", price: "From $149" },
+  ],
+  faqs: [
+    { q: "Do you offer emergency service?", a: "Yes, 24/7 for no heat and active leaks. After-hours rate applies." },
+    { q: "Do you offer financing?", a: "Yes, for installs over $1,500 (OAC)." },
+    { q: "Are you licensed and insured?", a: "Yes — licensed journeyman plumbers and gasfitters, fully insured." },
+  ],
+};
+
+export const REQUESTS = [
+  { id: "R-1042", type: "Website change", subject: "Add financing info to the Water Heaters page", status: "in progress", updated: "2 h ago" },
+  { id: "R-1038", type: "Assistant", subject: "Teach the assistant our new Sunday emergency rate", status: "done", updated: "Nov 27" },
+  { id: "R-1031", type: "Question", subject: "Can we get a second phone number for Airdrie?", status: "answered", updated: "Nov 22" },
+];
+
+export const PLAN = {
+  name: "Growth",
+  monthly: "$249",
+  includes: ["Website hosting & care", "Website chat assistant", "Online booking", "Google review automation"],
+  addOns: [{ name: "AI phone & text receptionist", price: "$249/mo" }],
+  nextInvoice: "Dec 15, 2026",
+};
+
+export const INVOICES = [
+  { id: "INV-2026-114", date: "Nov 15, 2026", amount: "$522.90", status: "paid", note: "Growth + Phone add-on, incl. GST" },
+  { id: "INV-2026-097", date: "Oct 15, 2026", amount: "$522.90", status: "paid", note: "" },
+  { id: "INV-2026-071", date: "Sep 15, 2026", amount: "$3,045.00", status: "paid", note: "Website setup, incl. GST" },
+];
+
+export const NOTIFICATIONS = [
+  { id: "n1", title: "Text needs a reply", body: "(587) 555-0199 asked to talk about tankless.", time: "8:12 pm", unread: true, href: "/dashboard/inbox" },
+  { id: "n2", title: "New 5★ review from Priya S.", body: "A reply draft is ready.", time: "Yesterday", unread: true, href: "/dashboard/reviews" },
+  { id: "n3", title: "Website preview ready", body: "Please review by Dec 4.", time: "Nov 30", unread: false, href: "/dashboard/website" },
+];
+
+/* ================================================================== */
+/* Admin (Axion Assist team) view                                      */
+/* ================================================================== */
+
+export const ADMIN_TEAM = [
+  { id: "t1", name: "Master Admin", email: "master@axionassist.com", role: "master_admin", lastActive: "Now" },
+  { id: "t2", name: "Agents Admin", email: "agents@axionassist.com", role: "agents_admin", lastActive: "1 h ago" },
+];
+
+export const CLIENTS = [
+  { id: "c1", business: "Bow River Plumbing & Heating", industry: "Trades", owner: "Sarah Chen", phone: "(403) 555-0100", plan: "Growth + Phone", mrr: 498, status: "active", since: "Sep 2026" },
+  { id: "c2", business: "Peak Smile Dental", industry: "Clinic", owner: "Dr. Omar Haddad", phone: "(403) 555-0111", plan: "Pro", mrr: 449, status: "active", since: "Oct 2026" },
+  { id: "c3", business: "Kensington Cuts", industry: "Salon", owner: "Maya Ito", phone: "(587) 555-0122", plan: "Growth", mrr: 249, status: "onboarding", since: "Nov 2026" },
+  { id: "c4", business: "Marda Loop Bistro", industry: "Restaurant", owner: "Luca Romano", phone: "(403) 555-0133", plan: "Starter", mrr: 49, status: "active", since: "Aug 2026" },
+  { id: "c5", business: "Foothills Auto Care", industry: "Auto", owner: "Jake Miller", phone: "(403) 555-0144", plan: "Chat assistant", mrr: 149, status: "trial", since: "Nov 2026" },
+];
+
+export const BUILD_STAGES = ["Discovery", "Design", "Build", "Client review", "Launched"] as const;
+
+export const BUILDS = [
+  { id: "p1", client: "Bow River Plumbing & Heating", item: "Website redesign", stage: "Client review", progress: 72, due: "Dec 8", owner: "Master Admin" },
+  { id: "p2", client: "Kensington Cuts", item: "New website + booking", stage: "Design", progress: 30, due: "Dec 15", owner: "Master Admin" },
+  { id: "p3", client: "Kensington Cuts", item: "Chat assistant setup", stage: "Discovery", progress: 10, due: "Dec 15", owner: "Agents Admin" },
+  { id: "p4", client: "Foothills Auto Care", item: "Chat assistant (trial)", stage: "Build", progress: 60, due: "Dec 5", owner: "Agents Admin" },
+  { id: "p5", client: "Peak Smile Dental", item: "AI phone receptionist", stage: "Launched", progress: 100, due: "Nov 20", owner: "Agents Admin" },
+  { id: "p6", client: "Marda Loop Bistro", item: "Reservations page", stage: "Build", progress: 45, due: "Dec 10", owner: "Master Admin" },
+];
+
+export const CLIENT_AGENTS = [
+  { id: "bow-river-phone", client: "Bow River Plumbing & Heating", name: "Phone receptionist", type: "phone", status: "active", handled30d: 214, attention: 0, lastActivity: "4 min ago" },
+  { id: "bow-river-chat", client: "Bow River Plumbing & Heating", name: "Website chat", type: "chat", status: "active", handled30d: 247, attention: 1, lastActivity: "1 h ago" },
+  { id: "peak-smile-phone", client: "Peak Smile Dental", name: "Phone receptionist", type: "phone", status: "active", handled30d: 402, attention: 2, lastActivity: "2 min ago" },
+  { id: "kensington-chat", client: "Kensington Cuts", name: "Booking chat", type: "chat", status: "draft", handled30d: 0, attention: 0, lastActivity: "In setup" },
+  { id: "foothills-chat", client: "Foothills Auto Care", name: "Website chat (trial)", type: "chat", status: "testing", handled30d: 37, attention: 3, lastActivity: "20 min ago" },
 ];
 
 export const AGENT_GRAPH = {
   nodes: [
-    { id: "trigger", type: "axion", position: { x: 0, y: 120 }, data: { kind: "trigger", label: "New lead", detail: "Webhook" } },
-    { id: "enrich", type: "axion", position: { x: 210, y: 40 }, data: { kind: "tool", label: "Enrich", detail: "HubSpot" } },
-    { id: "kb", type: "axion", position: { x: 210, y: 210 }, data: { kind: "memory", label: "Knowledge", detail: "pgvector · 1.2k chunks" } },
-    { id: "llm", type: "axion", position: { x: 420, y: 120 }, data: { kind: "model", label: "Score lead", detail: "Claude Sonnet" } },
-    { id: "branch", type: "axion", position: { x: 630, y: 120 }, data: { kind: "condition", label: "Score ≥ 70?", detail: "Condition" } },
-    { id: "book", type: "axion", position: { x: 840, y: 30 }, data: { kind: "tool", label: "Book call", detail: "Google Calendar" } },
-    { id: "nurture", type: "axion", position: { x: 840, y: 220 }, data: { kind: "tool", label: "Nurture email", detail: "Resend" } },
+    { id: "trigger", type: "axion", position: { x: 0, y: 120 }, data: { kind: "trigger", label: "Incoming call", detail: "(403) 555-0100" } },
+    { id: "kb", type: "axion", position: { x: 210, y: 210 }, data: { kind: "memory", label: "Business info", detail: "Hours · prices · FAQs" } },
+    { id: "hours", type: "axion", position: { x: 210, y: 40 }, data: { kind: "condition", label: "Open now?", detail: "Business hours" } },
+    { id: "llm", type: "axion", position: { x: 420, y: 120 }, data: { kind: "model", label: "Answer & qualify", detail: "Voice AI" } },
+    { id: "branch", type: "axion", position: { x: 630, y: 120 }, data: { kind: "condition", label: "Emergency?", detail: "No heat / active leak" } },
+    { id: "book", type: "axion", position: { x: 840, y: 30 }, data: { kind: "tool", label: "Book appointment", detail: "Google Calendar" } },
+    { id: "notify", type: "axion", position: { x: 840, y: 220 }, data: { kind: "tool", label: "Text the owner", detail: "SMS" } },
   ],
   edges: [
-    { id: "e1", source: "trigger", target: "enrich" },
+    { id: "e1", source: "trigger", target: "hours" },
     { id: "e2", source: "trigger", target: "kb" },
-    { id: "e3", source: "enrich", target: "llm" },
+    { id: "e3", source: "hours", target: "llm" },
     { id: "e4", source: "kb", target: "llm" },
     { id: "e5", source: "llm", target: "branch" },
-    { id: "e6", source: "branch", target: "book", label: "yes" },
-    { id: "e7", source: "branch", target: "nurture", label: "no" },
+    { id: "e6", source: "branch", target: "book", label: "no" },
+    { id: "e7", source: "branch", target: "notify", label: "yes" },
   ],
 };
 
-export const PROJECTS = [
-  { id: "kinetix-arch", name: "Kinetix Architecture", status: "live", framework: "Next.js", url: "kinetix-arch.com", repo: "axion/kinetix-arch", updated: "1 h ago" },
-  { id: "landing-v2", name: "Axion Landing v2", status: "building", framework: "Next.js", url: "landing-v2-preview.axion.dev", repo: "axion/landing-v2", updated: "22 min ago" },
-  { id: "aether-config", name: "Aether EV Configurator", status: "live", framework: "Next.js + Three.js", url: "aether.drive", repo: "axion/aether-config", updated: "2 days ago" },
-  { id: "pulseflow", name: "PulseFlow Marketing", status: "draft", framework: "Next.js", url: "—", repo: "—", updated: "Nov 20" },
+export const RUN_LOGS = [
+  { t: "00:00.000", level: "info", step: "call", msg: "Incoming call from (403) 555-0142 · after hours" },
+  { t: "00:01.120", level: "info", step: "greet", msg: "Greeting played: Bow River Plumbing & Heating" },
+  { t: "00:09.430", level: "info", step: "intent", msg: "Caller: furnace stopped working → service request" },
+  { t: "00:09.431", level: "info", step: "rules", msg: "Not an emergency (heat partially working) → offer booking" },
+  { t: "00:15.880", level: "info", step: "calendar", msg: "Slots offered: Tue 8:00 am, Tue 1:00 pm" },
+  { t: "00:24.010", level: "info", step: "book", msg: "Booked Tue 8:00 am · Furnace repair · Tuscany" },
+  { t: "00:24.600", level: "info", step: "sms", msg: "Confirmation text sent to customer" },
+  { t: "00:24.900", level: "info", step: "sms", msg: "Summary texted to owner" },
+  { t: "00:25.010", level: "info", step: "done", msg: "Call complete · 1m 32s" },
 ];
 
-export const PROJECT_FILES: Record<string, string> = {
-  "app/page.tsx": `import { Hero } from "@/components/hero";
-import { Features } from "@/components/features";
-
-export default function Home() {
-  return (
-    <main>
-      <Hero
-        title="Architecture you can walk through"
-        subtitle="Explore every project in real-time 3D."
-      />
-      <Features />
-    </main>
-  );
-}
-`,
-  "components/hero.tsx": `export function Hero({ title, subtitle }: { title: string; subtitle: string }) {
-  return (
-    <section className="min-h-screen grid place-items-center bg-black text-white">
-      <div className="text-center">
-        <h1 className="text-6xl font-semibold tracking-tight">{title}</h1>
-        <p className="mt-4 text-lg text-zinc-400">{subtitle}</p>
-      </div>
-    </section>
-  );
-}
-`,
-  "tailwind.config.ts": `export default {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
-  theme: { extend: { colors: { brand: "#00E5D1" } } },
-};
-`,
-};
-
-export const TEMPLATES = [
-  { id: "t1", kind: "agent", name: "Lead Qualifier", description: "Score and route inbound leads, book calls.", uses: 1240 },
-  { id: "t2", kind: "agent", name: "Support Concierge", description: "RAG answers with citations + Slack escalation.", uses: 980 },
-  { id: "t3", kind: "agent", name: "PR Reviewer", description: "Reviews GitHub pull requests and suggests fixes.", uses: 610 },
-  { id: "t4", kind: "agent", name: "Meeting Notes → Tasks", description: "Turns transcripts into tasks and follow-up emails.", uses: 455 },
-  { id: "t5", kind: "website", name: "3D Product Launch", description: "Three.js hero, scroll story, waitlist.", uses: 820 },
-  { id: "t6", kind: "website", name: "SaaS Marketing Site", description: "Pricing, docs, blog and changelog.", uses: 1310 },
-  { id: "t7", kind: "website", name: "Agency Portfolio", description: "Case studies with parallax and filters.", uses: 540 },
-  { id: "t8", kind: "website", name: "Local Business", description: "Bookings, reviews, maps and SEO.", uses: 760 },
+export const ALL_REQUESTS = [
+  { id: "R-1044", client: "Foothills Auto Care", type: "Assistant", subject: "Assistant gave wrong Saturday hours", priority: "high", status: "open", assignee: "Agents Admin", updated: "20 min ago" },
+  { id: "R-1043", client: "Peak Smile Dental", type: "Assistant", subject: "Add Dr. Lee to the booking options", priority: "normal", status: "open", assignee: "Agents Admin", updated: "1 h ago" },
+  { id: "R-1042", client: "Bow River Plumbing & Heating", type: "Website change", subject: "Add financing info to Water Heaters page", priority: "normal", status: "in progress", assignee: "Master Admin", updated: "2 h ago" },
+  { id: "R-1040", client: "Marda Loop Bistro", type: "Question", subject: "Can the chat take catering orders?", priority: "low", status: "open", assignee: "Unassigned", updated: "Yesterday" },
 ];
 
-export const INTEGRATION_STATUS = [
-  { id: "github", name: "GitHub", connected: true, detail: "axion-studio · 14 repos" },
-  { id: "anthropic", name: "Claude (Anthropic)", connected: true, detail: "Platform credits" },
-  { id: "google", name: "Gemini (Google)", connected: true, detail: "Platform credits" },
-  { id: "openai", name: "OpenAI", connected: false, detail: "Use platform credits or add your key" },
-  { id: "figma", name: "Figma", connected: false, detail: "Import frames and assets" },
-  { id: "vercel", name: "Vercel", connected: true, detail: "Team: axion" },
-  { id: "slack", name: "Slack", connected: true, detail: "#agent-runs" },
-  { id: "hubspot", name: "HubSpot", connected: false, detail: "Sync leads and contacts" },
+export const SALES_LEADS = [
+  { id: "AX-418230", name: "Nadia Q.", business: "Nadia's Nail Studio", contact: "(403) 555-0155", interest: "Website + AI assistant", status: "new", source: "Website chat", date: "Today" },
+  { id: "AX-417902", name: "Ben T.", business: "Crowfoot Physio", contact: "ben@example.com", interest: "AI phone receptionist", status: "call booked", source: "Contact form", date: "Yesterday" },
+  { id: "AX-417655", name: "Ava M.", business: "Inglewood Pet Grooming", contact: "(587) 555-0166", interest: "Google reviews", status: "proposal sent", source: "Referral", date: "Nov 26" },
+];
+
+export const MEETINGS = [
+  { id: "mt1", title: "Discovery call", with: "Crowfoot Physio (Ben T.)", when: "Today · 3:00 pm", type: "Video", owner: "Agents Admin" },
+  { id: "mt2", title: "Website review", with: "Bow River Plumbing (Sarah)", when: "Thu · 10:00 am", type: "Video", owner: "Master Admin" },
+  { id: "mt3", title: "Assistant training session", with: "Kensington Cuts (Maya)", when: "Fri · 11:30 am", type: "In person", owner: "Agents Admin" },
+  { id: "mt4", title: "Monthly check-in", with: "Peak Smile Dental", when: "Mon · 9:00 am", type: "Phone", owner: "Agents Admin" },
 ];
 
 export const CAMPAIGNS = [
-  { id: "m1", name: "Black Friday 3D", status: "running", channels: ["Email", "LinkedIn"], reach: 4210, ctr: 6.8, conversions: 112 },
-  { id: "m2", name: "AI Agents webinar", status: "scheduled", channels: ["Email", "X"], reach: 0, ctr: 0, conversions: 0 },
-  { id: "m3", name: "Case study: Vanguard Legal", status: "done", channels: ["Blog", "LinkedIn"], reach: 18_900, ctr: 3.1, conversions: 64 },
+  { id: "m1", name: "Bow River — furnace tune-up promo", client: "Bow River Plumbing & Heating", status: "running", channels: ["Email", "Facebook"], reach: 1840, results: "23 bookings" },
+  { id: "m2", name: "Peak Smile — new patient special", client: "Peak Smile Dental", status: "scheduled", channels: ["Instagram", "Google"], reach: 0, results: "—" },
+  { id: "m3", name: "Axion Assist — Calgary small business tips", client: "Axion Assist (us)", status: "running", channels: ["LinkedIn", "Email"], reach: 960, results: "4 leads" },
 ];
-
-export const FILES = [
-  { id: "f1", name: "Brand guidelines.pdf", size: "4.2 MB", chunks: 86, indexed: true, uploaded: "Nov 12" },
-  { id: "f2", name: "Pricing FAQ.md", size: "18 KB", chunks: 12, indexed: true, uploaded: "Nov 18" },
-  { id: "f3", name: "Support macros.csv", size: "240 KB", chunks: 310, indexed: true, uploaded: "Nov 21" },
-  { id: "f4", name: "Q4 roadmap.docx", size: "1.1 MB", chunks: 0, indexed: false, uploaded: "Just now" },
-];
-
-export const TEAM_MEMBERS = [
-  { id: "u1", name: "Nigel Noori", email: "nigel@axionassist.com", role: "owner", joined: "Sep 2026" },
-  { id: "u2", name: "Maya Chen", email: "maya@axionassist.com", role: "admin", joined: "Nov 2026" },
-  { id: "u3", name: "Omar Haddad", email: "omar@axionassist.com", role: "member", joined: "Nov 2026" },
-];
-
-export const INVOICES = [
-  { id: "in_1Q", date: "Nov 1, 2026", amount: "$99.00", status: "paid" },
-  { id: "in_1P", date: "Oct 15, 2026", amount: "$65.00", status: "paid", note: "50k credit pack" },
-  { id: "in_1O", date: "Oct 1, 2026", amount: "$99.00", status: "paid" },
-];
-
-export const API_KEYS = [
-  { id: "k1", name: "Production website", prefix: "ax_live_3f9a", created: "Oct 2, 2026", lastUsed: "2 min ago" },
-  { id: "k2", name: "Zapier", prefix: "ax_live_b21c", created: "Nov 9, 2026", lastUsed: "Yesterday" },
-];
-
-export const NOTIFICATIONS = [
-  { id: "n1", title: "Site Builder needs approval", body: "Merge PR #128 into main?", time: "9 min ago", unread: true },
-  { id: "n2", title: "Lead Qualifier run failed", body: "HubSpot token expired — reconnect HubSpot.", time: "48 min ago", unread: true },
-  { id: "n3", title: "80% of monthly credits used", body: "Top up or upgrade to avoid pauses.", time: "Yesterday", unread: false },
-  { id: "n4", title: "Maya Chen accepted your invite", body: "", time: "Nov 26", unread: false },
-];
-
-export const TICKETS = [
-  { id: "T-1042", subject: "Custom domain SSL pending", status: "pending", updated: "2 h ago" },
-  { id: "T-1031", subject: "How do I export agent logs?", status: "resolved", updated: "Nov 22" },
-];
-
-/* ---------------- Admin ---------------- */
 
 export const ADMIN_STATS = [
-  { label: "MRR", value: "$18,420", delta: "+12%" },
-  { label: "Active workspaces", value: "286", delta: "+31" },
-  { label: "AI cost (30d)", value: "$3,912", delta: "21% of revenue" },
-  { label: "Signups (7d)", value: "74", delta: "+9%" },
+  { label: "Monthly recurring revenue", value: "$1,394", delta: "+$498 this month" },
+  { label: "Active clients", value: "5", delta: "+2 this month" },
+  { label: "AI & phone costs (30d)", value: "$212", delta: "15% of revenue" },
+  { label: "Open requests", value: "4", delta: "1 high priority" },
 ];
 
-export const ADMIN_USERS = [
-  { id: "u1", name: "Nigel Noori", email: "nigel@axionassist.com", plan: "pro", workspaces: 2, status: "active", joined: "Sep 2026" },
-  { id: "u4", name: "Lena Park", email: "lena@brightloop.co", plan: "agency", workspaces: 6, status: "active", joined: "Oct 2026" },
-  { id: "u5", name: "Diego Alvarez", email: "diego@fernhill.dev", plan: "starter", workspaces: 1, status: "active", joined: "Nov 2026" },
-  { id: "u6", name: "spam-bot-12", email: "x9@tempmail.io", plan: "free", workspaces: 1, status: "suspended", joined: "Nov 2026" },
+export const AUDIT_LOG = [
+  { when: "Today 1:02 pm", who: "Master Admin", action: "Signed in", target: "" },
+  { when: "Today 12:40 pm", who: "Agents Admin", action: "Updated assistant", target: "Foothills Auto Care · Website chat" },
+  { when: "Yesterday", who: "Master Admin", action: "Changed plan", target: "Bow River → Growth + Phone" },
 ];
 
-export const LEADS = [
-  { id: "AX-418230", name: "Jane Doe", email: "jane@northwind.io", company: "Northwind", service: "AI Agents", budget: "$25k – $50k", status: "new", source: "contact_form", date: "Today" },
-  { id: "AX-417902", name: "Sam Patel", email: "sam@helio.health", company: "Helio Health", service: "Web Development", budget: "$50k – $100k", status: "contacted", source: "ai_chat", date: "Yesterday" },
-  { id: "AX-417655", name: "Ava Martin", email: "ava@martinlaw.ca", company: "Martin Law", service: "AI Agents", budget: "$10k – $25k", status: "qualified", source: "contact_form", date: "Nov 26" },
-];
+export const USAGE_SERIES = Array.from({ length: 30 }, (_, i) => {
+  const d = new Date(Date.UTC(2026, 10, 1 + i));
+  return {
+    date: d.toISOString().slice(5, 10),
+    revenue: Math.round(30 + i * 1.6 + (i % 7) * 3),
+    cost: Math.round(4 + 3 * Math.sin(i / 3) + i * 0.15),
+    conversations: Math.round(40 + 15 * Math.sin(i / 4) + i * 1.5),
+  };
+});

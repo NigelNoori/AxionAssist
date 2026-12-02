@@ -9,31 +9,27 @@ const COLUMNS = [
   {
     title: "Services",
     links: [
-      { label: "Web Development", href: "/services/web-development" },
-      { label: "AI Agents", href: "/services/ai-agents" },
-      { label: "Design", href: "/services/design" },
-      { label: "Marketing", href: "/services/marketing" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Websites", href: "/services/websites" },
+      { label: "AI Chat Assistant", href: "/services/ai-chatbots" },
+      { label: "Phone & Text Receptionist", href: "/services/ai-receptionist" },
+      { label: "Google Reviews", href: "/services/google-reviews" },
+      { label: "Local SEO & Marketing", href: "/services/local-marketing" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Work", href: "/work" },
-      { label: "Careers", href: "/careers" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
-      { label: "Integrations", href: "/integrations" },
     ],
   },
   {
-    title: "Resources",
+    title: "Clients",
     links: [
-      { label: "Blog", href: "/blog" },
-      { label: "Docs", href: "/docs" },
-      { label: "Changelog", href: "/changelog" },
-      { label: "Log in", href: "/login" },
-      { label: "Sign up", href: "/signup" },
+      { label: "Client login", href: "/login" },
+      { label: "Book a free call", href: "/contact" },
     ],
   },
 ];
@@ -75,14 +71,13 @@ export function SiteFooter() {
           <div className="lg:col-span-4 space-y-5">
             <AxionLogo size="md" />
             <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-xs">
-              3D websites, full-stack platforms and autonomous AI agents for ambitious founders and brands.
-              Built in {SITE.location}.
+              Websites and AI assistants for local small businesses. Based in {SITE.location}, serving {SITE.serviceArea}.
             </p>
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-600 dark:text-zinc-400">
-              <a href={SITE.social.x} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">X</a>
-              <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">LinkedIn</a>
-              <a href={SITE.social.github} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">GitHub</a>
+              <a href={SITE.social.facebook} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">Facebook</a>
               <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">Instagram</a>
+              <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">LinkedIn</a>
+              <span>{SITE.phone}</span>
             </div>
           </div>
 
@@ -104,9 +99,9 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#0B1215] dark:text-zinc-300">Weekly AI &amp; web briefs</h3>
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#0B1215] dark:text-zinc-300">Monthly tips</h3>
             <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-              One short breakdown every Tuesday on 3D performance and AI agents.
+              One short email a month with tips to get more customers online.
             </p>
             <form onSubmit={subscribe} className="flex items-center gap-2">
               <label htmlFor="footer-email" className="sr-only">Email address</label>

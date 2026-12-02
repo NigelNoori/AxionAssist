@@ -1,81 +1,80 @@
 import Link from "next/link";
-import { ArrowUpRight, Bot, GitPullRequest, Mail, Rocket, UserPlus } from "lucide-react";
+import { ArrowRight, CalendarCheck, Globe, Star } from "lucide-react";
 import { Badge, Button, PageHeader, Panel, StatCard } from "@/components/dashboard/ui";
-import { SimpleBars, TrendArea } from "@/components/dashboard/charts";
+import { TrendArea } from "@/components/dashboard/charts";
+import { ChannelIcon, CHANNEL_LABEL } from "@/components/client/ChannelIcon";
 import { getViewer } from "@/lib/auth/session";
-import { ACTIVITY, AGENTS, MODEL_SPLIT, OVERVIEW_STATS, USAGE_SERIES } from "@/lib/demo-data";
-
-const ICONS = { bot: Bot, git: GitPullRequest, rocket: Rocket, mail: Mail, user: UserPlus } as const;
+import { ACTIVITY_SERIES, BOOKINGS, CLIENT_STATS, INBOX, REVIEW_STATS, WEBSITE_PROJECT } from "@/lib/demo-data";
 
 export const metadata = { title: "Overview" };
 
-export default async function OverviewPage({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
+export default async function OverviewPage() {
   const viewer = await getViewer();
-  const { welcome } = await searchParams;
   const first = viewer.user.name.split(" ")[0];
+  const needsReply = INBOX.filter((m) => m.status !== "handled");
   return (
     <>
-      {welcome && (
-        <div className="mb-6 rounded-2xl border border-[#00E5D1]/40 bg-[#00E5D1]/10 p-5 text-sm">
-          <b>Welcome to Axion Assist, {first}!</b> Start with a chat, or create your first agent from a template.
-        </div>
-      )}
       <PageHeader
         title={`Good to see you, ${first}`}
-        description="Here’s what your agents, sites and campaigns did in the last 30 days."
-        actions={
-          <>
-            <Button href="/dashboard/chat">New chat</Button>
-            <Button href="/dashboard/agents/new" variant="primary">New agent</Button>
-          </>
-        }
+        description="What your website and AI assistants did for your business in the last 30 days."
+        actions={<Button href="/dashboard/inbox" variant="primary">Open inbox</Button>}
       />
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-        {OVERVIEW_STATS.map((s) => (
-          <StatCard key={s.label} {...s} />
-        ))}
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {CLIENT_STATS.map((s) => <StatCard key={s.label} {...s} />)}
       </div>
-      <div className="mt-6 grid xl:grid-cols-3 gap-6">
-        <Panel title="AI credits used per day" className="xl:col-span-2" action={<span className="font-mono text-xs text-slate-500">Nov 2026</span>}>
-          <TrendArea data={USAGE_SERIES} x="date" y="credits" unit="credits" />
+
+      <div className="mt-6 grid lg:grid-cols-[1.5fr_1fr] gap-6">
+        <Panel title="Conversations handled per day">
+          <TrendArea data={ACTIVITY_SERIES} x="date" y="conversations" unit="conversations" />
+          <p className="mt-3 text-xs text-slate-500 dark:text-zinc-400">Calls, texts and chats answered by your assistants (including after hours).</p>
         </Panel>
-        <Panel title="Usage by model (%)">
-          <SimpleBars data={MODEL_SPLIT} x="name" y="value" unit="%" horizontal height={260} />
-        </Panel>
-      </div>
-      <div className="mt-6 grid xl:grid-cols-3 gap-6">
-        <Panel title="Agents" className="xl:col-span-2" action={<Link href="/dashboard/agents" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">View all</Link>} padded={false}>
+
+        <Panel title={`Needs your attention (${needsReply.length})`} action={<Link href="/dashboard/inbox" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">View all</Link>} padded={false}>
           <ul className="divide-y divide-[#D5E1E3] dark:divide-[#22222C]">
-            {AGENTS.slice(0, 4).map((a) => (
-              <li key={a.id}>
-                <Link href={`/dashboard/agents/${a.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-[#121218]">
-                  <span className="w-9 h-9 rounded-xl bg-[#00E5D1]/10 border border-[#00E5D1]/25 flex items-center justify-center"><Bot className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /></span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium">{a.name}</div>
-                    <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">{a.trigger} · last run {a.lastRun}</div>
-                  </div>
-                  <Badge>{a.status}</Badge>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400" />
+            {needsReply.map((m) => (
+              <li key={m.id}>
+                <Link href={`/dashboard/inbox#${m.id}`} className="flex gap-3 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-[#111116]">
+                  <span className="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] flex items-center justify-center"><ChannelIcon channel={m.channel} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2 text-sm font-medium"><span className="truncate">{m.from}</span><Badge>{m.status}</Badge></span>
+                    <span className="block text-xs text-slate-500 dark:text-zinc-400 truncate">{CHANNEL_LABEL[m.channel]} · {m.preview}</span>
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </Panel>
-        <Panel title="Recent activity" padded={false}>
-          <ul className="divide-y divide-[#D5E1E3] dark:divide-[#22222C]">
-            {ACTIVITY.map((a) => {
-              const Icon = ICONS[a.icon as keyof typeof ICONS];
-              return (
-                <li key={a.id} className="flex gap-3 px-5 py-3.5">
-                  <Icon className="w-4 h-4 mt-0.5 shrink-0 text-[#008A7E] dark:text-[#00E5D1]" />
-                  <div>
-                    <div className="text-sm">{a.text}</div>
-                    <div className="text-xs text-slate-500 dark:text-zinc-500">{a.time}</div>
-                  </div>
-                </li>
-              );
-            })}
+      </div>
+
+      <div className="mt-6 grid md:grid-cols-3 gap-6">
+        <Panel title={<span className="inline-flex items-center gap-2"><CalendarCheck className="w-4 h-4" /> Upcoming bookings</span>} action={<Link href="/dashboard/leads" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">All</Link>}>
+          <ul className="space-y-3 text-sm">
+            {BOOKINGS.slice(0, 3).map((b) => (
+              <li key={b.id}>
+                <div className="font-medium">{b.customer} · {b.service}</div>
+                <div className="text-xs text-slate-500 dark:text-zinc-400">{b.when} · {b.area}</div>
+              </li>
+            ))}
           </ul>
+        </Panel>
+
+        <Panel title={<span className="inline-flex items-center gap-2"><Star className="w-4 h-4" /> Google reviews</span>} action={<Link href="/dashboard/reviews" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Reply</Link>}>
+          <div className="flex items-end gap-2">
+            <span className="font-heading text-4xl font-semibold tabular-nums">{REVIEW_STATS.rating}</span>
+            <span className="pb-1.5 text-amber-500" aria-hidden>★★★★★</span>
+          </div>
+          <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{REVIEW_STATS.total} reviews · <b className="text-[#008A7E] dark:text-[#00E5D1]">+{REVIEW_STATS.newThisMonth}</b> this month</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">{REVIEW_STATS.requestsSent} review requests sent automatically</p>
+        </Panel>
+
+        <Panel title={<span className="inline-flex items-center gap-2"><Globe className="w-4 h-4" /> Your website</span>} action={<Link href="/dashboard/website" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Details</Link>}>
+          <div className="text-sm font-medium">{WEBSITE_PROJECT.name}</div>
+          <div className="mt-3 h-2 rounded-full bg-[#D5E1E3] dark:bg-[#22222C] overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-[#008A7E] to-[#00E5D1]" style={{ width: `${WEBSITE_PROJECT.progress}%` }} />
+          </div>
+          <div className="mt-2 flex justify-between text-xs text-slate-500 dark:text-zinc-400"><span>Stage: <b className="text-[#0B1215] dark:text-white">{WEBSITE_PROJECT.stage}</b></span><span>{WEBSITE_PROJECT.progress}%</span></div>
+          <Link href="/dashboard/website" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1]">Review your preview <ArrowRight className="w-3.5 h-3.5" /></Link>
         </Panel>
       </div>
     </>

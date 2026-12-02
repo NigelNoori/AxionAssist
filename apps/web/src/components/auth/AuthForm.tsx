@@ -5,14 +5,6 @@ import { useActionState } from "react";
 import { Loader2, Mail } from "lucide-react";
 import { signInWithEmail, signInWithProvider } from "@/lib/auth/actions";
 
-function GitHubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
-      <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-    </svg>
-  );
-}
-
 function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
@@ -24,23 +16,19 @@ function GoogleIcon() {
   );
 }
 
-export function AuthForm({ mode, callbackUrl = "/dashboard" }: { mode: "login" | "signup"; callbackUrl?: string }) {
+export function AuthForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string }) {
   const [state, emailAction, pending] = useActionState(signInWithEmail, undefined);
   const btn =
     "w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] text-sm font-medium hover:border-[#00E5D1] transition-colors cursor-pointer";
 
   return (
     <div>
-      <h1 className="font-heading text-3xl font-semibold">{mode === "login" ? "Welcome back" : "Create your workspace"}</h1>
+      <h1 className="font-heading text-3xl font-semibold">Client login</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
-        {mode === "login" ? "Log in to your Axion Assist workspace." : "Free forever plan · 500 AI credits a month · no card needed."}
+        See your calls, chats, leads, bookings and reviews.
       </p>
 
       <div className="mt-8 space-y-3">
-        <form action={signInWithProvider.bind(null, "github")}>
-          <input type="hidden" name="callbackUrl" value={callbackUrl} />
-          <button className={btn}><GitHubIcon /> Continue with GitHub</button>
-        </form>
         <form action={signInWithProvider.bind(null, "google")}>
           <input type="hidden" name="callbackUrl" value={callbackUrl} />
           <button className={btn}><GoogleIcon /> Continue with Google</button>
@@ -52,9 +40,9 @@ export function AuthForm({ mode, callbackUrl = "/dashboard" }: { mode: "login" |
       </div>
 
       <form action={emailAction} className="space-y-3">
-        <input type="hidden" name="callbackUrl" value={mode === "signup" ? "/onboarding" : callbackUrl} />
+        <input type="hidden" name="callbackUrl" value={callbackUrl} />
         <label className="block">
-          <span className="text-sm font-medium">Work email</span>
+          <span className="text-sm font-medium">Email</span>
           <input
             name="email"
             type="email"
@@ -71,17 +59,12 @@ export function AuthForm({ mode, callbackUrl = "/dashboard" }: { mode: "login" |
       </form>
 
       <p className="mt-6 text-sm text-slate-600 dark:text-zinc-400">
-        {mode === "login" ? (
-          <>New here? <Link href="/signup" className="font-medium text-[#008A7E] dark:text-[#00E5D1]">Create an account</Link> · <Link href="/forgot-password" className="hover:underline">Trouble signing in?</Link></>
-        ) : (
-          <>Already have an account? <Link href="/login" className="font-medium text-[#008A7E] dark:text-[#00E5D1]">Log in</Link></>
-        )}
+        Not a client yet? <Link href="/contact" className="font-medium text-[#008A7E] dark:text-[#00E5D1]">Book a free call</Link> ·{" "}
+        <Link href="/forgot-password" className="hover:underline">Trouble signing in?</Link>
       </p>
-      {mode === "signup" && (
-        <p className="mt-4 text-xs text-slate-500 dark:text-zinc-500">
-          By continuing you agree to the <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>.
-        </p>
-      )}
+      <p className="mt-3 text-xs text-slate-500 dark:text-zinc-500">
+        Client accounts are created by Axion Assist. Use the email address we sent your invite to.
+      </p>
     </div>
   );
 }

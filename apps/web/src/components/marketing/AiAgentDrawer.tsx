@@ -24,7 +24,7 @@ const INITIAL_WELCOME: ChatMessage = {
   id: "welcome-msg",
   role: "assistant",
   content:
-    "Welcome to Axion Assist. I'm our live autonomous solutions architect — ask me to estimate a 3D website, calculate ROI for a custom AI agent, or schedule a discovery call.",
+    "Hi! I'm the Axion Assist assistant — a live example of the AI chat we set up for local businesses. Ask me about websites, AI phone answering, Google reviews or prices, or book a free call.",
 };
 
 export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({

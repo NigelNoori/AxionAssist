@@ -4,13 +4,13 @@ import { SITE } from "@/lib/site";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
   name: SITE.name,
   url: SITE.url,
   description: SITE.description,
   email: SITE.email,
-  areaServed: "Worldwide",
-  address: { "@type": "PostalAddress", addressLocality: "Edmonton", addressRegion: "AB", addressCountry: "CA" },
+  areaServed: ["Calgary", "Airdrie", "Cochrane", "Okotoks", "Chestermere"],
+  address: { "@type": "PostalAddress", addressLocality: "Calgary", addressRegion: "AB", addressCountry: "CA" },
   sameAs: Object.values(SITE.social),
 };
 

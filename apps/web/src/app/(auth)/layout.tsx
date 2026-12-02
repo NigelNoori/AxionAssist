@@ -12,11 +12,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="relative">
           <div className="dark animate-[pulse_6s_ease-in-out_infinite]"><AxionMark size={90} /></div>
           <h2 className="mt-10 font-heading text-4xl font-semibold leading-tight max-w-md">
-            Build websites that move and agents that work.
+            Every call, chat, lead and review — in one place.
           </h2>
-          <p className="mt-4 text-zinc-400 max-w-md">Chat with Claude, Gemini and GPT, design agents visually, ship sites to GitHub — all in one workspace.</p>
+          <p className="mt-4 text-zinc-400 max-w-md">Your Axion Assist dashboard shows what your AI assistants handled, your new leads and bookings, your Google reviews and your website project.</p>
         </div>
-        <p className="relative font-mono text-xs text-zinc-500">Data hosted in Canada · SOC-2-ready practices</p>
+        <p className="relative font-mono text-xs text-zinc-500">Data hosted in Canada</p>
       </aside>
       <main className="relative flex flex-col">
         <div className="flex items-center justify-between p-6">

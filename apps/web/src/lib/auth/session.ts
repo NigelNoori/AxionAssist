@@ -10,7 +10,7 @@ export type Role = "owner" | "admin" | "member";
 
 export interface Viewer {
   demo: boolean;
-  user: { id: string; name: string; email: string; image?: string | null; isSuperadmin: boolean };
+  user: { id: string; name: string; email: string; image?: string | null };
   workspace: { id: string; name: string; slug: string; plan: string; creditBalance: number };
   role: Role;
 }
@@ -40,7 +40,7 @@ export async function getViewer(): Promise<Viewer> {
     .where(eq(workspaceMembers.userId, session.user.id))
     .limit(1);
 
-  if (!row) redirect("/onboarding");
+  if (!row) redirect("/login?error=no_workspace");
   if (row.user.suspendedAt) redirect("/login?error=suspended");
 
   return {
@@ -50,7 +50,6 @@ export async function getViewer(): Promise<Viewer> {
       name: row.user.name ?? row.user.email,
       email: row.user.email,
       image: row.user.image,
-      isSuperadmin: row.user.platformRole === "superadmin",
     },
     workspace: {
       id: row.workspace.id,
@@ -68,12 +67,6 @@ const RANK: Record<Role, number> = { member: 1, admin: 2, owner: 3 };
 export async function requireRole(min: Role) {
   const viewer = await getViewer();
   if (RANK[viewer.role] < RANK[min]) throw new Error("Forbidden");
-  return viewer;
-}
-
-export async function requireSuperadmin() {
-  const viewer = await getViewer();
-  if (!viewer.demo && !viewer.user.isSuperadmin) redirect("/dashboard");
   return viewer;
 }
 

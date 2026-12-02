@@ -18,5 +18,5 @@ export async function POST(req: Request) {
       .values({ email: parsed.data.email.toLowerCase() })
       .onConflictDoNothing();
   }
-  return Response.json({ success: true, message: "You're subscribed — first brief lands Tuesday." });
+  return Response.json({ success: true, message: "You're subscribed — thanks!" });
 }

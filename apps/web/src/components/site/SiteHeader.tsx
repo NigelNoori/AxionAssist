@@ -76,10 +76,10 @@ export function SiteHeader() {
             href="/login"
             className="hidden md:inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#008A7E] dark:hover:text-[#00E5D1] transition-colors"
           >
-            Log in
+            Client login
           </Link>
           <MagneticButton variant="outline" size="sm" onClick={() => openQuote()} className="hidden sm:inline-flex">
-            Start a Project
+            Free Quote
           </MagneticButton>
           <button
             type="button"
@@ -96,7 +96,7 @@ export function SiteHeader() {
       {open && (
         <div className="xl:hidden border-t border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-2xl px-6 py-5 space-y-4">
           <nav aria-label="Mobile" className="grid grid-cols-2 gap-x-3 gap-y-1">
-            {[...MARKETING_NAV, { label: "Contact", href: "/contact" }, { label: "Log in", href: "/login" }].map((link) => (
+            {[...MARKETING_NAV, { label: "Blog", href: "/blog" }, { label: "Contact", href: "/contact" }, { label: "Client login", href: "/login" }].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -108,7 +108,7 @@ export function SiteHeader() {
           </nav>
           <div className="pt-3 border-t border-[#D5E1E3] dark:border-[#22222C]">
             <MagneticButton variant="primary" className="w-full" onClick={() => openQuote()}>
-              Start a Project <ArrowRight className="w-4 h-4" />
+              Get a Free Quote <ArrowRight className="w-4 h-4" />
             </MagneticButton>
           </div>
         </div>

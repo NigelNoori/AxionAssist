@@ -43,7 +43,7 @@ export const EMBEDDING_DIMENSIONS = 1536;
 /* ------------------------------------------------------------------ */
 
 export const workspaceRole = pgEnum("workspace_role", ["owner", "admin", "member"]);
-export const platformRole = pgEnum("platform_role", ["user", "superadmin"]);
+export const platformRole = pgEnum("platform_role", ["user", "agents_admin", "master_admin"]);
 export const planTier = pgEnum("plan_tier", ["free", "starter", "pro", "agency", "enterprise"]);
 export const subscriptionStatus = pgEnum("subscription_status", [
   "trialing",

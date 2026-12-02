@@ -16,8 +16,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
         email: viewer.user.email,
         workspace: viewer.workspace.name,
         plan: viewer.workspace.plan,
-        credits: viewer.workspace.creditBalance,
-        isSuperadmin: viewer.user.isSuperadmin,
       }}
     >
       {children}

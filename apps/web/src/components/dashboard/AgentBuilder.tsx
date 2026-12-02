@@ -62,15 +62,19 @@ function AxionNodeView({ data, selected }: NodeProps<AxionNode>) {
 const nodeTypes = { axion: AxionNodeView };
 
 const PALETTE: { kind: Kind; label: string; detail: string }[] = [
-  { kind: "trigger", label: "Webhook", detail: "POST /hooks/…" },
-  { kind: "trigger", label: "Schedule", detail: "Every day 9:00" },
-  { kind: "model", label: "Think", detail: "Claude Sonnet" },
-  { kind: "tool", label: "GitHub", detail: "Open pull request" },
-  { kind: "tool", label: "Send email", detail: "Resend" },
-  { kind: "tool", label: "Slack", detail: "Post message" },
-  { kind: "tool", label: "MCP server", detail: "Custom tools" },
-  { kind: "memory", label: "Knowledge", detail: "Workspace files" },
-  { kind: "condition", label: "If / else", detail: "Branch on output" },
+  { kind: "trigger", label: "Incoming call", detail: "Business phone number" },
+  { kind: "trigger", label: "Missed call", detail: "Text back in seconds" },
+  { kind: "trigger", label: "Website chat", detail: "Chat widget" },
+  { kind: "trigger", label: "New Google review", detail: "Business Profile" },
+  { kind: "model", label: "Answer & qualify", detail: "AI model" },
+  { kind: "memory", label: "Business info", detail: "Hours · prices · FAQs" },
+  { kind: "condition", label: "Open now?", detail: "Business hours" },
+  { kind: "condition", label: "Emergency?", detail: "Urgent keywords" },
+  { kind: "tool", label: "Book appointment", detail: "Google Calendar" },
+  { kind: "tool", label: "Send text", detail: "SMS" },
+  { kind: "tool", label: "Send email", detail: "Email" },
+  { kind: "tool", label: "Transfer call", detail: "To owner's cell" },
+  { kind: "tool", label: "Request review", detail: "Google review link" },
 ];
 
 export function AgentBuilder({
@@ -85,7 +89,7 @@ export function AgentBuilder({
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(initial.edges);
   const [name, setName] = useState(initialName);
   const [model, setModel] = useState(MODELS[0].id);
-  const [prompt, setPrompt] = useState("You qualify inbound leads for Axion Assist. Be concise and polite.");
+  const [prompt, setPrompt] = useState("You are the friendly receptionist for a Calgary small business. Answer from the business info, collect name + phone + what they need, and book an appointment when possible. Never make up prices.");
   const [testLog, setTestLog] = useState<string[]>([]);
   const [saved, setSaved] = useState(false);
 
@@ -113,7 +117,7 @@ export function AgentBuilder({
     order.forEach((label, i) =>
       setTimeout(() => setTestLog((l) => [...l, `✓ ${label}  ${(Math.random() * 900 + 100).toFixed(0)}ms`]), 350 * (i + 1)),
     );
-    setTimeout(() => setTestLog((l) => [...l, `Run complete · ${order.length} steps · ~${order.length * 3} credits`]), 350 * (order.length + 1));
+    setTimeout(() => setTestLog((l) => [...l, `Test complete · ${order.length} steps`]), 350 * (order.length + 1));
   };
 
   return (

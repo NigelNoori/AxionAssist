@@ -35,7 +35,7 @@ export async function inviteMember(formData: FormData) {
     html: `<p>You've been invited to join <b>${viewer.workspace.name}</b>.</p><p><a href="${SITE.url}/invite/${token}">Accept invite</a> (expires in 7 days)</p>`,
   });
   await db.insert(auditLogs).values({ actorId: viewer.user.id, workspaceId: viewer.workspace.id, action: "team.invite", target: parsed.data.email });
-  revalidatePath("/dashboard/team");
+  revalidatePath("/dashboard/settings");
   return { ok: true };
 }
 
@@ -72,6 +72,6 @@ export async function removeMember(userId: string) {
   const db = getDb()!;
   await db.delete(workspaceMembers).where(and(eq(workspaceMembers.workspaceId, viewer.workspace.id), eq(workspaceMembers.userId, userId)));
   await db.insert(auditLogs).values({ actorId: viewer.user.id, workspaceId: viewer.workspace.id, action: "team.remove", target: userId });
-  revalidatePath("/dashboard/team");
+  revalidatePath("/dashboard/settings");
   return { ok: true };
 }

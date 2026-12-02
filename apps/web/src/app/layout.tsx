@@ -28,7 +28,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Axion Assist — 3D Websites, Platforms & Autonomous AI Agents",
+    default: "Axion Assist — Websites & AI Assistants for Calgary Small Businesses",
     template: "%s · Axion Assist",
   },
   description: SITE.description,
@@ -36,11 +36,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Axion Assist — 3D Websites, Platforms & Autonomous AI Agents",
+    title: "Axion Assist — Websites & AI Assistants for Calgary Small Businesses",
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
@@ -53,7 +52,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="en-CA"
       suppressHydrationWarning
       className={`dark scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >

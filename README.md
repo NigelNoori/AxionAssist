@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="apps/web/public/icon.svg" width="72" alt="Axion Assist logo" />
+<img src="apps/web/public/brand/axion-logo-light.png" width="260" alt="Axion Assist logo" />
 
 # Axion Assist
 
-**3D websites, full-stack platforms and autonomous AI agents, plus a platform where clients can build their own.**
+**Websites and AI assistants (chat, phone & text, Google reviews) for Calgary small businesses — plus a client dashboard and a team admin panel.**
 
 Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQL + pgvector · Claude / Gemini / GPT · FastAPI · Docker on a Canadian VPS
 
-<img src="docs/screenshots/hero-scroll.gif" width="720" alt="Scrolling through the 3D hero: the Axion logo splits, orbits and re-locks across three chapters" />
+<img src="docs/screenshots/01-hero.jpg" width="720" alt="Axion Assist home page" />
 
 </div>
 
@@ -18,7 +18,7 @@ Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQ
 
 1. [What this is](#what-this-is)
 2. [Tour of the website](#tour-of-the-website)
-3. [Tour of the platform (dashboard)](#tour-of-the-platform-dashboard)
+3. [Client dashboard](#client-dashboard)
 4. [Admin panel](#admin-panel)
 5. [Every page that exists](#every-page-that-exists)
 6. [Languages, frameworks & platforms, and where each is used](#languages-frameworks--platforms-and-where-each-is-used)
@@ -36,16 +36,17 @@ Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQ
 
 ## What this is
 
-Axion Assist is two products in one codebase:
+Axion Assist builds **websites and AI assistants for small businesses in Calgary** (plumbers, clinics, salons, restaurants, trades). This repo has three parts:
 
-| | What it is | Who it's for |
+| | What it is | Who uses it |
 |---|---|---|
-| **Marketing website** | The studio's public site: services, case studies, pricing, blog, docs, and a live AI sales agent that estimates projects and captures leads. | Prospective clients |
-| **The Axion platform** | A logged-in workspace: chat with Claude/Gemini/GPT, build AI agents on a visual canvas, generate and edit websites, run marketing campaigns, track analytics, manage team and billing. | Clients and the studio team |
+| **Marketing website** | Services (websites, AI chat, AI phone & text receptionist, Google reviews, local marketing), simple packages, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
+| **Client dashboard** (`/dashboard`) | One place for the owner to see what their website and assistants did: inbox of calls/texts/chats/forms/reviews, leads & bookings, review replies, assistant on/off, website progress, business info, requests, billing. | Each client business |
+| **Admin panel** (`/admin`) | The Axion team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients — and (master admin only) revenue, team access, audit log, settings. | The Axion team (2 roles) |
 
 Everything runs on **one VPS in Canada** (Docker Compose), so customer data stays in Canada.
 
-> **Demo mode:** with no database or auth configured, every page, including `/dashboard` and `/admin`, works on realistic sample data. That's how the screenshots below were taken.
+> **Demo mode:** with no database or client auth configured, `/dashboard` shows an example business (“Bow River Plumbing & Heating”) and `/admin` shows sample clients. The admin panel **always** requires its password login. All names and numbers in screenshots are fictional.
 
 ---
 
@@ -55,164 +56,128 @@ Everything runs on **one VPS in Canada** (Docker Compose), so customer data stay
 
 <img src="docs/screenshots/01-hero.jpg" alt="Home page hero with headline and 3D logo" />
 
-The first screen shows the headline, two calls to action (**Launch Your Project** and **Try Live AI Demo**) and the Axion logo rebuilt as a **real-time 3D object** in Three.js. The logo's two arches are 3D tubes that follow your mouse.
+The first screen: “Websites & AI assistants for Calgary small businesses”, two calls to action (**Get a Free Quote**, **Try Our AI Assistant**) and the Axion logo as a **real-time 3D object** (Three.js) traced from the actual logo artwork. As you scroll, the hero stays pinned and plays three chapters, with giant outlined words (BUILD · ANSWER · GROW) sliding past at a different depth:
 
-As you scroll, the hero stays pinned and plays a story in three chapters, while giant outlined words (BUILD · AUTOMATE · GROW) slide past at a different depth for a parallax effect:
-
-| Build | Automate | Grow → finale |
+| 01 Build | 02 Answer | Finale |
 |---|---|---|
-| <img src="docs/screenshots/02-hero-build.jpg" alt="Build chapter" /> | <img src="docs/screenshots/03-hero-automate.jpg" alt="Automate chapter" /> | <img src="docs/screenshots/04-hero-finale.jpg" alt="Finale" /> |
-| Arches split apart and a wireframe twin appears: *"Websites that feel alive."* | Arches orbit inside expanding "agent rings", particles warp, and an agent log types itself out: *"Agents that work while you sleep."* | Arches rise and lock back together, then the CTA *"Let's build what's next."* |
-
-**Built for every device:**
-- On mobile the logo moves above the text, and the chapter cards sit at the bottom of the screen.
-- Devices without WebGL get an animated SVG logo instead.
-- Visitors who turn on *reduced motion* get a calm, static hero.
-- Rendering pauses when the hero is off-screen to save battery.
-
-📁 `apps/web/src/components/hero/AxionHero.tsx` (layout and scroll choreography) · `axionScene.ts` (the Three.js scene)
+| <img src="docs/screenshots/02-hero-build.jpg" alt="Build chapter" /> | <img src="docs/screenshots/03-hero-answer.jpg" alt="Answer chapter" /> | <img src="docs/screenshots/04-hero-finale.jpg" alt="Finale" /> |
+| A website that brings in customers. | Never miss a call, text or chat — shows a missed call being texted back and booked. | “Let’s grow your business.” — book a free call. |
 
 ### 2. Home page sections
 
-<img src="docs/screenshots/05-home-work.jpg" alt="Selected work section" />
+<img src="docs/screenshots/05-home-services.jpg" alt="Services section" />
 
-Below the hero (ported from the original landing page and extended):
-
-- **Tech marquee**: an endless strip of the tools we build with.
-- **What we build**: six capability cards with a 3D tilt-on-hover effect.
-- **Live AI sandbox**: one-click prompts that open the AI chat drawer.
-- **Selected work**: filterable case-study cards (3D & Parallax / AI Agents / Business & SaaS).
-- **3D & Motion playground**: an interactive demo strip.
-- **Process**: a four-step timeline.
-- **The Studio**: animated counters and parallax photography.
-- **Platform preview**: a dashboard mock-up that tilts up from the floor in 3D as you scroll, with floating cards on separate parallax layers.
-- **Pricing, testimonials, global reach** (an interactive globe), **insights** and a **closing call to action**.
+Industries strip → the problems small businesses have and how we fix them → services → live AI demo prompts → industries we serve → our 4-step process → a preview of the client dashboard → packages → why choose us → FAQ → call to action.
 
 ### 3. Light & dark mode, mobile
 
-| Light mode | Mobile |
+| Light mode | Mobile (site + client dashboard) |
 |---|---|
 | <img src="docs/screenshots/06-light-mode.jpg" alt="Light mode" /> | <img src="docs/screenshots/07-mobile.jpg" alt="Mobile layouts" /> |
 
-The sun/moon button in the header switches themes. The choice is remembered, and there's no flash of the wrong theme on load. Every page is mobile-first and tested at 375, 768, 1024 and 1440 px.
-
 ### 4. Marketing pages
 
-| Services | Case study |
+| Services | Service detail |
 |---|---|
-| <img src="docs/screenshots/10-services.jpg" alt="Services page" /> | <img src="docs/screenshots/11-case-study.jpg" alt="Case study" /> |
-| An overview plus 4 detail pages (Web Development, AI Agents, Design, Marketing), each with outcomes, capabilities, process, tech stack, related work and an FAQ (with FAQ structured data for Google). | Challenge → solution → results, a client quote, the stack, and a parallax hero image. |
+| <img src="docs/screenshots/10-services.jpg" alt="Services page" /> | <img src="docs/screenshots/11-service-detail.jpg" alt="AI receptionist page" /> |
+| Five services, each with a starting price. | Benefits, features, how it works, who it's for, FAQ (with FAQ structured data), and price. |
 
 | Pricing | Blog post |
 |---|---|
 | <img src="docs/screenshots/12-pricing.jpg" alt="Pricing page" /> | <img src="docs/screenshots/13-blog-post.jpg" alt="Blog post" /> |
-| Platform plans with a **monthly/yearly toggle**, AI credit packs, done-for-you studio packages, and a pricing FAQ. All prices in CAD. | Blog posts are **MDX files**: write Markdown, and it's published with SEO metadata and article structured data. |
+| Starter / Growth / Pro packages (setup + monthly), add-ons, FAQ. CAD + GST. **Prices are placeholders — set your own in `src/data/marketing.ts`.** | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
 
 | About | Contact |
 |---|---|
 | <img src="docs/screenshots/14-about.jpg" alt="About page" /> | <img src="docs/screenshots/15-contact.jpg" alt="Contact page" /> |
-| Story, values and team. | A project brief form that saves a **lead** and emails both you and the client, plus an optional Cal.com booking embed. |
+| Local, plain-language, why us. | Quote form (saves a lead + emails you), phone, free 20-minute call. |
 
-**Site-wide features:**
-- **AI chat bubble** (bottom right) that talks to Claude, Gemini or GPT.
-- **Start a Project** quote pop-up.
-- Newsletter sign-up.
-- **Cookie consent**: analytics only load after "Accept all".
-- Generated sitemap, robots.txt and Open Graph share image.
-- Branded 404 and 500 pages.
+**Site-wide:** AI assistant bubble (answers questions, quotes packages, captures leads), free-quote pop-up, newsletter, cookie consent (analytics only after “Accept all”), LocalBusiness structured data for Calgary, sitemap, robots.txt, Open Graph image, branded 404/500.
+
+**Removed in the small-business refocus:** case studies and testimonials (they were placeholders — add real ones when you have them), docs/help center, integrations page, careers, changelog, self-serve signup & onboarding, AI-credit pricing.
 
 ---
 
-## Tour of the platform (dashboard)
+## Client dashboard
 
-### Sign-in & onboarding
+Clients sign in at `/login` with **Google or an email link** (no passwords). Accounts are created by the Axion team — there is no public signup.
 
-<img src="docs/screenshots/20-login.jpg" alt="Login page" />
-
-- **Sign-in options:** GitHub, Google, or a passwordless email magic link, via Auth.js.
-- **Onboarding:** new users go through 4 steps (about you → goals → connect GitHub → choose a plan), which creates their workspace and grants 500 free AI credits.
-- **Invites:** team invites use secure, expiring links.
-
-### Overview
-
-<img src="docs/screenshots/21-dashboard.jpg" alt="Dashboard overview" />
-
-- **The page:** key stats, AI credits used per day, usage by model, agent status and recent activity.
-- **The layout around it:**
-  - a collapsible sidebar that becomes a drawer on mobile
-  - a **⌘K command palette** to jump to any page or action
-  - a notifications bell, theme switch, account menu, and a credit meter
-
-### AI Chat
-
-<img src="docs/screenshots/22-ai-chat.jpg" alt="AI chat" />
-
-- **Streaming answers** with a **model picker** (Claude Sonnet / Claude Haiku / Gemini Flash / GPT).
-- **Rich formatting:** Markdown with syntax-highlighted code blocks and copy buttons.
-- **Conversations:** a history sidebar and starter prompts.
-- **Cost control:** every message is metered in AI credits and rate-limited.
-
-### Agents: visual builder and live logs
-
-| Agent builder | Agent detail & live logs |
+| Overview | Inbox |
 |---|---|
-| <img src="docs/screenshots/23-agent-builder.jpg" alt="Agent builder" /> | <img src="docs/screenshots/24-agent-logs.jpg" alt="Agent logs" /> |
-| A drag-and-drop canvas built with **React Flow**. Add triggers, models, tools (GitHub, email, Slack, MCP servers), memory and conditions; connect them; edit each step in the inspector; **Test run**; **Publish**. | Status, runs, success rate and configuration, plus a **live log terminal** streamed over Server-Sent Events from the Python agents service, and a run history. |
+| <img src="docs/screenshots/21-dashboard.jpg" alt="Client overview" /> | <img src="docs/screenshots/22-inbox.jpg" alt="Inbox" /> |
+| Calls answered, chats & texts, leads, bookings; conversations per day; what needs attention; upcoming bookings; review rating; website progress. | Every call, text, chat, form and review in one list, with the AI transcript, the result (e.g. “Booked Tue 8 am”) and a reply box. |
 
-### Projects, Marketing Hub, Analytics
-
-| Marketing Hub | Analytics |
+| AI assistants | Website progress |
 |---|---|
-| <img src="docs/screenshots/25-marketing-hub.jpg" alt="Marketing hub" /> | <img src="docs/screenshots/26-analytics.jpg" alt="Analytics" /> |
-| Campaign stats and table, plus an **AI content generator** for social posts, emails, blog outlines, ads and landing copy, with tone control. | Visitors, conversions, agent runs and runs per agent (Recharts, light and dark aware). |
+| <img src="docs/screenshots/23-assistants.jpg" alt="Assistants" /> | <img src="docs/screenshots/24-website-progress.jpg" alt="Website progress" /> |
+| Turn each assistant on/off and edit its greeting. Building/training is done by the Axion team. | Stages from discovery to launch, updates from the team, preview link, approve or request changes. |
 
-- **Projects:** a website builder with a **Monaco code editor** (the editor used in VS Code), a file tree, **edit with AI**, a desktop/tablet/mobile preview, **Push to GitHub** and **Deploy**.
-- **Templates:** starter agents and websites.
-- **Integrations:** connect GitHub, Claude, Gemini, OpenAI, Figma, Vercel, Slack and HubSpot. Tokens are encrypted with AES-256-GCM.
-- **Files & Knowledge:** uploads are chunked and embedded into pgvector so chat and agents can cite your documents.
-- **Team:** invite members and manage roles.
-- **Billing:** plan, credit balance, credit packs and invoices, using Stripe Checkout and the Customer Portal.
-- **API Keys:** create and revoke keys. Keys are stored hashed and shown only once.
-- **Notifications, Support** (tickets) and **Settings** (profile, workspace, email preferences, 2FA, data export and deletion).
+| Reviews | Business info |
+|---|---|
+| <img src="docs/screenshots/25-reviews.jpg" alt="Reviews" /> | <img src="docs/screenshots/26-business-info.jpg" alt="Business info" /> |
+| Rating, new reviews, suggested replies to edit and post. | Hours, service area, services & prices, FAQs and files — what the assistants answer from. |
+
+Also: **Leads & bookings**, **Requests & help** (send a change request, see status), **Billing** (plan, add-ons, invoices, update card via Stripe portal), **Settings** (profile, business, alert preferences, team, connected accounts).
+
+**Removed from the client side** (too technical for a small-business owner, or now done by the Axion team): AI chat playground, agent builder, website code editor, templates, marketing hub, analytics page, integrations, API keys, files page, credits.
 
 ---
 
 ## Admin panel
 
-<img src="docs/screenshots/30-admin.jpg" alt="Admin overview" />
+Sign in at **`/admin/login`** with email + password. There are two roles:
 
-Only for users with the `superadmin` role:
+| | Master admin | Agents admin |
+|---|---|---|
+| Overview, client requests (assign + answer), meetings (schedule) | ✅ | ✅ |
+| Builds & progress board (moves update the client's progress) | ✅ | ✅ |
+| AI agents: visual builder, test runs, live logs | ✅ | ✅ |
+| Sales leads, marketing campaigns + AI content writer, clients list | ✅ | ✅ (no revenue column) |
+| Billing & revenue, team & access, audit log, settings | ✅ | ❌ |
 
-- **Overview:** MRR, active workspaces, **AI cost vs. revenue**, signups.
-- **Users:** search, suspend, and impersonate (every impersonation is audit-logged).
-- **Agents & projects:** moderation.
-- **Leads:** every contact form, quote and AI-chat lead, read live from the database.
-- **Support tickets** from all workspaces.
+| Agents admin overview | Agent builder |
+|---|---|
+| <img src="docs/screenshots/32-admin-agents.jpg" alt="Agents admin overview" /> | <img src="docs/screenshots/33-agent-builder.jpg" alt="Agent builder" /> |
+
+| Master admin overview | Builds board |
+|---|---|
+| <img src="docs/screenshots/31-admin-master.jpg" alt="Master admin overview" /> | <img src="docs/screenshots/34-builds.jpg" alt="Builds board" /> |
+
+| Client requests | Billing & revenue (master only) |
+|---|---|
+| <img src="docs/screenshots/36-requests.jpg" alt="Client requests" /> | <img src="docs/screenshots/35-admin-billing.jpg" alt="Admin billing" /> |
+
+**How admin auth works:** passwords are stored only as **scrypt hashes** (in `users.password_hash`, or in `ADMIN_*_PASSWORD_HASH` env vars when there's no database). A successful login sets an **HMAC-signed, httpOnly cookie** (12 h). `src/proxy.ts` checks the cookie and role on every `/admin` request, and every admin page and admin API route checks again on the server. Logins are rate-limited (8 tries / 15 min per IP).
+
+**Create or reset admins:**
+
+```bash
+# with a database
+DATABASE_URL=... \
+ADMIN_MASTER_EMAIL=master@axionassist.com ADMIN_MASTER_PASSWORD='…' \
+ADMIN_AGENTS_EMAIL=agents@axionassist.com ADMIN_AGENTS_PASSWORD='…' \
+pnpm --filter @axion/db seed:admins
+
+# without a database: hash a password and put it in apps/web/.env.local
+node packages/db/scripts/hash-password.mjs '…'   # escape each $ as \$ in .env files
+```
 
 ---
 
 ## Every page that exists
 
-**64 routes** in total.
-
 <details>
-<summary><b>Marketing site (public): 30 pages</b></summary>
+<summary><b>Marketing site (public)</b></summary>
 
 | Route | Page |
 |---|---|
-| `/` | Home: 3D scroll-story hero + all sections |
+| `/` | Home: 3D scroll-story hero + sections |
 | `/services` | Services overview |
-| `/services/web-development` · `/ai-agents` · `/design` · `/marketing` | Service detail pages |
-| `/work` | All case studies |
-| `/work/aether-ev` · `/vanguard-legal` · `/kinetix-arch` · `/pulseflow-saas` | Case studies |
-| `/pricing` | Platform plans, credit packs, studio packages, FAQ |
-| `/about` | Story, values, team |
+| `/services/websites` · `/ai-chatbots` · `/ai-receptionist` · `/google-reviews` · `/local-marketing` | Service pages |
+| `/pricing` | Packages, add-ons, FAQ |
+| `/about` | About us |
 | `/blog` + 3 posts | MDX blog |
-| `/docs` + 4 guides | Help center (getting started, credits, integrations, API) |
-| `/integrations` | Supported integrations by category |
-| `/contact` | Project brief form + booking |
-| `/careers` | Open roles |
-| `/changelog` | Product updates |
+| `/contact` | Quote form + free call |
 | `/privacy` · `/terms` · `/cookies` | Legal templates (have a lawyer review) |
 | `404` / `500` | Branded error pages |
 | `/sitemap.xml` · `/robots.txt` · `/opengraph-image` | SEO |
@@ -220,23 +185,18 @@ Only for users with the `superadmin` role:
 </details>
 
 <details>
-<summary><b>Auth: 6 pages</b></summary>
+<summary><b>Client sign-in & dashboard</b></summary>
 
-`/login` · `/signup` · `/forgot-password` · `/verify-email` · `/onboarding` · `/invite/[token]`
+`/login` · `/forgot-password` · `/verify-email` · `/invite/[token]`
 
-</details>
-
-<details>
-<summary><b>Dashboard: 18 pages (+ detail pages)</b></summary>
-
-`/dashboard` (overview) · `/chat` · `/agents` · `/agents/new` · `/agents/[id]` · `/agents/[id]/builder` · `/projects` · `/projects/[id]` · `/templates` · `/integrations` · `/marketing` · `/analytics` · `/files` · `/team` · `/billing` · `/api-keys` · `/notifications` · `/support` · `/settings`
+`/dashboard` · `/inbox` · `/leads` · `/reviews` · `/assistants` · `/website` · `/business-info` · `/requests` · `/billing` · `/settings`
 
 </details>
 
 <details>
-<summary><b>Admin: 5 pages</b></summary>
+<summary><b>Admin</b></summary>
 
-`/admin` · `/admin/users` · `/admin/moderation` · `/admin/leads` · `/admin/tickets`
+`/admin/login` · `/admin` · `/requests` · `/meetings` · `/builds` · `/agents` · `/agents/[id]` · `/leads` · `/marketing` · `/clients` · master only: `/billing` · `/team` · `/audit` · `/settings`
 
 </details>
 
@@ -245,17 +205,14 @@ Only for users with the `superadmin` role:
 
 | Route | Purpose |
 |---|---|
-| `POST /api/ai-agent` | Public website chatbot (sales agent) |
-| `POST /api/chat` | Dashboard chat: streaming, multi-model, credit-metered |
-| `POST /api/generate` | Marketing Hub content generator |
-| `GET /api/models` | Which AI models are configured |
+| `POST /api/ai-agent` | Website AI assistant (public, rate-limited) |
+| `POST /api/generate` | Admin marketing content writer (admin only) |
 | `POST /api/inquiry` · `/api/newsletter` | Leads & newsletter (database + email) |
-| `GET/POST /api/auth/*` | Auth.js |
-| `POST /api/stripe/checkout` · `/portal` · `/webhook` | Billing (verified, idempotent webhooks) |
-| `POST /api/agents/[id]/runs` | Start an agent run (hands off to the Python service) |
-| `GET /api/runs/[runId]/stream` | Live run logs (Server-Sent Events) |
-| `GET /api/integrations/[provider]/install` | Connect an integration |
-| `GET /api/health` | Health check for Docker, Caddy and deploys |
+| `GET/POST /api/auth/*` | Client sign-in (Auth.js) |
+| `POST /api/stripe/portal` · `/webhook` | Client card/invoices portal, verified idempotent webhooks |
+| `POST /api/agents/[id]/runs` | Admin test run of an agent (hands off to the Python service) |
+| `GET /api/runs/[runId]/stream` | Live agent logs (Server-Sent Events, admin only) |
+| `GET /api/health` | Health check |
 
 </details>
 
@@ -274,17 +231,16 @@ Only for users with the `superadmin` role:
 | **Motion** (Framer Motion) | Scroll animations, parallax, page reveals | `useScroll` / `useTransform` drive the hero story |
 | **Three.js** | 3D hero logo, globe | Real-time WebGL |
 | **lucide-react** | Icons everywhere | |
-| **Vercel AI SDK v7** + `@ai-sdk/anthropic`, `google`, `openai` | `src/lib/ai/*`, `/api/chat`, `/api/ai-agent`, `/api/generate` | One interface for Claude, Gemini and GPT, with streaming |
-| **React Flow** (`@xyflow/react`) | Agent builder | Node-and-edge canvas |
-| **Monaco Editor** | Project code editor | The same editor as VS Code |
+| **Vercel AI SDK v7** + `@ai-sdk/anthropic`, `google`, `openai` | `src/lib/ai/*`, `/api/ai-agent`, `/api/generate` | One interface for Claude, Gemini and GPT, with streaming |
+| **React Flow** (`@xyflow/react`) | Admin agent builder | Node-and-edge canvas |
 | **Recharts** | Dashboard and admin charts | |
-| **MDX** (`@next/mdx`) | Blog, docs, changelog, legal pages | Write content as Markdown files |
-| **Auth.js v5** (NextAuth) + Drizzle adapter | `src/lib/auth/*` | GitHub, Google and magic-link sign-in, database sessions |
+| **MDX** (`@next/mdx`) | Blog posts, legal pages | Write content as Markdown files |
+| **Auth.js v5** (NextAuth) + Drizzle adapter | `src/lib/auth/*` | Client sign-in with Google or an email link, database sessions |
 | **Drizzle ORM** | `packages/db` | Type-safe schema, queries and migrations |
 | **PostgreSQL 17 + pgvector** | Main database (self-hosted) | Relational data + vector search for AI memory/RAG |
 | **PgBouncer** | Between the app and Postgres | Connection pooling |
 | **Redis** | Queues, pub/sub for live logs, rate limits | |
-| **Stripe** | Subscriptions, credit packs, invoices | CAD pricing, tax, Customer Portal |
+| **Stripe** | Client subscriptions & invoices | CAD pricing, tax, Customer Portal |
 | **Resend** | Magic links, lead notifications, receipts | |
 | **Zod** | Every API input and env var | Runtime validation |
 | **FastAPI** + `sse-starlette` | `apps/agents` | Runs agent graphs, streams logs |
@@ -342,7 +298,7 @@ flowchart LR
 
 **Security:**
 - Only Caddy is exposed to the internet. Postgres, PgBouncer and Redis stay on the private Docker network.
-- Every dashboard query is scoped to the user's workspace and role (`src/lib/auth/session.ts`).
+- Every dashboard query is scoped to the user's workspace and role (`src/lib/auth/session.ts`); admin pages and admin APIs require a signed admin session with the right role (`src/lib/admin/*`).
 - Integration tokens are encrypted (AES-256-GCM) and API keys are stored hashed.
 - Stripe webhooks are signature-checked and idempotent.
 - Public endpoints are rate-limited.
@@ -358,7 +314,7 @@ axion-assist/
 │  │  └─ src/
 │  │     ├─ app/
 │  │     │  ├─ (marketing)/       public site pages
-│  │     │  ├─ (auth)/            login, signup, onboarding, invites
+│  │     │  ├─ (auth)/            client login, invites
 │  │     │  ├─ (dashboard)/       /dashboard/*
 │  │     │  ├─ (admin)/           /admin/*
 │  │     │  └─ api/               route handlers
@@ -366,11 +322,13 @@ axion-assist/
 │  │     │  ├─ hero/              3D scroll story (Three.js)
 │  │     │  ├─ marketing/         home sections (from the original landing page)
 │  │     │  ├─ site/              header, footer, shared page parts
-│  │     │  ├─ dashboard/         shell, chat, agent builder, editor, charts
+│  │     │  ├─ dashboard/         app shell (client + admin), charts, agent builder
+│  │     │  ├─ client/            client dashboard widgets (inbox, reviews…)
+│  │     │  ├─ admin/             admin nav, login, requests, builds board
 │  │     │  └─ brand/             Axion logo
-│  │     ├─ content/              MDX blog, docs, changelog
+│  │     ├─ content/              MDX blog posts
 │  │     ├─ data/                 marketing copy & showcase data
-│  │     ├─ lib/                  ai, auth, billing, stripe, crypto, demo data
+│  │     ├─ lib/                  ai, auth, admin (roles, sessions), stripe, crypto, demo data
 │  │     └─ fonts/                self-hosted fonts
 │  └─ agents/                     Python FastAPI agent runtime
 ├─ packages/db/                   Drizzle schema, migrations, migrate script
@@ -399,7 +357,7 @@ pnpm dev            # → http://localhost:3000  (demo mode, no keys needed)
 ```bash
 pnpm infra:up       # Postgres + pgvector + Redis in Docker
 pnpm db:migrate     # create tables
-# set AUTH_SECRET, DATABASE_URL, AUTH_GITHUB_*/AUTH_GOOGLE_*, RESEND_API_KEY in apps/web/.env.local
+# set AUTH_SECRET, DATABASE_URL, AUTH_GOOGLE_*, RESEND_API_KEY, ADMIN_* (see .env.example) in apps/web/.env.local
 pnpm dev
 ```
 
@@ -425,9 +383,10 @@ All variables are documented in [`.env.example`](.env.example). The main groups:
 |---|---|---|
 | App | `NEXT_PUBLIC_APP_URL`, `DEMO_MODE` | Always |
 | Database | `DATABASE_URL`, `DATABASE_DIRECT_URL`, `REDIS_URL` | Real data |
-| Auth | `AUTH_SECRET`, `AUTH_GITHUB_ID/SECRET`, `AUTH_GOOGLE_ID/SECRET` | Sign-in |
+| Auth | `AUTH_SECRET`, `AUTH_GOOGLE_ID/SECRET` | Client sign-in |
+| Admin | `ADMIN_SESSION_SECRET`, `ADMIN_MASTER_EMAIL` / `_PASSWORD_HASH`, `ADMIN_AGENTS_EMAIL` / `_PASSWORD_HASH` | Admin login when there's no database |
 | Email | `RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_NOTIFY_EMAIL` | Magic links, lead emails |
-| AI | `ANTHROPIC_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `OPENAI_API_KEY`, `AXION_MODEL_*` | Chat, agents, generator |
+| AI | `ANTHROPIC_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `OPENAI_API_KEY`, `AXION_MODEL_*` | Website assistant, agents, content writer |
 | Security | `ENCRYPTION_KEY` | Integration tokens |
 | Agents | `AGENTS_SERVICE_URL`, `AGENTS_SERVICE_TOKEN` | Agent runs |
 | Billing | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_*` | Payments |
@@ -458,12 +417,12 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 |---|---|
 | Marketing site, SEO, cookie consent, 3D hero, parallax | ✅ Complete |
 | Website AI chatbot, contact/quote → leads + email | ✅ Live once an AI key / DB / Resend is set |
-| Auth, onboarding, invites, roles | ✅ Wired: needs `AUTH_*` + DB |
-| Dashboard AI chat, Marketing Hub generator | ✅ Live with an AI key |
-| Stripe checkout, portal, webhooks, credit ledger | ✅ Wired: needs Stripe keys + price ids |
-| Agent builder, runs, live log streaming | UI complete · runner is a first version (`apps/agents/app/runner.py`) |
+| Client sign-in, invites; admin password login with 2 roles | ✅ Wired: needs `AUTH_*` + DB |
+| Admin AI content writer | ✅ Live with an AI key |
+| Stripe customer portal, webhooks, invoices | ✅ Wired: needs Stripe keys + price ids |
+| Admin agent builder, test runs, live log streaming | UI complete · runner is a first version (`apps/agents/app/runner.py`) |
 | Project editor, GitHub push, deploy | UI complete · GitHub App + deploy calls are TODO |
-| Dashboard lists (agents, projects, files, analytics…) | Sample data from `src/lib/demo-data.ts`: swap for DB queries |
+| Client dashboard & admin lists (inbox, reviews, builds, clients…) | Sample data from `src/lib/demo-data.ts`: swap for DB queries |
 
 ---
 
@@ -474,22 +433,22 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 | **Nov 27, 2026** | First landing page created in Google AI Studio: Vite + React + Express, with a Three.js emblem and a Gemini-powered chat (commit `36b92b1`). |
 | **Nov 29, 2026** | Planning: tech stack, page list, fonts (Space Grotesk + Inter + JetBrains Mono), own VPS in Canada with Postgres + pgvector. |
 | **Nov 30, 2026** | Full rebuild on Next.js 16 + Turborepo (branch `feat/nextjs-platform`):<br/>• name fixed from "Axoin" to "Axion", logo recreated in SVG<br/>• new 3D scroll-story hero<br/>• ~30 marketing pages<br/>• auth, dashboard and admin<br/>• AI chat, agents service, Stripe, VPS infrastructure and docs |
+| **Dec 2, 2026** | Refocus on **Calgary small businesses**:<br/>• real logo artwork (PNG light/dark) and 3D curves traced from it<br/>• new copy, services, packages and blog<br/>• removed case studies, docs, careers, changelog, integrations, signup, credits<br/>• new client dashboard (inbox, leads, reviews, assistants, website progress, business info, requests)<br/>• admin panel with password login and two roles (master admin, agents admin) |
 
 ---
 
 ## Roadmap
 
-- [ ] Replace dashboard sample data with database queries
-- [ ] GitHub App: real repo creation, commits and pull requests from agents and projects
-- [ ] Deploy integration (Vercel API or own VPS) for generated sites
-- [ ] OAuth for Figma, Slack and HubSpot
-- [ ] LangGraph runner with human-approval steps; sandboxed code execution
-- [ ] File uploads → object storage → embedding pipeline
-- [ ] Password + 2FA option; Sentry and PostHog wiring
-- [ ] Playwright end-to-end tests for sign-up, billing and agent runs
+- [ ] Replace client-dashboard and admin sample data with database queries (inbox, bookings, reviews, builds, requests)
+- [ ] Phone & SMS provider (e.g. Twilio) for the AI receptionist and missed-call text back
+- [ ] Google Business Profile API for review sync and posting replies
+- [ ] Google Calendar booking integration
+- [ ] Real prices, phone number, testimonials and case studies on the website
+- [ ] 2FA for admin accounts; Sentry and PostHog wiring
+- [ ] Playwright end-to-end tests for client sign-in, admin roles and agent runs
 
 ---
 
 <div align="center">
-<sub>Built in Edmonton, Alberta 🇨🇦 · © 2026 Axion Assist</sub>
+<sub>Built in Calgary, Alberta 🇨🇦 · © 2026 Axion Assist</sub>
 </div>

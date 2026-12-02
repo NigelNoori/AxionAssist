@@ -26,19 +26,19 @@ const CHAPTERS = [
     key: "build",
     index: "01",
     kicker: "Build",
-    title: "Websites that feel alive.",
-    body: "Three.js scenes, scroll-driven storytelling and sub-second loads. Every interaction is engineered to hold attention and convert.",
-    tags: ["Three.js & WebGL", "Parallax storytelling", "99+ Lighthouse"],
+    title: "A website that brings in customers.",
+    body: "Fast, mobile-friendly and built to show up when people in Calgary search for what you do. Live in 2–3 weeks.",
+    tags: ["Mobile-first", "Local SEO", "Online booking"],
     icon: Boxes,
     range: [0.14, 0.2, 0.36, 0.42] as const,
   },
   {
     key: "automate",
     index: "02",
-    kicker: "Automate",
-    title: "Agents that work while you sleep.",
-    body: "Custom AI agents on Claude, Gemini and GPT that qualify leads, answer from your knowledge base and ship code to GitHub — 24/7.",
-    tags: ["Multi-model", "RAG memory", "GitHub · CRM · Slack"],
+    kicker: "Answer",
+    title: "Never miss a call, text or chat.",
+    body: "Your AI assistant answers questions, texts back missed callers and books appointments — day and night, while you work.",
+    tags: ["Website chat", "Phone & text", "Bookings"],
     icon: Bot,
     range: [0.42, 0.48, 0.62, 0.68] as const,
   },
@@ -46,21 +46,21 @@ const CHAPTERS = [
     key: "grow",
     index: "03",
     kicker: "Grow",
-    title: "Marketing that compounds.",
-    body: "AI-generated campaigns, content and analytics in one dashboard, so every launch keeps paying you back.",
-    tags: ["Campaign engine", "Content AI", "Live analytics"],
+    title: "More 5-star reviews. More repeat customers.",
+    body: "Automatic Google review requests, reply drafts and simple local marketing — all tracked in one easy dashboard.",
+    tags: ["Google reviews", "Local SEO", "Simple reports"],
     icon: LineChart,
     range: [0.68, 0.74, 0.86, 0.91] as const,
   },
 ];
 
 const AGENT_LOG = [
-  "› agent.lead-qualifier  started",
-  "  ↳ reading CRM: 14 new leads",
-  "  ↳ scoring with claude-sonnet-5.5",
-  "  ↳ 3 high-intent · booking calls",
-  "  ↳ github: opened PR #128 (landing v2)",
-  "✓ run complete · 41s · 18 credits",
+  "☎  9:47 pm · missed call (403) 555-0142",
+  "  ↳ texted back in 6 seconds",
+  "  ↳ customer: “Furnace stopped working”",
+  "  ↳ booked: tomorrow 8:00 am",
+  "  ↳ owner notified by text",
+  "✓ new customer saved · no call missed",
 ];
 
 /* ------------------------------------------------------------------ */
@@ -269,7 +269,7 @@ export function AxionHero() {
         {/* Layer 1 — giant depth words */}
         <div className="absolute inset-0 overflow-hidden">
           <DepthWord word="Build" progress={progress} range={[0.12, 0.44]} from="40%" to="-60%" />
-          <DepthWord word="Automate" progress={progress} range={[0.4, 0.7]} from="30%" to="-90%" />
+          <DepthWord word="Answer" progress={progress} range={[0.4, 0.7]} from="30%" to="-90%" />
           <DepthWord word="Grow" progress={progress} range={[0.66, 0.93]} from="50%" to="-40%" />
         </div>
 
@@ -305,16 +305,16 @@ export function AxionHero() {
           style={{ opacity: finaleOpacity, y: finaleY, pointerEvents: finalePointer }}
           className="absolute inset-x-0 bottom-[9vh] px-6 text-center"
         >
-          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#008A7E] dark:text-[#00E5D1]">One studio · One platform</p>
+          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#008A7E] dark:text-[#00E5D1]">Local · Simple · No long contracts</p>
           <h2 className="mt-3 font-heading text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#0B1215] dark:text-white">
-            Let’s build what’s <span className="text-axion-gradient">next</span>.
+            Let’s grow your <span className="text-axion-gradient">business</span>.
           </h2>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <MagneticButton variant="primary" size="lg" onClick={() => openQuote()}>
-              Start a Project <ArrowRight className="w-4 h-4" />
+              Book a Free Call <ArrowRight className="w-4 h-4" />
             </MagneticButton>
-            <MagneticButton variant="glass" size="lg" onClick={() => (window.location.href = "/signup")}>
-              <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try the platform
+            <MagneticButton variant="glass" size="lg" onClick={() => (window.location.href = "/pricing")}>
+              <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> See pricing
             </MagneticButton>
           </div>
         </motion.div>
@@ -322,7 +322,7 @@ export function AxionHero() {
         {/* Chapter rail (desktop) */}
         <div aria-hidden="true" className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
           <span className="font-mono text-[10px] tracking-[0.22em] text-slate-400 dark:text-zinc-500 [writing-mode:vertical-rl]">
-            BUILD · AUTOMATE · GROW
+            BUILD · ANSWER · GROW
           </span>
           <div className="w-[2px] h-28 bg-[#D5E1E3] dark:bg-[#22222C] rounded-full overflow-hidden">
             <motion.div style={{ height: railHeight }} className="w-full bg-[#008A7E] dark:bg-[#00E5D1]" />
@@ -353,27 +353,26 @@ function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void })
     >
       <div className="hidden sm:inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-slate-600 dark:text-zinc-300 uppercase">
         <span aria-hidden="true" className="w-6 h-[2px] bg-[#008A7E] dark:bg-[#00E5D1]" />
-        Web · 3D Motion · AI Agents · Marketing
+        Calgary · Websites · AI Assistants · Reviews
       </div>
       <h1 className="font-heading text-[2.35rem] sm:text-[3.6rem] lg:text-[4.4rem] leading-[1.02] font-semibold tracking-[-0.035em] text-[#0B1215] dark:text-white">
-        Engineering <span className="text-axion-gradient">digital worlds</span> &amp; intelligent agents.
+        Websites &amp; AI assistants for <span className="text-axion-gradient">Calgary small businesses</span>.
       </h1>
       <p className="text-[15px] sm:text-[17px] leading-[1.6] sm:leading-[1.68] text-slate-600 dark:text-zinc-300 max-w-xl">
-        Axion Assist designs 3D websites, full-stack platforms and custom AI agents that automate your work and turn
-        visitors into customers.
+        We build your website and set up AI that answers calls, texts and chats, books appointments and gets you more Google reviews — so you can focus on the work.
       </p>
       <div className="flex flex-wrap items-center gap-4">
         <MagneticButton variant="primary" size="lg" onClick={onQuote}>
-          Launch Your Project <ArrowRight className="w-4 h-4" />
+          Get a Free Quote <ArrowRight className="w-4 h-4" />
         </MagneticButton>
         <MagneticButton variant="glass" size="lg" onClick={onAi}>
-          <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try Live AI Demo
+          <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try Our AI Assistant
         </MagneticButton>
       </div>
       <div className="hidden sm:flex pt-5 border-t border-[#D5E1E3] dark:border-[#22222C] flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#0B1215] dark:text-zinc-200">
-        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />60FPS WebGL</span>
-        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Claude · Gemini · GPT</span>
-        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Built to convert</span>
+        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Live in 2–3 weeks</span>
+        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Answers 24/7</span>
+        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Data hosted in Canada</span>
       </div>
     </motion.div>
   );

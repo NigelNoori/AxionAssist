@@ -1,10 +1,12 @@
 /**
- * Marketing content for service, integration, pricing, about and careers pages.
- * Edit copy here — pages render from this file.
- * TODO(content): replace placeholder team/careers details with real ones.
+ * Marketing content — Axion Assist helps Calgary small businesses with
+ * websites and AI assistants (chat, phone, text, reviews, bookings).
+ * Pages render from this file, so edit copy and prices here.
+ *
+ * NOTE: prices are starting points — set your real numbers before launch.
  */
 
-export type ServiceSlug = "web-development" | "ai-agents" | "design" | "marketing";
+export type ServiceSlug = "websites" | "ai-chatbots" | "ai-receptionist" | "google-reviews" | "local-marketing";
 
 export interface Service {
   slug: ServiceSlug;
@@ -12,296 +14,280 @@ export interface Service {
   short: string;
   headline: string;
   intro: string;
-  icon: "code" | "bot" | "pen" | "megaphone";
-  outcomes: { value: string; label: string }[];
-  offerings: { title: string; body: string }[];
-  stack: string[];
-  process: { title: string; body: string }[];
+  icon: "globe" | "message" | "phone" | "star" | "megaphone";
+  benefits: string[];
+  features: { title: string; body: string }[];
+  howItWorks: { title: string; body: string }[];
+  goodFor: string[];
   faqs: { q: string; a: string }[];
-  startingAt: string;
+  priceFrom: string;
+  priceNote: string;
 }
 
 export const SERVICES: Service[] = [
   {
-    slug: "web-development",
-    name: "Web Development",
-    short: "3D websites, web apps and SaaS platforms built on Next.js.",
-    headline: "Websites and platforms engineered to perform",
+    slug: "websites",
+    name: "Websites",
+    short: "Fast, mobile-friendly websites that get you found on Google and turn visitors into calls and bookings.",
+    headline: "A website that brings in customers, not just looks nice",
     intro:
-      "From cinematic 3D marketing sites to full SaaS products, we build fast, accessible, SEO-ready experiences on a modern TypeScript stack — and you own every line of code.",
-    icon: "code",
-    outcomes: [
-      { value: "99+", label: "Lighthouse performance" },
-      { value: "<1s", label: "Largest contentful paint" },
-      { value: "3.4×", label: "Average conversion lift" },
+      "We design and build modern websites for Calgary small businesses: quick to load, easy to read on a phone, set up for local Google searches, and connected to your bookings, reviews and AI assistant.",
+    icon: "globe",
+    benefits: ["Live in 2–3 weeks", "Built for phones first", "Set up for local Google search", "You own it, no lock-in"],
+    features: [
+      { title: "Custom design", body: "Your brand, your photos, your services — no cookie-cutter template." },
+      { title: "Local SEO setup", body: "Page titles, Google Business Profile link, map, service areas (Calgary, Airdrie, Okotoks, Cochrane…)." },
+      { title: "Online booking & forms", body: "Let customers book, request a quote or call with one tap." },
+      { title: "Fast & secure", body: "Hosted in Canada with HTTPS, backups and updates included." },
+      { title: "Easy updates", body: "Ask for changes from your dashboard — we handle them." },
+      { title: "Optional 3D & motion", body: "Want something that stands out? We can add animation and 3D product views." },
     ],
-    offerings: [
-      { title: "3D & WebGL experiences", body: "Three.js scenes, product configurators and scroll-driven storytelling that run at 60fps on real devices." },
-      { title: "Marketing websites", body: "Conversion-architected sites with a headless CMS, so your team can publish without a developer." },
-      { title: "Web apps & SaaS", body: "Dashboards, portals and multi-tenant SaaS with auth, billing (Stripe) and role-based access." },
-      { title: "E-commerce", body: "Headless storefronts with 3D product previews and frictionless checkout." },
-      { title: "Performance & SEO", body: "Core Web Vitals tuning, structured data, sitemaps and technical SEO audits." },
-      { title: "Care plans", body: "Monitoring, updates, backups and a monthly block of improvement hours." },
+    howItWorks: [
+      { title: "Free call", body: "15–30 minutes to learn about your business and goals." },
+      { title: "Design", body: "You see the homepage design within a week and tell us what to change." },
+      { title: "Build", body: "We build every page and connect bookings, reviews and your assistant." },
+      { title: "Launch", body: "We go live, submit to Google and show you your dashboard." },
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "PostgreSQL", "Stripe", "Vercel / VPS"],
-    process: [
-      { title: "Discovery", body: "Goals, audience, KPIs and a technical plan in week one." },
-      { title: "Design", body: "Wireframes and high-fidelity UI with an interactive prototype." },
-      { title: "Build", body: "Weekly preview links, so you see progress every Friday." },
-      { title: "Launch & grow", body: "QA, performance budget, analytics and a 30-day hypercare window." },
-    ],
+    goodFor: ["Trades & home services", "Clinics & wellness", "Restaurants & cafés", "Salons & studios", "Retail & local shops"],
     faqs: [
-      { q: "Do I own the code?", a: "Yes. Full source code and design files transfer to you at the final milestone." },
-      { q: "Can my team edit content?", a: "Yes. We set up a CMS (Sanity, Payload or MDX) and train your team." },
-      { q: "Where is it hosted?", a: "Wherever you prefer — Vercel, your own VPS, or our managed Canadian hosting." },
+      { q: "How long does it take?", a: "Most small business sites go live in 2–3 weeks once we have your content." },
+      { q: "Do I own the website?", a: "Yes. The site and domain are yours. If you ever leave, we hand everything over." },
+      { q: "Can you redo my existing site?", a: "Yes — we can redesign it and keep your Google rankings by redirecting old pages." },
+      { q: "What do I need to provide?", a: "Your logo, a few photos and a list of services. We can write the text for you." },
     ],
-    startingAt: "$18,000",
+    priceFrom: "$1,800",
+    priceNote: "one-time, plus $49/mo hosting & care",
   },
   {
-    slug: "ai-agents",
-    name: "AI Agents",
-    short: "Custom agents on Claude, Gemini and GPT that automate real work.",
-    headline: "AI agents that work while you sleep",
+    slug: "ai-chatbots",
+    name: "AI Chat Assistant",
+    short: "A friendly chat assistant on your website that answers questions 24/7, captures leads and books appointments.",
+    headline: "Answer every customer question — even at 11 pm",
     intro:
-      "We design, build and operate autonomous agents that qualify leads, answer customers from your knowledge base, write and ship code, and run back-office workflows — with guardrails, logs and cost controls.",
-    icon: "bot",
-    outcomes: [
-      { value: "24/7", label: "Always-on coverage" },
-      { value: "18h", label: "Saved per week (avg.)" },
-      { value: "<2s", label: "First response" },
+      "Your AI chat assistant knows your services, prices, hours and policies. It answers questions instantly, collects contact details from people who are ready to buy, and books appointments straight into your calendar.",
+    icon: "message",
+    benefits: ["Replies in seconds, 24/7", "Trained on your business", "Sends you every lead", "Hands off to you when needed"],
+    features: [
+      { title: "Knows your business", body: "We train it on your services, prices, hours, FAQs and policies." },
+      { title: "Lead capture", body: "Collects name, phone and what the customer needs, then texts or emails you." },
+      { title: "Bookings", body: "Checks your calendar and books appointments for you." },
+      { title: "Human handoff", body: "If a customer wants a person, it notifies you right away." },
+      { title: "Every conversation saved", body: "Read all chats in your dashboard inbox." },
+      { title: "Your tone", body: "Friendly, professional or casual — it sounds like your business." },
     ],
-    offerings: [
-      { title: "Sales & lead agents", body: "Qualify inbound leads, enrich CRM records and book calls automatically." },
-      { title: "Support & knowledge agents", body: "RAG assistants that answer from your docs, tickets and policies — with citations." },
-      { title: "Developer agents", body: "Agents that open GitHub PRs, write tests and deploy previews." },
-      { title: "Workflow automation", body: "Multi-step agents connected to Slack, email, HubSpot, Google Workspace and your APIs via MCP." },
-      { title: "Voice agents", body: "Phone and web voice agents for intake, scheduling and FAQs." },
-      { title: "Evaluation & monitoring", body: "Tracing, evals, cost dashboards and human-in-the-loop approvals." },
+    howItWorks: [
+      { title: "Tell us about your business", body: "We gather your FAQs, services and booking rules." },
+      { title: "We set it up", body: "We train and test the assistant with you." },
+      { title: "Go live", body: "It appears on your website (and Facebook/Instagram if you want)." },
+      { title: "We keep improving it", body: "We review conversations monthly and fill in missing answers." },
     ],
-    stack: ["Claude", "Gemini", "OpenAI", "LangGraph", "MCP", "pgvector", "FastAPI", "Langfuse"],
-    process: [
-      { title: "Map the workflow", body: "We shadow the task and define success metrics and guardrails." },
-      { title: "Prototype", body: "A working agent on your real data within two weeks." },
-      { title: "Harden", body: "Evals, permissions, rate limits, logging and fallbacks." },
-      { title: "Operate", body: "Monitoring, monthly tuning and model upgrades as they ship." },
-    ],
+    goodFor: ["Clinics", "Home services", "Restaurants", "Salons & spas", "Real estate"],
     faqs: [
-      { q: "Which model do you use?", a: "The best one for the job. Our platform is multi-model, so we can switch between Claude, Gemini and GPT without a rewrite." },
-      { q: "Is my data used for training?", a: "No. We use API access with zero-retention options where available, and your data stays in your workspace." },
-      { q: "What does it cost to run?", a: "We estimate monthly model costs up front and enforce credit limits so there are no surprises." },
+      { q: "Will it make things up?", a: "It only answers from the information you approve. When it doesn't know, it takes a message for you." },
+      { q: "Does it work with my current website?", a: "Yes. We can add it to almost any website, including Wix, Squarespace and WordPress." },
+      { q: "Can I see what it says?", a: "Yes — every conversation is in your dashboard inbox." },
     ],
-    startingAt: "$12,000",
+    priceFrom: "$149",
+    priceNote: "per month, setup included",
   },
   {
-    slug: "design",
-    name: "Design",
-    short: "Brand identity, UI/UX and motion design systems.",
-    headline: "Design that makes people stop scrolling",
+    slug: "ai-receptionist",
+    name: "AI Phone & Text Receptionist",
+    short: "Never miss a call again. An AI receptionist answers calls and texts, books appointments and texts back missed callers.",
+    headline: "Never miss another call or text",
     intro:
-      "Brand identities, product UI and motion systems built as real design systems — documented, accessible and ready for engineering.",
-    icon: "pen",
-    outcomes: [
-      { value: "AA", label: "WCAG contrast by default" },
-      { value: "1", label: "Source of truth (tokens)" },
-      { value: "2wk", label: "To first prototype" },
+      "When you're on a job, with a client or closed for the night, your AI receptionist picks up. It answers common questions, books appointments, takes messages and texts back anyone you missed — so the customer doesn't call your competitor.",
+    icon: "phone",
+    benefits: ["Answers calls 24/7", "Missed-call text back", "Books appointments", "Call summaries to your phone"],
+    features: [
+      { title: "Natural voice", body: "A clear, friendly voice that answers with your business name." },
+      { title: "Missed-call text back", body: "Anyone you miss gets a text within seconds offering help or a booking link." },
+      { title: "Two-way texting", body: "Customers can text your business number and get instant replies." },
+      { title: "Appointment reminders", body: "Automatic text reminders cut no-shows." },
+      { title: "Call summaries", body: "Get a short summary and recording of every call." },
+      { title: "Transfer to you", body: "Urgent calls can be forwarded to your cell." },
     ],
-    offerings: [
-      { title: "Brand identity", body: "Logo, typography, color and voice — with usage guidelines." },
-      { title: "UI/UX design", body: "Research-backed flows, wireframes and high-fidelity interfaces in Figma." },
-      { title: "Design systems", body: "Tokens, components and documentation shared between design and code." },
-      { title: "Motion design", body: "Micro-interactions, scroll choreography and 3D art direction." },
-      { title: "Prototyping", body: "Clickable prototypes for user testing and investor demos." },
-      { title: "Accessibility audits", body: "WCAG reviews with prioritized fixes." },
+    howItWorks: [
+      { title: "Keep your number", body: "We forward your existing number, or give you a new local 403/587/825 number." },
+      { title: "Set the rules", body: "Business hours, what to book, what's urgent." },
+      { title: "Test together", body: "You call it and we fine-tune the answers." },
+      { title: "Go live", body: "Every call and text shows up in your dashboard inbox." },
     ],
-    stack: ["Figma", "Spline", "Blender", "Framer Motion", "shadcn/ui", "Tailwind tokens"],
-    process: [
-      { title: "Research", body: "Stakeholder interviews, competitor and audience review." },
-      { title: "Direction", body: "Two or three visual directions to react to." },
-      { title: "System", body: "Tokens, components and key screens." },
-      { title: "Handoff", body: "Documented Figma + code-ready tokens." },
-    ],
+    goodFor: ["Plumbers, electricians & HVAC", "Clinics & dental offices", "Auto repair", "Salons", "Property managers"],
     faqs: [
-      { q: "Can you work with our existing brand?", a: "Yes — we can extend it into a full design system or refresh it." },
-      { q: "Do we get the Figma files?", a: "Yes, organized and documented." },
+      { q: "Can I keep my phone number?", a: "Yes. We forward calls from your current number, or set up a new local number." },
+      { q: "What if a caller wants a real person?", a: "It can transfer the call to you or take a detailed message." },
+      { q: "Are calls recorded?", a: "Only if you turn it on. Callers hear a short notice when recording is on." },
     ],
-    startingAt: "$6,000",
+    priceFrom: "$249",
+    priceNote: "per month, includes 300 minutes",
   },
   {
-    slug: "marketing",
-    name: "Marketing",
-    short: "AI-assisted growth: content, campaigns, SEO and analytics.",
-    headline: "Marketing that compounds",
+    slug: "google-reviews",
+    name: "Google Reviews & Reputation",
+    short: "Get more 5-star Google reviews automatically and reply to every review in minutes.",
+    headline: "More 5-star reviews, on autopilot",
     intro:
-      "We combine strategy with AI-powered production to ship more campaigns, content and experiments — and measure what actually moves revenue.",
+      "Happy customers rarely leave reviews unless you ask. We send a friendly text or email after each visit with a one-tap link to your Google review page, and draft polite replies to every review for you to approve.",
+    icon: "star",
+    benefits: ["Automatic review requests", "AI-drafted replies", "Catch unhappy customers privately", "More visibility on Google Maps"],
+    features: [
+      { title: "Review requests", body: "Sent by text or email after a visit or completed job." },
+      { title: "Smart follow-up", body: "One gentle reminder if they haven't reviewed yet." },
+      { title: "Private feedback", body: "Customers who had a problem can tell you directly so you can fix it." },
+      { title: "Reply drafts", body: "AI writes a reply to each new review; you approve with one tap." },
+      { title: "Google Business Profile", body: "We keep your hours, photos and services up to date." },
+      { title: "Monthly report", body: "Rating, review count and how you compare locally." },
+    ],
+    howItWorks: [
+      { title: "Connect Google", body: "We connect your Google Business Profile." },
+      { title: "Connect customers", body: "From your booking system, POS or a simple list." },
+      { title: "Requests go out", body: "Automatically after each visit." },
+      { title: "Watch reviews grow", body: "Track it all in your dashboard." },
+    ],
+    goodFor: ["Any local business with walk-in or booked customers"],
+    faqs: [
+      { q: "Is this allowed by Google?", a: "Yes. We ask every customer for an honest review and never offer rewards for reviews or filter who gets asked, in line with Google's rules." },
+      { q: "Do I need special software?", a: "No. We work with most booking tools, or you can upload a customer list." },
+    ],
+    priceFrom: "$99",
+    priceNote: "per month",
+  },
+  {
+    slug: "local-marketing",
+    name: "Local SEO & Marketing",
+    short: "Show up when Calgarians search for what you do, and stay in touch with past customers.",
+    headline: "Get found by customers in Calgary",
+    intro:
+      "We help you rank in local Google searches and Google Maps, and run simple, effective marketing: monthly social posts, email newsletters and seasonal promotions — written with AI, checked by people.",
     icon: "megaphone",
-    outcomes: [
-      { value: "5×", label: "Content output" },
-      { value: "+62%", label: "Organic traffic (6 mo. avg.)" },
-      { value: "Weekly", label: "Experiment cadence" },
+    benefits: ["Rank on Google Maps", "Monthly social posts", "Email & text promotions", "Clear monthly report"],
+    features: [
+      { title: "Local SEO", body: "Google Business Profile, local listings and on-page SEO for your service areas." },
+      { title: "Social media posts", body: "8–12 posts a month for Facebook and Instagram." },
+      { title: "Email newsletters", body: "Monthly email to past customers with offers and news." },
+      { title: "Promotions", body: "Seasonal campaigns (e.g. Stampede, back-to-school, holidays)." },
+      { title: "Ads (optional)", body: "Google and Meta ads managed for you." },
+      { title: "Reporting", body: "Calls, bookings and website visits each month — in plain English." },
     ],
-    offerings: [
-      { title: "Growth strategy", body: "Positioning, funnel mapping and a 90-day growth plan." },
-      { title: "SEO & content", body: "Topic clusters, briefs and AI-assisted articles edited by humans." },
-      { title: "Paid campaigns", body: "Search and social ads with landing-page experiments." },
-      { title: "Email & lifecycle", body: "Onboarding, nurture and win-back flows." },
-      { title: "Social content", body: "Short-form posts and visuals generated and scheduled from the Marketing Hub." },
-      { title: "Analytics", body: "Clean tracking, dashboards and attribution you can trust." },
+    howItWorks: [
+      { title: "Audit", body: "We check your Google presence and competitors." },
+      { title: "Plan", body: "A simple 90-day plan." },
+      { title: "Do the work", body: "We create and publish everything." },
+      { title: "Report", body: "Monthly results and next steps." },
     ],
-    stack: ["PostHog", "Google Analytics", "HubSpot", "Resend", "Axion Marketing Hub"],
-    process: [
-      { title: "Audit", body: "Tracking, funnel and content audit." },
-      { title: "Plan", body: "Prioritized experiments with expected impact." },
-      { title: "Ship", body: "Weekly content and campaign releases." },
-      { title: "Report", body: "Monthly results and next bets." },
-    ],
+    goodFor: ["Businesses ready to grow beyond word of mouth"],
     faqs: [
-      { q: "Is the content written by AI?", a: "AI drafts, humans edit. Every piece is reviewed for accuracy and brand voice." },
-      { q: "Do you do retainers?", a: "Yes — monthly growth retainers with a clear scope and reporting." },
+      { q: "Is there a contract?", a: "No long contracts — month to month after the first 3 months." },
+      { q: "Do I approve posts?", a: "Yes. You can approve everything in your dashboard, or let us post automatically." },
     ],
-    startingAt: "$3,500/mo",
+    priceFrom: "$399",
+    priceNote: "per month",
   },
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 
 /* ------------------------------------------------------------------ */
-
-export interface Integration {
-  name: string;
-  category: "AI models" | "Code & deploy" | "Design" | "Communication" | "Data & CRM" | "Payments";
-  description: string;
-  status: "available" | "beta" | "coming-soon";
-}
-
-export const INTEGRATIONS: Integration[] = [
-  { name: "Claude (Anthropic)", category: "AI models", description: "Chat, agents and coding with Claude models.", status: "available" },
-  { name: "Gemini (Google)", category: "AI models", description: "Fast multimodal models for chat and generation.", status: "available" },
-  { name: "OpenAI", category: "AI models", description: "GPT models for chat, agents and embeddings.", status: "available" },
-  { name: "GitHub", category: "Code & deploy", description: "Create repos, push code and open pull requests from agents.", status: "available" },
-  { name: "Vercel", category: "Code & deploy", description: "One-click deploys and preview URLs for generated sites.", status: "beta" },
-  { name: "Netlify", category: "Code & deploy", description: "Deploy static and Next.js sites.", status: "coming-soon" },
-  { name: "Figma", category: "Design", description: "Import frames and assets into website projects.", status: "beta" },
-  { name: "Slack", category: "Communication", description: "Agent run notifications and approvals in your channels.", status: "available" },
-  { name: "Gmail & Google Workspace", category: "Communication", description: "Let agents draft emails and read shared docs.", status: "beta" },
-  { name: "HubSpot", category: "Data & CRM", description: "Sync leads and enrich contacts automatically.", status: "beta" },
-  { name: "PostgreSQL", category: "Data & CRM", description: "Connect agents to your own database (read-only by default).", status: "available" },
-  { name: "Stripe", category: "Payments", description: "Subscriptions, invoices and usage-based billing.", status: "available" },
-  { name: "MCP servers", category: "Code & deploy", description: "Plug any Model Context Protocol server into your agents.", status: "beta" },
-];
-
+/* Packages (pricing page)                                             */
 /* ------------------------------------------------------------------ */
 
-export interface PlatformPlan {
-  id: "free" | "starter" | "pro" | "agency";
+export interface Package {
+  id: "starter" | "growth" | "pro";
   name: string;
-  monthly: number;
-  yearly: number; // per month, billed yearly
-  credits: string;
   tagline: string;
+  setup: string;
+  monthly: string;
   features: string[];
   featured?: boolean;
-  cta: string;
 }
 
-/** Self-serve platform plans (CAD). Stripe price ids live in env (see .env.example). */
-export const PLATFORM_PLANS: PlatformPlan[] = [
-  {
-    id: "free",
-    name: "Free",
-    monthly: 0,
-    yearly: 0,
-    credits: "500 AI credits / mo",
-    tagline: "Try the platform.",
-    features: ["AI chat (Claude, Gemini, GPT)", "1 agent", "1 website project", "Community support"],
-    cta: "Start free",
-  },
+export const PACKAGES: Package[] = [
   {
     id: "starter",
     name: "Starter",
-    monthly: 29,
-    yearly: 24,
-    credits: "10,000 AI credits / mo",
-    tagline: "For solo founders and freelancers.",
-    features: ["Everything in Free", "5 agents", "5 projects + GitHub push", "File knowledge base (1 GB)", "Email support"],
-    cta: "Choose Starter",
+    tagline: "A professional website to get you online.",
+    setup: "$1,800",
+    monthly: "$49",
+    features: [
+      "Up to 5-page custom website",
+      "Mobile-friendly & fast",
+      "Local SEO setup + Google Business Profile",
+      "Contact & quote forms",
+      "Hosting in Canada, backups, updates",
+      "Client dashboard",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    tagline: "Website + AI assistant + reviews. Most popular.",
+    setup: "$2,900",
+    monthly: "$249",
+    featured: true,
+    features: [
+      "Everything in Starter (up to 8 pages)",
+      "AI chat assistant on your website",
+      "Online booking",
+      "Automatic Google review requests",
+      "Unified inbox for chats, forms & reviews",
+      "Monthly improvement check-in",
+    ],
   },
   {
     id: "pro",
     name: "Pro",
-    monthly: 99,
-    yearly: 82,
-    credits: "50,000 AI credits / mo",
-    tagline: "For growing teams.",
+    tagline: "Never miss a customer — calls, texts and chat.",
+    setup: "$3,900",
+    monthly: "$449",
     features: [
-      "Everything in Starter",
-      "Unlimited agents & projects",
-      "Visual agent builder + MCP tools",
-      "Marketing Hub",
-      "Team (5 seats)",
+      "Everything in Growth",
+      "AI phone receptionist (300 min/mo)",
+      "Missed-call text back & two-way texting",
+      "Appointment reminders by text",
+      "Monthly social posts (8)",
       "Priority support",
     ],
-    featured: true,
-    cta: "Choose Pro",
-  },
-  {
-    id: "agency",
-    name: "Agency",
-    monthly: 299,
-    yearly: 249,
-    credits: "200,000 AI credits / mo",
-    tagline: "For agencies managing clients.",
-    features: ["Everything in Pro", "Client workspaces", "White-label previews", "API access", "Team (20 seats)", "Dedicated success manager"],
-    cta: "Choose Agency",
   },
 ];
 
-export const CREDIT_PACKS = [
-  { credits: 10_000, price: 15 },
-  { credits: 50_000, price: 65 },
-  { credits: 200_000, price: 220 },
+export const ADD_ONS = [
+  { name: "AI chat assistant (on any website)", price: "$149/mo" },
+  { name: "AI phone & text receptionist", price: "$249/mo" },
+  { name: "Google review automation", price: "$99/mo" },
+  { name: "Local SEO & social posts", price: "from $399/mo" },
+  { name: "Extra pages / online store", price: "quoted" },
 ];
 
 export const PRICING_FAQS = [
-  { q: "What is an AI credit?", a: "Credits measure AI usage. 1 credit ≈ $0.001 of model cost, so a typical chat message uses 2–20 credits and an agent run 10–200 depending on the model and task." },
-  { q: "What happens if I run out?", a: "AI features pause until your plan renews or you buy a credit pack. Nothing else stops working." },
-  { q: "Can I bring my own API keys?", a: "Yes, on Pro and Agency. Usage on your own keys doesn't consume credits." },
-  { q: "Do you offer refunds?", a: "Monthly plans can be cancelled any time. Yearly plans are refundable within 14 days." },
-  { q: "Where is my data stored?", a: "On our servers in Canada. AI requests are processed by the model provider you choose (Anthropic, Google or OpenAI)." },
-  { q: "Are prices in CAD?", a: "Yes, all prices are in Canadian dollars, before applicable taxes." },
+  { q: "Are there contracts?", a: "No long contracts. Monthly plans are month-to-month after the first 3 months." },
+  { q: "Are prices in Canadian dollars?", a: "Yes, all prices are in CAD. GST is added at checkout." },
+  { q: "Can I start small and add later?", a: "Yes. Most clients start with a website and add an assistant or review automation later." },
+  { q: "What if I already have a website?", a: "Add any assistant to your current site, or we can redesign it." },
+  { q: "Where is my data stored?", a: "On servers in Canada. AI requests are processed by trusted AI providers under agreements that don't let them train on your data." },
 ];
 
 /* ------------------------------------------------------------------ */
 
-export const VALUES = [
-  { title: "Craft over templates", body: "Every pixel, shader and prompt is designed for your business, not copied from a kit." },
-  { title: "Ownership", body: "You own your code, data and designs. No lock-in." },
-  { title: "Measured results", body: "We agree on metrics before we start, and report on them after launch." },
-  { title: "Responsible AI", body: "Guardrails, human approvals and transparent costs on every agent we ship." },
+export const INDUSTRIES = [
+  { name: "Trades & home services", examples: "Plumbing, HVAC, electrical, landscaping, cleaning", icon: "wrench" },
+  { name: "Clinics & wellness", examples: "Dental, physio, chiropractic, massage", icon: "heart" },
+  { name: "Restaurants & cafés", examples: "Menus, reservations, catering", icon: "utensils" },
+  { name: "Salons & studios", examples: "Hair, nails, barbers, fitness", icon: "scissors" },
+  { name: "Auto services", examples: "Repair shops, detailing, tires", icon: "car" },
+  { name: "Retail & local shops", examples: "Boutiques, specialty stores", icon: "store" },
+] as const;
+
+export const WHY_US = [
+  { title: "Local to Calgary", body: "We meet in person or on video, know the local market, and answer the phone." },
+  { title: "Built for small business", body: "Clear prices, no long contracts, and tools that save you time every week." },
+  { title: "You stay in control", body: "See every call, chat, lead and review in one simple dashboard." },
+  { title: "Your data stays in Canada", body: "Hosted on Canadian servers, with privacy built in." },
 ];
 
-export const TEAM = [
-  { name: "Nigel Noori", role: "Founder & Principal Engineer", bio: "Full-stack engineer focused on 3D web and AI agents." },
-  { name: "Open role", role: "Senior Motion Designer", bio: "Join us — see Careers." },
-  { name: "Open role", role: "AI Engineer", bio: "Join us — see Careers." },
-];
-
-export const JOBS = [
-  {
-    title: "Senior Full-Stack Engineer (Next.js / TypeScript)",
-    location: "Remote · Canada",
-    type: "Full-time",
-    summary: "Build the Axion platform and flagship client sites.",
-  },
-  {
-    title: "AI Engineer (Agents & RAG)",
-    location: "Remote · Canada / US",
-    type: "Full-time",
-    summary: "Design agent runtimes, evals and tool integrations.",
-  },
-  {
-    title: "Motion & 3D Designer",
-    location: "Remote",
-    type: "Contract",
-    summary: "Art-direct WebGL scenes and scroll choreography.",
-  },
+export const PROCESS = [
+  { title: "Free 20-minute call", body: "Tell us about your business and what's eating up your time." },
+  { title: "Clear proposal", body: "A fixed price and timeline — no surprises." },
+  { title: "We build & set up", body: "Website and assistants ready in 2–3 weeks." },
+  { title: "Launch & support", body: "We train you on your dashboard and keep improving things monthly." },
 ];

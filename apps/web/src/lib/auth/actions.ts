@@ -5,7 +5,7 @@ import { z } from "zod";
 import { signIn, signOut } from "./index";
 import { authConfigured, enabledProviders } from "./config";
 
-export async function signInWithProvider(provider: "github" | "google", formData: FormData) {
+export async function signInWithProvider(provider: "google", formData: FormData) {
   const redirectTo = String(formData.get("callbackUrl") || "/dashboard");
   if (!authConfigured || !enabledProviders[provider]) redirect("/dashboard?demo=1");
   await signIn(provider, { redirectTo });

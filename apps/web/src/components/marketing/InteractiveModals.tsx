@@ -13,14 +13,14 @@ interface ProjectQuoteModalProps {
 
 export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
   isOpen,
-  initialService = "Flagship Platform + AI Agent",
+  initialService = "Website + AI assistant",
   onClose,
 }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [service, setService] = useState(initialService);
-  const [budget, setBudget] = useState("$25k – $50k");
+  const [budget, setBudget] = useState("Not sure yet");
   const [details, setDetails] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Please enter a valid work email address.");
+      setError("Please enter a valid email address.");
       return;
     }
 
@@ -103,7 +103,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
               Your Project Architecture Brief Is In
             </h3>
             <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-md mx-auto leading-relaxed">
-              Our lead 3D &amp; AI architects will review your scope and send a tailored proposal
+              We’ll review your needs and get back to you within one business day with a clear, fixed-price proposal
               with timeline milestones to{" "}
               <span className="text-[#0B1215] dark:text-white font-medium">{email}</span> within 24
               hours.
@@ -118,7 +118,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
               Project Kickoff
             </p>
             <h3 className="mt-2 font-heading text-3xl font-semibold text-[#0B1215] dark:text-white">
-              Build Your Digital Flagship
+              Tell us about your business
             </h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
               Share your vision and target launch window. You’ll receive a custom architecture
@@ -165,10 +165,12 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                     onChange={(e) => setService(e.target.value)}
                     className={inputCls}
                   >
-                    <option value="Flagship 3D & Motion Web">Flagship 3D &amp; Motion Web</option>
-                    <option value="Flagship Platform + AI Agent">Flagship Platform + AI Agent</option>
-                    <option value="Custom Autonomous AI Systems">Custom Autonomous AI Systems</option>
-                    <option value="Full-Stack SaaS & Web Platform">Full-Stack SaaS &amp; Web Platform</option>
+                    <option value="New website">New website</option>
+                    <option value="Website + AI assistant">Website + AI assistant</option>
+                    <option value="AI chat assistant">AI chat assistant</option>
+                    <option value="AI phone & text receptionist">AI phone &amp; text receptionist</option>
+                    <option value="Google reviews">Google reviews</option>
+                    <option value="Local SEO & marketing">Local SEO &amp; marketing</option>
                   </select>
                 </div>
                 <div>
@@ -180,17 +182,18 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                     onChange={(e) => setBudget(e.target.value)}
                     className={inputCls}
                   >
-                    <option value="$12k – $25k">$12k – $25k</option>
-                    <option value="$25k – $50k">$25k – $50k</option>
-                    <option value="$50k – $100k">$50k – $100k</option>
-                    <option value="$100k+ Enterprise">$100k+ Enterprise</option>
+                    <option value="Under $2,000">Under $2,000</option>
+                    <option value="$2,000 – $5,000">$2,000 – $5,000</option>
+                    <option value="$5,000+">$5,000+</option>
+                    <option value="Monthly plan only">Monthly plan only</option>
+                    <option value="Not sure yet">Not sure yet</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                  Company / Brand
+                  Business name
                 </label>
                 <input
                   type="text"
@@ -209,7 +212,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                   rows={3}
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  placeholder="Tell us about your 3D visual goals, conversion targets, or workflows you want automated..."
+                  placeholder="What does your business do, and what would you like help with? (e.g. new website, answering calls, more Google reviews)"
                   className={`${inputCls} resize-none`}
                 />
               </div>
@@ -324,7 +327,7 @@ export const ShowcaseModal: React.FC<ShowcaseModalProps> = ({
                 onRequestSimilar(
                   project.category === "AI Agents"
                     ? "Custom Autonomous AI Systems"
-                    : "Flagship Platform + AI Agent"
+                    : "Website + AI assistant"
                 );
               }}
             >
