@@ -32,7 +32,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <PageHero eyebrow={service.name} title={service.headline} intro={service.intro}>
         <div className="flex flex-wrap gap-3">
-          <Link href={`/contact?service=${service.slug}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5]">
+          <Link href="/book" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5]">
             Book a free call <ArrowRight className="w-4 h-4" />
           </Link>
           <span className="inline-flex items-center px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm">

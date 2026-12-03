@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Clock, Phone } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Mail, MapPin, Clock, Phone } from "lucide-react";
 import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero } from "@/components/site/PageParts";
 import { SITE } from "@/lib/site";
@@ -8,7 +9,6 @@ export const metadata: Metadata = { title: "Contact", description: "Book a free 
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;
-  const calLink = process.env.NEXT_PUBLIC_CAL_LINK; // e.g. "axionassist/discovery"
   return (
     <>
       <PageHero eyebrow="Contact" title="Let’s talk about your business" intro="Send us a message or book a free 20-minute call. We reply within one business day." />
@@ -25,13 +25,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </div>
           <div className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] overflow-hidden">
             <div className="px-6 py-4 border-b border-[#D5E1E3] dark:border-[#22222C] font-heading font-semibold">Book a free 20-minute call</div>
-            {calLink ? (
-              <iframe title="Book a call" src={`https://cal.com/${calLink}?embed=true&theme=auto`} className="w-full h-[560px] bg-transparent" loading="lazy" />
-            ) : (
-              <p className="p-6 text-sm text-slate-600 dark:text-zinc-400">
-                Set <code className="font-mono">NEXT_PUBLIC_CAL_LINK</code> to embed your Cal.com booking page here. Until then, email us and we’ll send times.
-              </p>
-            )}
+            <div className="p-6 text-sm text-slate-600 dark:text-zinc-400">
+              <p>See which days are open and pick a time that suits you — we confirm by email.</p>
+              <Link href="/book" className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold">
+                <CalendarDays className="w-4 h-4" /> Open the booking calendar
+              </Link>
+            </div>
           </div>
         </aside>
       </div>

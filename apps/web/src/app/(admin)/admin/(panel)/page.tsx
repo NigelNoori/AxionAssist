@@ -3,7 +3,9 @@ import { AlertTriangle, Bot, CalendarDays, Inbox } from "lucide-react";
 import { Badge, Button, PageHeader, Panel, StatCard } from "@/components/dashboard/ui";
 import { TrendArea } from "@/components/dashboard/charts";
 import { requireAdmin } from "@/lib/admin/session";
-import { ADMIN_STATS, ALL_REQUESTS, BUILDS, CLIENT_AGENTS, MEETINGS, USAGE_SERIES } from "@/lib/demo-data";
+import { ADMIN_STATS, ALL_REQUESTS, BUILDS, CLIENT_AGENTS, USAGE_SERIES } from "@/lib/demo-data";
+import { ACTIVE_STATUSES, addDays, prettyDay, prettySlot, todayInCalgary } from "@/lib/bookings/config";
+import { listBookings } from "@/lib/bookings/data";
 
 export const metadata = { title: "Overview" };
 
@@ -14,6 +16,10 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   const open = ALL_REQUESTS.filter((r) => r.status !== "done");
   const attention = CLIENT_AGENTS.filter((a) => a.attention > 0);
   const inProgress = BUILDS.filter((b) => b.stage !== "Launched");
+  const today = todayInCalgary();
+  const { bookings } = await listBookings(today, addDays(today, 14));
+  const upcomingMeetings = bookings.filter((b) => ACTIVE_STATUSES.includes(b.status)).slice(0, 5);
+  const awaitingRsvp = bookings.filter((b) => b.status === "pending").length;
 
   return (
     <>
@@ -34,7 +40,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
             <StatCard label="Open client requests" value={String(open.length)} delta={`${open.filter((r) => r.priority === "high").length} high priority`} up={false} />
             <StatCard label="Agents needing attention" value={String(attention.length)} delta={`${attention.reduce((n, a) => n + a.attention, 0)} flagged conversations`} up={false} />
             <StatCard label="Builds in progress" value={String(inProgress.length)} />
-            <StatCard label="Meetings this week" value={String(MEETINGS.length)} />
+            <StatCard label="Meetings next 2 weeks" value={String(bookings.filter((b) => ACTIVE_STATUSES.includes(b.status)).length)} delta={`${awaitingRsvp} awaiting your RSVP`} up={false} />
           </>
         )}
       </div>
@@ -80,7 +86,12 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         ) : (
           <Panel title={<span className="inline-flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Upcoming meetings</span>} action={<Link href="/admin/meetings" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Schedule</Link>}>
             <ul className="space-y-3 text-sm">
-              {MEETINGS.map((m) => <li key={m.id}><div className="font-medium">{m.title} — {m.with}</div><div className="text-xs text-slate-500 dark:text-zinc-400">{m.when} · {m.type}</div></li>)}
+              {upcomingMeetings.map((m) => (
+                <li key={m.id}>
+                  <div className="font-medium">{m.title} — {m.business || m.name}</div>
+                  <div className="text-xs text-slate-500 dark:text-zinc-400">{prettyDay(m.day, { weekday: "short", month: "short", day: "numeric" })} · {prettySlot(m.slot)}{m.status === "pending" ? " · awaiting RSVP" : ""}</div>
+                </li>
+              ))}
             </ul>
           </Panel>
         )}

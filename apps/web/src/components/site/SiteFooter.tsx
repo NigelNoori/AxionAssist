@@ -29,7 +29,7 @@ const COLUMNS = [
     title: "Clients",
     links: [
       { label: "Client login", href: "/login" },
-      { label: "Book a free call", href: "/contact" },
+      { label: "Book a free call", href: "/book" },
     ],
   },
 ];

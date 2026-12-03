@@ -92,6 +92,8 @@ Industries strip → the problems small businesses have and how we fix them → 
 | <img src="docs/screenshots/14-about.jpg" alt="About page" /> | <img src="docs/screenshots/15-contact.jpg" alt="Contact page" /> |
 | Local, plain-language, why us. | Quote form (saves a lead + emails you), phone, free 20-minute call. |
 
+**Booking calendar (`/book`):** visitors pick a day on a month calendar — each day shows **Available**, **Some times booked** (with how many left), **Fully booked** or **Closed** — then a time (20-minute calls, Mon–Fri, Calgary time) and their details. The time is held as a request until the team RSVPs in the admin panel. Visitors only see which times are taken, never who booked them.
+
 **Site-wide:** AI assistant bubble (answers questions, quotes packages, captures leads), free-quote pop-up, newsletter, cookie consent (analytics only after “Accept all”), LocalBusiness structured data for Calgary, sitemap, robots.txt, Open Graph image, branded 404/500.
 
 **Removed in the small-business refocus:** case studies and testimonials (they were placeholders — add real ones when you have them), docs/help center, integrations page, careers, changelog, self-serve signup & onboarding, AI-credit pricing.
@@ -156,6 +158,8 @@ Sign in at **`/admin/login`** with email + password. There are two roles:
 | Client requests | Billing & revenue (master only) |
 |---|---|
 | <img src="docs/screenshots/36-requests.jpg" alt="Client requests" /> | <img src="docs/screenshots/35-admin-billing.jpg" alt="Admin billing" /> |
+
+**Meetings & bookings (`/admin/meetings`):** a month calendar of every meeting (available / has bookings / full / blocked, with a badge for requests awaiting RSVP). Click a day to see each time slot: **Accept / Maybe / Decline** each request (the person gets an email), **Accept all** or **Decline all** for the day, **Block day** / **Reopen day**, and **Add meeting** for any open time. An upcoming-meetings list sits underneath.
 
 **How admin auth works:** passwords are stored only as **scrypt hashes** (in `users.password_hash`, or in `ADMIN_*_PASSWORD_HASH` env vars when there's no database). A successful login sets an **HMAC-signed, httpOnly cookie** (12 h). `src/proxy.ts` checks the cookie and role on every `/admin` request, and every admin page and admin API route checks again on the server. Logins are rate-limited (8 tries / 15 min per IP).
 

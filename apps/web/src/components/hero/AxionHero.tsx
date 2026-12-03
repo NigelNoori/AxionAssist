@@ -310,7 +310,7 @@ export function AxionHero() {
             Let’s grow your <span className="text-axion-gradient">business</span>.
           </h2>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton variant="primary" size="lg" onClick={() => openQuote()}>
+            <MagneticButton variant="primary" size="lg" onClick={() => (window.location.href = "/book")}>
               Book a Free Call <ArrowRight className="w-4 h-4" />
             </MagneticButton>
             <MagneticButton variant="glass" size="lg" onClick={() => (window.location.href = "/pricing")}>

@@ -8,6 +8,7 @@
 import { relations, sql } from "drizzle-orm";
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -561,6 +562,48 @@ export const leads = pgTable("leads", {
   source: text("source").notNull().default("contact_form"), // contact_form | ai_chat | newsletter
   status: leadStatus("status").notNull().default("new"),
   ...timestamps,
+});
+
+/* ------------------------------------------------------------------ */
+/* Bookings (free discovery calls, client meetings)                     */
+/* ------------------------------------------------------------------ */
+
+export const bookingStatus = pgEnum("booking_status", ["pending", "accepted", "tentative", "declined", "cancelled"]);
+
+/**
+ * One meeting on one day + slot. `day` and `slot` are in Calgary time (America/Edmonton).
+ * A slot can only hold one active booking (pending/accepted/tentative).
+ */
+export const bookings = pgTable(
+  "bookings",
+  {
+    id: id(),
+    day: date("day").notNull(), // YYYY-MM-DD
+    slot: text("slot").notNull(), // "09:00"
+    durationMin: integer("duration_min").notNull().default(20),
+    title: text("title").notNull().default("Discovery call"),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    business: text("business"),
+    topic: text("topic"),
+    notes: text("notes"),
+    meetingType: text("meeting_type").notNull().default("video"), // video | phone | in_person
+    status: bookingStatus("status").notNull().default("pending"),
+    source: text("source").notNull().default("website"), // website | admin
+    ...timestamps,
+  },
+  (t) => [
+    index("bookings_day_idx").on(t.day),
+    uniqueIndex("bookings_active_slot_uq").on(t.day, t.slot).where(sql`status in ('pending','accepted','tentative')`),
+  ],
+);
+
+/** Days the team closed for bookings (holidays, busy days). */
+export const bookingBlocks = pgTable("booking_blocks", {
+  day: date("day").primaryKey(),
+  reason: text("reason"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const newsletterSubscribers = pgTable("newsletter_subscribers", {

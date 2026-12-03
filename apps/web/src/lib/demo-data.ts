@@ -339,13 +339,6 @@ export const SALES_LEADS = [
   { id: "AX-417655", name: "Ava M.", business: "Inglewood Pet Grooming", contact: "(587) 555-0166", interest: "Google reviews", status: "proposal sent", source: "Referral", date: "Nov 26" },
 ];
 
-export const MEETINGS = [
-  { id: "mt1", title: "Discovery call", with: "Crowfoot Physio (Ben T.)", when: "Today · 3:00 pm", type: "Video", owner: "Agents Admin" },
-  { id: "mt2", title: "Website review", with: "Bow River Plumbing (Sarah)", when: "Thu · 10:00 am", type: "Video", owner: "Master Admin" },
-  { id: "mt3", title: "Assistant training session", with: "Kensington Cuts (Maya)", when: "Fri · 11:30 am", type: "In person", owner: "Agents Admin" },
-  { id: "mt4", title: "Monthly check-in", with: "Peak Smile Dental", when: "Mon · 9:00 am", type: "Phone", owner: "Agents Admin" },
-];
-
 export const CAMPAIGNS = [
   { id: "m1", name: "Bow River — furnace tune-up promo", client: "Bow River Plumbing & Heating", status: "running", channels: ["Email", "Facebook"], reach: 1840, results: "23 bookings" },
   { id: "m2", name: "Peak Smile — new patient special", client: "Peak Smile Dental", status: "scheduled", channels: ["Instagram", "Google"], reach: 0, results: "—" },

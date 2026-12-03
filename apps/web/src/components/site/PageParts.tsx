@@ -105,7 +105,7 @@ export function CtaBanner({
           <p className="mt-3 text-[15px] text-slate-600 dark:text-zinc-300 max-w-xl">{body}</p>
         </div>
         <div className="relative flex flex-wrap gap-3">
-          <Link href="/contact" className="inline-flex items-center px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] transition-colors">
+          <Link href="/book" className="inline-flex items-center px-6 py-3 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] transition-colors">
             Book a free call
           </Link>
           <Link href="/pricing" className="inline-flex items-center px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm font-medium hover:border-[#00E5D1] transition-colors">

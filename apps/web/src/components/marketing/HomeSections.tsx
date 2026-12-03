@@ -120,9 +120,9 @@ export function HomeSections() {
             <div className="rounded-2xl border border-dashed border-[#008A7E]/50 dark:border-[#00E5D1]/40 p-7 flex flex-col justify-center">
               <h3 className="font-heading text-xl font-semibold">Not sure what you need?</h3>
               <p className="mt-2 text-[15px] text-slate-600 dark:text-zinc-400">Book a free 20-minute call and we’ll recommend the simplest setup for your business.</p>
-              <button onClick={() => openQuote("Not sure yet")} className="mt-5 self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold cursor-pointer">
+              <Link href="/book" className="mt-5 self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold">
                 Book a free call <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -255,9 +255,9 @@ export function HomeSections() {
             <h2 className="font-heading text-3xl sm:text-5xl font-semibold">Ready to stop missing customers?</h2>
             <p className="mt-4 text-zinc-300 max-w-xl mx-auto">Book a free 20-minute call. We’ll look at your website, calls and reviews and show you what we’d do — no obligation.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button onClick={() => openQuote()} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#00E5D1] text-[#070709] font-semibold cursor-pointer">
+              <Link href="/book" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#00E5D1] text-[#070709] font-semibold">
                 Book a free call <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
               <Link href="/contact" className="inline-flex items-center px-7 py-3.5 rounded-full border border-white/25 font-medium hover:border-[#00E5D1]">Contact us</Link>
             </div>
           </div>
