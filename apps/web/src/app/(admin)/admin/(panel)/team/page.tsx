@@ -11,9 +11,9 @@ const ACCESS: [string, boolean, boolean][] = [
   ["Builds & progress board", true, true],
   ["AI agents: builder, tests & live logs", true, true],
   ["Sales leads & marketing", true, true],
-  ["Clients list", true, true],
-  ["Revenue, MRR & billing", true, false],
-  ["Team & access, audit log, settings", true, false],
+  ["Clients list & revenue", true, true],
+  ["Billing & revenue, settings", true, true],
+  ["Team & access, audit log", true, false],
 ];
 
 export default async function TeamPage() {
@@ -37,7 +37,7 @@ export default async function TeamPage() {
         </p>
       </Panel>
       <Panel title="What each role can access" className="mt-6" padded={false}>
-        <Table head={["Area", "Master admin", "Agents admin"]}>
+        <Table head={["Area", "Ni Admin (master)", "Om Admin"]}>
           {ACCESS.map(([area, m, a]) => (
             <tr key={area}>
               <Td>{area}</Td>

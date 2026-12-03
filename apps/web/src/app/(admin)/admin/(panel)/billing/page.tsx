@@ -1,15 +1,15 @@
 import { PageHeader, Panel, StatCard, Table, Td, Badge } from "@/components/dashboard/ui";
 import { TrendArea } from "@/components/dashboard/charts";
-import { requireMasterAdmin } from "@/lib/admin/session";
+import { requireAdmin } from "@/lib/admin/session";
 import { ADMIN_STATS, CLIENTS, USAGE_SERIES } from "@/lib/demo-data";
 
 export const metadata = { title: "Billing & revenue" };
 
 export default async function AdminBillingPage() {
-  await requireMasterAdmin("/admin/billing");
+  await requireAdmin({ path: "/admin/billing" });
   return (
     <>
-      <PageHeader title="Billing & revenue" description="Master admin only. Subscriptions, setup fees and running costs. Invoices are created in Stripe." />
+      <PageHeader title="Billing & revenue" description="Subscriptions, setup fees and running costs. Invoices are created in Stripe." />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">{ADMIN_STATS.map((s) => <StatCard key={s.label} {...s} />)}</div>
       <div className="mt-6 grid lg:grid-cols-2 gap-6">
         <Panel title="Revenue per day (CAD)"><TrendArea data={USAGE_SERIES} x="date" y="revenue" unit="$" /></Panel>

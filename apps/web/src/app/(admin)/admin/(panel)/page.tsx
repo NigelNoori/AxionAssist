@@ -12,7 +12,6 @@ export const metadata = { title: "Overview" };
 export default async function AdminOverview({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const admin = await requireAdmin();
   const { denied } = await searchParams;
-  const master = admin.role === "master_admin";
   const open = ALL_REQUESTS.filter((r) => r.status !== "done");
   const attention = CLIENT_AGENTS.filter((a) => a.attention > 0);
   const inProgress = BUILDS.filter((b) => b.stage !== "Launched");
@@ -24,25 +23,16 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   return (
     <>
       {denied && (
-        <div role="alert" className="mb-6 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm">That section is for the master admin only.</div>
+        <div role="alert" className="mb-6 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm">You don’t have access to that section.</div>
       )}
       <PageHeader
-        title="Welcome back"
-        description={master ? "Everything across Axion Assist: clients, builds, agents, sales and revenue." : "Your agents, builds, client requests, leads and meetings."}
+        title={`Welcome back, ${admin.name}`}
+        description="Everything across Axion Assist: clients, builds, agents, sales and revenue."
         actions={<Button href="/admin/requests" variant="primary">Answer requests ({open.length})</Button>}
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {master ? (
-          ADMIN_STATS.map((s) => <StatCard key={s.label} {...s} />)
-        ) : (
-          <>
-            <StatCard label="Open client requests" value={String(open.length)} delta={`${open.filter((r) => r.priority === "high").length} high priority`} up={false} />
-            <StatCard label="Agents needing attention" value={String(attention.length)} delta={`${attention.reduce((n, a) => n + a.attention, 0)} flagged conversations`} up={false} />
-            <StatCard label="Builds in progress" value={String(inProgress.length)} />
-            <StatCard label="Meetings next 2 weeks" value={String(bookings.filter((b) => ACTIVE_STATUSES.includes(b.status)).length)} delta={`${awaitingRsvp} awaiting your RSVP`} up={false} />
-          </>
-        )}
+        {ADMIN_STATS.map((s) => <StatCard key={s.label} {...s} />)}
       </div>
 
       <div className="mt-6 grid lg:grid-cols-2 gap-6">
@@ -79,12 +69,10 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
             ))}
           </ul>
         </Panel>
-        {master ? (
-          <Panel title="Revenue per day (CAD)">
+        <Panel title="Revenue per day (CAD)">
             <TrendArea data={USAGE_SERIES} x="date" y="revenue" unit="$" />
           </Panel>
-        ) : (
-          <Panel title={<span className="inline-flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Upcoming meetings</span>} action={<Link href="/admin/meetings" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Schedule</Link>}>
+        <Panel className="lg:col-span-2" title={<span className="inline-flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Upcoming meetings</span>} action={<Link href="/admin/meetings" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Schedule</Link>}>
             <ul className="space-y-3 text-sm">
               {upcomingMeetings.map((m) => (
                 <li key={m.id}>
@@ -94,7 +82,6 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
               ))}
             </ul>
           </Panel>
-        )}
       </div>
     </>
   );

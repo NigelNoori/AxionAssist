@@ -2,12 +2,12 @@
 export type AdminRole = "master_admin" | "agents_admin";
 
 export const ADMIN_ROLE_LABEL: Record<AdminRole, string> = {
-  master_admin: "Master admin",
-  agents_admin: "Agents admin",
+  master_admin: "Master admin (Ni Admin)",
+  agents_admin: "Agents admin (Om Admin)",
 };
 
-/** Admin sections only the master admin can open. Everything else is shared. */
-export const MASTER_ONLY_PREFIXES = ["/admin/billing", "/admin/team", "/admin/audit", "/admin/settings"];
+/** Admin sections only the master admin (Ni Admin) can open. Everything else is shared. */
+export const MASTER_ONLY_PREFIXES = ["/admin/team", "/admin/audit"];
 
 export function canAccess(role: AdminRole, pathname: string) {
   if (role === "master_admin") return true;

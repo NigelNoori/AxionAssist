@@ -8,7 +8,7 @@ import { AxionLogo, AxionMark } from "@/components/brand/AxionLogo";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { DASHBOARD_NAV } from "./nav";
 import { adminNavFor } from "@/components/admin/nav";
-import { ADMIN_ROLE_LABEL, type AdminRole } from "@/lib/admin/roles";
+import type { AdminRole } from "@/lib/admin/roles";
 import { NOTIFICATIONS } from "@/lib/demo-data";
 import { SITE } from "@/lib/site";
 
@@ -77,7 +77,7 @@ export function DashboardShell({
       {!compact && (
         <div className="mx-3 mb-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] px-3 py-2.5">
           <div className="text-[11px] text-slate-500 dark:text-zinc-500">{admin ? "Signed in as" : "Your business"}</div>
-          <div className="text-sm font-semibold truncate">{admin ? ADMIN_ROLE_LABEL[viewer.adminRole!] : viewer.workspace}</div>
+          <div className="text-sm font-semibold truncate">{admin ? viewer.name : viewer.workspace}</div>
         </div>
       )}
       <nav aria-label="Dashboard" className="flex-1 overflow-y-auto px-3 pb-4 space-y-5">
@@ -117,12 +117,6 @@ export function DashboardShell({
             <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#008A7E] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
             <a href={`tel:${SITE.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400"><Phone className="w-3.5 h-3.5" /> {SITE.phone}</a>
           </div>
-        </div>
-      )}
-      {!compact && admin && (
-        <div className="m-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-3 text-xs flex items-center gap-2">
-          <Shield className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />
-          <span className="text-slate-600 dark:text-zinc-400">{viewer.adminRole === "master_admin" ? "Full access" : "Agents, builds, leads & marketing"}</span>
         </div>
       )}
     </div>
@@ -172,7 +166,7 @@ export function DashboardShell({
             </button>
             <div className="ml-auto flex items-center gap-2">
               {admin ? (
-                <span className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-red-500/12 text-red-600 dark:text-red-300 text-xs font-mono"><Shield className="w-3.5 h-3.5" /> {ADMIN_ROLE_LABEL[viewer.adminRole!].toUpperCase()}</span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#00E5D1]/12 text-[#007A70] dark:text-[#5CFFF0] text-xs font-mono"><Shield className="w-3.5 h-3.5" /> ADMIN</span>
               ) : (
                 <>
                   <Link href="/dashboard/requests" className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#00E5D1] text-[#070709] text-sm font-semibold"><LifeBuoy className="w-4 h-4" /> Request a change</Link>

@@ -16,8 +16,8 @@ function envAccounts(): AdminAccount[] {
   const list: AdminAccount[] = [];
   const m = process.env.ADMIN_MASTER_EMAIL, mh = process.env.ADMIN_MASTER_PASSWORD_HASH;
   const a = process.env.ADMIN_AGENTS_EMAIL, ah = process.env.ADMIN_AGENTS_PASSWORD_HASH;
-  if (m && mh) list.push({ id: "env:master", email: m.toLowerCase(), name: "Master Admin", role: "master_admin", passwordHash: mh });
-  if (a && ah) list.push({ id: "env:agents", email: a.toLowerCase(), name: "Agents Admin", role: "agents_admin", passwordHash: ah });
+  if (m && mh) list.push({ id: "env:master", email: m.toLowerCase(), name: "Ni Admin", role: "master_admin", passwordHash: mh });
+  if (a && ah) list.push({ id: "env:agents", email: a.toLowerCase(), name: "Om Admin", role: "agents_admin", passwordHash: ah });
   return list;
 }
 

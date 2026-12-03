@@ -19,8 +19,8 @@ function hash(pw) {
 }
 
 const accounts = [
-  { email: process.env.ADMIN_MASTER_EMAIL, password: process.env.ADMIN_MASTER_PASSWORD, name: "Master Admin", role: "master_admin" },
-  { email: process.env.ADMIN_AGENTS_EMAIL, password: process.env.ADMIN_AGENTS_PASSWORD, name: "Agents Admin", role: "agents_admin" },
+  { email: process.env.ADMIN_MASTER_EMAIL, password: process.env.ADMIN_MASTER_PASSWORD, name: "Ni Admin", role: "master_admin" },
+  { email: process.env.ADMIN_AGENTS_EMAIL, password: process.env.ADMIN_AGENTS_PASSWORD, name: "Om Admin", role: "agents_admin" },
 ].filter((a) => a.email && a.password);
 
 if (!accounts.length) throw new Error("Set ADMIN_MASTER_EMAIL/PASSWORD and/or ADMIN_AGENTS_EMAIL/PASSWORD");

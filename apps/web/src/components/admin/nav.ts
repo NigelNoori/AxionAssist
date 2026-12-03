@@ -43,12 +43,17 @@ const ALL: { group: string; items: NavItem[] }[] = [
     ],
   },
   {
-    group: "Master admin",
+    group: "Business",
     items: [
       { label: "Billing & revenue", href: "/admin/billing", icon: CreditCard },
+      { label: "Settings", href: "/admin/settings", icon: Settings },
+    ],
+  },
+  {
+    group: "Master admin",
+    items: [
       { label: "Team & access", href: "/admin/team", icon: UsersRound },
       { label: "Audit log", href: "/admin/audit", icon: ScrollText },
-      { label: "Settings", href: "/admin/settings", icon: Settings },
     ],
   },
 ];

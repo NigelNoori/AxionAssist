@@ -137,15 +137,15 @@ Also: **Leads & bookings**, **Requests & help** (send a change request, see stat
 
 ## Admin panel
 
-Sign in at **`/admin/login`** with email + password. There are two roles:
+Sign in at **`/admin/login`** with email + password. There are two admins:
 
-| | Master admin | Agents admin |
+| | Ni Admin (master) | Om Admin |
 |---|---|---|
-| Overview, client requests (assign + answer), meetings (schedule) | ✅ | ✅ |
-| Builds & progress board (moves update the client's progress) | ✅ | ✅ |
-| AI agents: visual builder, test runs, live logs | ✅ | ✅ |
-| Sales leads, marketing campaigns + AI content writer, clients list | ✅ | ✅ (no revenue column) |
-| Billing & revenue, team & access, audit log, settings | ✅ | ❌ |
+| Overview, client requests, meetings & bookings | ✅ | ✅ |
+| Builds & progress, AI agents (builder, tests, logs) | ✅ | ✅ |
+| Sales leads, marketing, clients (with revenue) | ✅ | ✅ |
+| Billing & revenue, settings | ✅ | ✅ |
+| Team & access, audit log | ✅ | ❌ |
 
 | Agents admin overview | Agent builder |
 |---|---|

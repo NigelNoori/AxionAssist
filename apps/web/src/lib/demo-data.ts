@@ -262,8 +262,8 @@ export const NOTIFICATIONS = [
 /* ================================================================== */
 
 export const ADMIN_TEAM = [
-  { id: "t1", name: "Master Admin", email: "master@axionassist.com", role: "master_admin", lastActive: "Now" },
-  { id: "t2", name: "Agents Admin", email: "agents@axionassist.com", role: "agents_admin", lastActive: "1 h ago" },
+  { id: "t1", name: "Ni Admin", email: "master@axionassist.com", role: "master_admin", lastActive: "Now" },
+  { id: "t2", name: "Om Admin", email: "agents@axionassist.com", role: "agents_admin", lastActive: "1 h ago" },
 ];
 
 export const CLIENTS = [
@@ -277,12 +277,12 @@ export const CLIENTS = [
 export const BUILD_STAGES = ["Discovery", "Design", "Build", "Client review", "Launched"] as const;
 
 export const BUILDS = [
-  { id: "p1", client: "Bow River Plumbing & Heating", item: "Website redesign", stage: "Client review", progress: 72, due: "Dec 8", owner: "Master Admin" },
-  { id: "p2", client: "Kensington Cuts", item: "New website + booking", stage: "Design", progress: 30, due: "Dec 15", owner: "Master Admin" },
-  { id: "p3", client: "Kensington Cuts", item: "Chat assistant setup", stage: "Discovery", progress: 10, due: "Dec 15", owner: "Agents Admin" },
-  { id: "p4", client: "Foothills Auto Care", item: "Chat assistant (trial)", stage: "Build", progress: 60, due: "Dec 5", owner: "Agents Admin" },
-  { id: "p5", client: "Peak Smile Dental", item: "AI phone receptionist", stage: "Launched", progress: 100, due: "Nov 20", owner: "Agents Admin" },
-  { id: "p6", client: "Marda Loop Bistro", item: "Reservations page", stage: "Build", progress: 45, due: "Dec 10", owner: "Master Admin" },
+  { id: "p1", client: "Bow River Plumbing & Heating", item: "Website redesign", stage: "Client review", progress: 72, due: "Dec 8", owner: "Ni Admin" },
+  { id: "p2", client: "Kensington Cuts", item: "New website + booking", stage: "Design", progress: 30, due: "Dec 15", owner: "Ni Admin" },
+  { id: "p3", client: "Kensington Cuts", item: "Chat assistant setup", stage: "Discovery", progress: 10, due: "Dec 15", owner: "Om Admin" },
+  { id: "p4", client: "Foothills Auto Care", item: "Chat assistant (trial)", stage: "Build", progress: 60, due: "Dec 5", owner: "Om Admin" },
+  { id: "p5", client: "Peak Smile Dental", item: "AI phone receptionist", stage: "Launched", progress: 100, due: "Nov 20", owner: "Om Admin" },
+  { id: "p6", client: "Marda Loop Bistro", item: "Reservations page", stage: "Build", progress: 45, due: "Dec 10", owner: "Ni Admin" },
 ];
 
 export const CLIENT_AGENTS = [
@@ -327,9 +327,9 @@ export const RUN_LOGS = [
 ];
 
 export const ALL_REQUESTS = [
-  { id: "R-1044", client: "Foothills Auto Care", type: "Assistant", subject: "Assistant gave wrong Saturday hours", priority: "high", status: "open", assignee: "Agents Admin", updated: "20 min ago" },
-  { id: "R-1043", client: "Peak Smile Dental", type: "Assistant", subject: "Add Dr. Lee to the booking options", priority: "normal", status: "open", assignee: "Agents Admin", updated: "1 h ago" },
-  { id: "R-1042", client: "Bow River Plumbing & Heating", type: "Website change", subject: "Add financing info to Water Heaters page", priority: "normal", status: "in progress", assignee: "Master Admin", updated: "2 h ago" },
+  { id: "R-1044", client: "Foothills Auto Care", type: "Assistant", subject: "Assistant gave wrong Saturday hours", priority: "high", status: "open", assignee: "Om Admin", updated: "20 min ago" },
+  { id: "R-1043", client: "Peak Smile Dental", type: "Assistant", subject: "Add Dr. Lee to the booking options", priority: "normal", status: "open", assignee: "Om Admin", updated: "1 h ago" },
+  { id: "R-1042", client: "Bow River Plumbing & Heating", type: "Website change", subject: "Add financing info to Water Heaters page", priority: "normal", status: "in progress", assignee: "Ni Admin", updated: "2 h ago" },
   { id: "R-1040", client: "Marda Loop Bistro", type: "Question", subject: "Can the chat take catering orders?", priority: "low", status: "open", assignee: "Unassigned", updated: "Yesterday" },
 ];
 
@@ -353,9 +353,9 @@ export const ADMIN_STATS = [
 ];
 
 export const AUDIT_LOG = [
-  { when: "Today 1:02 pm", who: "Master Admin", action: "Signed in", target: "" },
-  { when: "Today 12:40 pm", who: "Agents Admin", action: "Updated assistant", target: "Foothills Auto Care · Website chat" },
-  { when: "Yesterday", who: "Master Admin", action: "Changed plan", target: "Bow River → Growth + Phone" },
+  { when: "Today 1:02 pm", who: "Ni Admin", action: "Signed in", target: "" },
+  { when: "Today 12:40 pm", who: "Om Admin", action: "Updated assistant", target: "Foothills Auto Care · Website chat" },
+  { when: "Yesterday", who: "Ni Admin", action: "Changed plan", target: "Bow River → Growth + Phone" },
 ];
 
 export const USAGE_SERIES = Array.from({ length: 30 }, (_, i) => {

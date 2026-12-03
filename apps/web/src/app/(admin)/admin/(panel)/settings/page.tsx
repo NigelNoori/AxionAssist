@@ -1,5 +1,5 @@
 import { Badge, PageHeader, Panel } from "@/components/dashboard/ui";
-import { requireMasterAdmin } from "@/lib/admin/session";
+import { requireAdmin } from "@/lib/admin/session";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: "Settings" };
@@ -7,7 +7,7 @@ export const metadata = { title: "Settings" };
 const field = "mt-1 w-full rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-transparent px-3.5 py-2 text-sm outline-none focus:border-[#00E5D1]";
 
 export default async function AdminSettingsPage() {
-  await requireMasterAdmin("/admin/settings");
+  await requireAdmin({ path: "/admin/settings" });
   const services = [
     ["Database", !!process.env.DATABASE_URL],
     ["Client sign-in (Google / email link)", !!process.env.AUTH_SECRET],
@@ -19,7 +19,7 @@ export default async function AdminSettingsPage() {
   ] as const;
   return (
     <>
-      <PageHeader title="Settings" description="Master admin only. Company details and service connections." />
+      <PageHeader title="Settings" description="Company details and service connections." />
       <div className="grid xl:grid-cols-2 gap-6">
         <Panel title="Company">
           <form className="space-y-3">

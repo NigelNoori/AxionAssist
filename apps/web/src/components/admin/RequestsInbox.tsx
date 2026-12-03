@@ -35,7 +35,7 @@ export function RequestsInbox({ initial, me }: { initial: Req[]; me: string }) {
             <div className="flex flex-wrap gap-2">
               <label className="sr-only" htmlFor="assignee">Assignee</label>
               <select id="assignee" className={sel} value={active.assignee} onChange={(e) => patch({ assignee: e.target.value })}>
-                <option>Unassigned</option><option>Master Admin</option><option>Agents Admin</option>
+                <option>Unassigned</option><option>Ni Admin</option><option>Om Admin</option>
               </select>
               <label className="sr-only" htmlFor="status">Status</label>
               <select id="status" className={sel} value={active.status} onChange={(e) => patch({ status: e.target.value })}>
