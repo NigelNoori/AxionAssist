@@ -29,6 +29,13 @@
       "when": 1796302807739,
       "tag": "0003_bookings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796311060987,
+      "tag": "0004_sms_consent",
+      "breakpoints": true
     }
   ]
 }

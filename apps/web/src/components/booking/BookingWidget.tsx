@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { CalendarCheck, Clock, Loader2, Video } from "lucide-react";
 import { MonthCalendar } from "./MonthCalendar";
+import { SmsConsent } from "@/components/site/SmsConsent";
 import { requestBooking } from "@/lib/bookings/actions";
 import { SLOTS, freeSlots, monthOf, prettyDay, prettySlot, publicDayStatus, type Availability } from "@/lib/bookings/config";
 
@@ -92,6 +93,7 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
                 name: String(f.get("name") ?? ""), email: String(f.get("email") ?? ""), phone: String(f.get("phone") ?? ""),
                 business: String(f.get("business") ?? ""), topic: String(f.get("topic") ?? ""), notes: String(f.get("notes") ?? ""),
                 website: String(f.get("website") ?? ""),
+                smsConsent: f.get("smsConsent") === "yes",
               });
               setPending(false);
               if (!res.ok) { setError(res.error); return; }
@@ -106,6 +108,7 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
               <label className="block text-sm">Email<input name="email" type="email" required autoComplete="email" className={input} /></label>
               <label className="block text-sm">Phone<input name="phone" type="tel" autoComplete="tel" className={input} /></label>
             </div>
+            <SmsConsent />
             <label className="block text-sm">Interested in
               <select name="topic" className={input} defaultValue="">
                 <option value="">Not sure yet</option>

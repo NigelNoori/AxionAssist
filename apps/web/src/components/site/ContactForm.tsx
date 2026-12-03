@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { SmsConsent } from "./SmsConsent";
+
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { PACKAGES, SERVICES } from "@/data/marketing";
@@ -24,7 +27,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, source: "contact_form" }),
+        body: JSON.stringify({ ...payload, smsConsent: form.get("smsConsent") === "yes", source: "contact_form" }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
@@ -63,14 +66,15 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       </div>
       <div className="grid sm:grid-cols-2 gap-5">
         <label className="block">
-          <span className="text-sm font-medium">Phone</span>
-          <input name="phone" type="tel" autoComplete="tel" className={`mt-1.5 ${field}`} />
-        </label>
-        <label className="block">
           <span className="text-sm font-medium">Business name</span>
           <input name="company" autoComplete="organization" className={`mt-1.5 ${field}`} />
         </label>
+        <label className="block">
+          <span className="text-sm font-medium">Phone</span>
+          <input name="phone" type="tel" autoComplete="tel" className={`mt-1.5 ${field}`} />
+        </label>
       </div>
+      <SmsConsent />
       <div className="grid sm:grid-cols-2 gap-5">
         <label className="block">
           <span className="text-sm font-medium">Interested in</span>
@@ -105,7 +109,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       >
         {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />} Send message
       </button>
-      <p className="text-xs text-slate-500 dark:text-zinc-500">By submitting you agree to our privacy policy. We never share your details.</p>
+      <p className="text-xs text-slate-500 dark:text-zinc-500">We never sell or share your details. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
     </form>
   );
 }

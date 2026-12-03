@@ -556,6 +556,9 @@ export const leads = pgTable("leads", {
   name: text("name").notNull(),
   email: text("email").notNull(),
   company: text("company"),
+  phone: text("phone"),
+  /** When the person ticked the SMS opt-in box (null = no SMS consent). */
+  smsConsentAt: timestamp("sms_consent_at", { withTimezone: true }),
   service: text("service"),
   budget: text("budget"),
   details: text("details"),
@@ -585,6 +588,8 @@ export const bookings = pgTable(
     name: text("name").notNull(),
     email: text("email").notNull(),
     phone: text("phone"),
+    /** When the person ticked the SMS opt-in box (null = no SMS consent). */
+    smsConsentAt: timestamp("sms_consent_at", { withTimezone: true }),
     business: text("business"),
     topic: text("topic"),
     notes: text("notes"),

@@ -80,7 +80,7 @@ export const INBOX: InboxItem[] = [
     time: "8:12 pm",
     status: "needs reply",
     transcript: [
-      { who: "assistant", text: "Sorry we missed your call! This is Bow River Plumbing. How can we help?" },
+      { who: "assistant", text: "Hi, this is Bow River Plumbing & Heating — sorry we missed your call! How can we help? Reply STOP to opt out." },
       { who: "customer", text: "Do you do hot water tank replacements? How much roughly?" },
       { who: "assistant", text: "Yes! Most 40–50 gal tank replacements are $1,800–$2,600 installed, depending on the model. Would you like a free quote visit?" },
       { who: "customer", text: "Can someone call me to talk about tankless?" },
@@ -186,8 +186,8 @@ export interface Assistant {
 export const ASSISTANTS: Assistant[] = [
   { id: "a1", name: "Website chat assistant", type: "chat", enabled: true, status: "Live on bowriverplumbing.ca", handled30d: 247, detail: "Answers questions, captures leads, books appointments", greeting: "Hi! I'm the Bow River assistant. How can we help today?" },
   { id: "a2", name: "AI phone receptionist", type: "phone", enabled: true, status: "Answering (403) 555-0100 after hours", handled30d: 214, detail: "Answers after-hours & overflow calls, books jobs, flags emergencies", greeting: "Thanks for calling Bow River Plumbing & Heating…" },
-  { id: "a3", name: "Missed-call text back", type: "sms", enabled: true, status: "On", handled30d: 139, detail: "Texts anyone you miss within seconds", greeting: "Sorry we missed your call! How can we help?" },
-  { id: "a4", name: "Google review requests", type: "reviews", enabled: true, status: "Sends 2 hours after each job", handled30d: 58, detail: "Asks every customer for an honest review, one reminder", greeting: "Thanks for choosing Bow River! Would you leave us a quick review?" },
+  { id: "a3", name: "Missed-call text back", type: "sms", enabled: true, status: "On", handled30d: 139, detail: "Texts anyone you miss within seconds", greeting: "Hi, this is Bow River Plumbing & Heating — sorry we missed your call! How can we help? Reply STOP to opt out." },
+  { id: "a4", name: "Google review requests", type: "reviews", enabled: true, status: "Sends 2 hours after each job", handled30d: 58, detail: "Asks every customer for an honest review, one reminder", greeting: "Thanks for choosing Bow River Plumbing & Heating! Would you leave us a quick review? Reply STOP to opt out." },
 ];
 
 export const WEBSITE_PROJECT = {

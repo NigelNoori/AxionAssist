@@ -7,7 +7,9 @@ const Body = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
   email: z.string().trim().email("Please enter a valid work email address.").max(200),
   company: z.string().trim().max(160).optional().default(""),
-  service: z.string().trim().max(120).optional().default("Flagship Platform + AI Agent"),
+  phone: z.string().trim().max(40).optional().default(""),
+  smsConsent: z.boolean().optional().default(false),
+  service: z.string().trim().max(120).optional().default("Not sure yet"),
   budget: z.string().trim().max(60).optional().default(""),
   details: z.string().trim().max(3000).optional().default(""),
   source: z.enum(["contact_form", "ai_chat", "quote_modal"]).optional().default("quote_modal"),
@@ -32,6 +34,9 @@ export async function POST(req: Request) {
       name: data.name,
       email: data.email.toLowerCase(),
       company: data.company || null,
+      phone: data.phone || null,
+      // Proof of SMS opt-in (CASL / carrier rules): only when a phone was given and the box was checked.
+      smsConsentAt: data.smsConsent && data.phone ? new Date() : null,
       service: data.service,
       budget: data.budget || null,
       details: data.details || null,
@@ -46,14 +51,14 @@ export async function POST(req: Request) {
           to: notifyTo,
           replyTo: data.email,
           subject: `New lead ${referenceId}: ${data.name} — ${data.service}`,
-          html: `<p><b>${escapeHtml(data.name)}</b> (${escapeHtml(data.email)})${data.company ? ` · ${escapeHtml(data.company)}` : ""}</p>
+          html: `<p><b>${escapeHtml(data.name)}</b> (${escapeHtml(data.email)})${data.company ? ` · ${escapeHtml(data.company)}` : ""}${data.phone ? ` · ${escapeHtml(data.phone)}${data.smsConsent ? " (SMS opt-in ✓)" : " (no SMS consent)"}` : ""}</p>
 <p>Service: ${escapeHtml(data.service)}<br/>Budget: ${escapeHtml(data.budget)}</p><p>${escapeHtml(data.details).replace(/\n/g, "<br/>")}</p>`,
         })
       : null,
     sendEmail({
       to: data.email,
-      subject: `We received your project brief (${referenceId})`,
-      html: `<p>Hi ${escapeHtml(data.name.split(" ")[0])},</p><p>Thanks for reaching out to Axion Assist. A senior architect will reply within one business day.</p><p>Your reference: <b>${referenceId}</b></p><p>— Axion Assist</p>`,
+      subject: `We received your message (${referenceId})`,
+      html: `<p>Hi ${escapeHtml(data.name.split(" ")[0])},</p><p>Thanks for reaching out to Axion Assist. We’ll reply within one business day.</p><p>Your reference: <b>${referenceId}</b></p><p>— Axion Assist</p>`,
     }),
   ]);
 

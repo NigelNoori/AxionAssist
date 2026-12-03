@@ -1,5 +1,7 @@
 "use client";
 
+import { SmsConsent } from "@/components/site/SmsConsent";
+
 import React, { useState } from "react";
 import { X, CheckCircle2, ArrowRight, Clock, Layers } from "lucide-react";
 import { InsightArticle, ShowcaseProject } from "@/data/siteData";
@@ -22,6 +24,8 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
   const [service, setService] = useState(initialService);
   const [budget, setBudget] = useState("Not sure yet");
   const [details, setDetails] = useState("");
+  const [phone, setPhone] = useState("");
+  const [smsConsent, setSmsConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<{ referenceId: string } | null>(null);
@@ -49,10 +53,10 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, service, budget, details }),
+        body: JSON.stringify({ name, email, company, phone, smsConsent, service, budget, details }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not submit your project brief.");
+      if (!res.ok) throw new Error(data.error || "Could not send your request.");
       setConfirmation({ referenceId: data.referenceId });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Submission failed.");
@@ -97,32 +101,30 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
               <CheckCircle2 className="w-7 h-7 text-[#008A7E] dark:text-[#00E5D1]" />
             </div>
             <p className="font-mono text-xs text-[#008A7E] dark:text-[#00E5D1] tracking-widest uppercase">
-              Brief Confirmed · {confirmation.referenceId}
+              Request received · {confirmation.referenceId}
             </p>
             <h3 className="font-heading text-3xl font-semibold text-[#0B1215] dark:text-white">
-              Your Project Architecture Brief Is In
+              Thanks — we’ve got it!
             </h3>
             <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-md mx-auto leading-relaxed">
-              We’ll review your needs and get back to you within one business day with a clear, fixed-price proposal
-              with timeline milestones to{" "}
-              <span className="text-[#0B1215] dark:text-white font-medium">{email}</span> within 24
-              hours.
+              We’ll review your needs and email a clear, fixed-price quote to{" "}
+              <span className="text-[#0B1215] dark:text-white font-medium">{email}</span> within one business day.
             </p>
             <div className="pt-4">
-              <MagneticButton onClick={resetAndClose}>Return to Studio</MagneticButton>
+              <MagneticButton onClick={resetAndClose}>Done</MagneticButton>
             </div>
           </div>
         ) : (
           <>
             <p className="font-mono text-xs tracking-[0.18em] text-[#008A7E] dark:text-[#00E5D1] uppercase">
-              Project Kickoff
+              Free quote
             </p>
             <h3 className="mt-2 font-heading text-3xl font-semibold text-[#0B1215] dark:text-white">
               Tell us about your business
             </h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
-              Share your vision and target launch window. You’ll receive a custom architecture
-              roadmap and fixed-milestone estimate.
+              Tell us a little about your business and what you need. We’ll send a clear,
+              fixed-price quote — no obligation.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -136,20 +138,20 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Mercer"
+                    placeholder="Your name"
                     className={inputCls}
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                    Work Email *
+                    Email *
                   </label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@company.com"
+                    placeholder="you@business.ca"
                     className={inputCls}
                   />
                 </div>
@@ -158,7 +160,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                    Primary Focus
+                    Interested in
                   </label>
                   <select
                     value={service}
@@ -175,7 +177,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                    Target Investment
+                    Budget
                   </label>
                   <select
                     value={budget}
@@ -191,22 +193,38 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                  Business name
-                </label>
-                <input
-                  type="text"
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Aether Mobility"
-                  className={inputCls}
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
+                    Business name
+                  </label>
+                  <input
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Your business"
+                    className={inputCls}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
+                    Phone
+                  </label>
+                  <input
+                    type="tel"
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="(403) 555-0123"
+                    className={inputCls}
+                  />
+                </div>
               </div>
+              <SmsConsent checked={smsConsent} onChange={setSmsConsent} compact />
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                  Project Goals &amp; AI Automation Scope
+                  How can we help?
                 </label>
                 <textarea
                   rows={3}
@@ -228,7 +246,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                   Cancel
                 </button>
                 <MagneticButton type="submit" disabled={submitting}>
-                  <span>{submitting ? "Sending Brief..." : "Request Custom Quote"}</span>
+                  <span>{submitting ? "Sending…" : "Get my free quote"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </MagneticButton>
               </div>

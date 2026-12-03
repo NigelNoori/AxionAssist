@@ -4,6 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp, X, Sparkles, Calendar, AlertCircle } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { QUICK_AI_PROMPTS } from "@/data/siteData";
+import Link from "next/link";
+import { CHAT_SMS_NOTICE } from "@/lib/legal";
+
+/** Looks like a phone number (10+ digits, ignoring spaces, dashes, brackets). */
+const hasPhone = (t: string) => (t.match(/\d/g)?.length ?? 0) >= 10 && /[\d)(\s.+-]{10,}/.test(t);
 
 export interface ChatMessage {
   id: string;
@@ -144,7 +149,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
                   Axion AI Agent
                 </div>
                 <div className="font-mono text-[11px] text-[#008A7E] dark:text-[#00E5D1]">
-                  Solutions Architect · Live Sandbox
+                  Ask us anything · Calgary
                 </div>
               </div>
             </div>
@@ -214,14 +219,23 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
               type="button"
               onClick={() => {
                 onClose();
-                onBookCall("Direct handoff from Axion AI Sandbox");
+                onBookCall("Not sure yet");
               }}
               className="w-full py-1.5 text-[11px] font-mono text-[#008A7E] dark:text-[#00E5D1] hover:text-[#006B62] dark:hover:text-[#5CFFF0] inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>Ready to kick off? Open Project Quote Form →</span>
+              <span>Prefer a person? Get a free quote →</span>
             </button>
           </div>
+
+          {/* SMS notice when a phone number is shared (Toll-Free Verification / CASL) */}
+          {(hasPhone(input) || messages.some((m) => m.role === "user" && hasPhone(m.content))) && (
+            <p role="note" className="px-3.5 py-2 border-t border-[#D5E1E3] dark:border-[#22222C] bg-amber-50 dark:bg-amber-400/10 text-[11px] leading-snug text-slate-700 dark:text-zinc-300">
+              {CHAT_SMS_NOTICE}{" "}
+              <Link href="/terms#sms" target="_blank" className="underline">SMS Terms</Link> ·{" "}
+              <Link href="/privacy" target="_blank" className="underline">Privacy</Link>
+            </p>
+          )}
 
           {/* Message Input */}
           <form
@@ -232,7 +246,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about 3D web, AI agents, pricing..."
+              placeholder="Ask about websites, AI phone answering, prices…"
               className="flex-1 bg-[#F5F8F8] dark:bg-[#070709] border border-[#D5E1E3] dark:border-[#22222C] focus:border-[#008A7E] dark:focus:border-[#00E5D1] rounded-xl px-3.5 py-2.5 text-sm text-[#0B1215] dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none"
             />
             <button

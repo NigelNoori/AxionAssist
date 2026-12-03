@@ -26,6 +26,7 @@ const requestSchema = z.object({
   topic: z.string().trim().max(160).optional().or(z.literal("")),
   notes: z.string().trim().max(2000).optional().or(z.literal("")),
   website: z.string().max(0).optional(), // honeypot
+  smsConsent: z.boolean().optional().default(false),
 });
 
 /** Public: request a free call. Holds the slot as "pending" until an admin RSVPs. */
@@ -47,7 +48,7 @@ export async function requestBooking(input: z.input<typeof requestSchema>): Prom
   try {
     const [row] = await db
       .insert(bookings)
-      .values({ day, slot, name: p.data.name, email: p.data.email.toLowerCase(), phone: p.data.phone || null, business: p.data.business || null, topic: p.data.topic || null, notes: p.data.notes || null })
+      .values({ day, slot, smsConsentAt: p.data.smsConsent && p.data.phone ? new Date() : null, name: p.data.name, email: p.data.email.toLowerCase(), phone: p.data.phone || null, business: p.data.business || null, topic: p.data.topic || null, notes: p.data.notes || null })
       .returning({ id: bookings.id });
     await mail(
       SITE.email,
