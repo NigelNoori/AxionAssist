@@ -48,10 +48,10 @@ docker compose run --rm -e DATABASE_DIRECT_URL="postgresql://axion:$POSTGRES_PAS
 curl https://YOUR_DOMAIN/api/health
 ```
 
-Make yourself a superadmin after your first sign-in:
+Create the two admin logins (Ni Admin and Om Admin):
 
 ```bash
-docker compose exec postgres psql -U axion -c "update users set platform_role='superadmin' where email='you@axionassist.com';"
+docker compose exec web sh -c 'cd packages/db && ADMIN_MASTER_EMAIL=nigel@axiona.com ADMIN_MASTER_PASSWORD=... ADMIN_AGENTS_EMAIL=omid@axiona.com ADMIN_AGENTS_PASSWORD=... node scripts/seed-admins.mjs'
 ```
 
 ## 4. Backups (required)

@@ -11,7 +11,7 @@ const db = getDb();
 const providers: NextAuthConfig["providers"] = [];
 if (enabledProviders.google) providers.push(Google({ allowDangerousEmailAccountLinking: true }));
 if (enabledProviders.email)
-  providers.push(Resend({ from: process.env.EMAIL_FROM ?? "Axion Assist <login@axionassist.com>" }));
+  providers.push(Resend({ from: process.env.EMAIL_FROM ?? "Axion Assist <login@axiona.com>" }));
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // The Drizzle adapter stores users, accounts and sessions in Postgres.

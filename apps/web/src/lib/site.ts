@@ -3,7 +3,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   description:
     "Websites and AI assistants for Calgary small businesses: chat, phone and text receptionists, Google reviews and online booking.",
-  email: "hello@axionassist.com",
+  email: "hello@axiona.com",
   phone: "(403) 000-0000", // TODO(content): real business number
   location: "Calgary, Alberta",
   serviceArea: "Calgary, Airdrie, Cochrane, Okotoks, Chestermere & area",

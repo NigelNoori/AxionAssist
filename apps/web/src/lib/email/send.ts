@@ -1,7 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 
-const FROM = process.env.EMAIL_FROM ?? "Axion Assist <hello@axionassist.com>";
+const FROM = process.env.EMAIL_FROM ?? "Axion Assist <hello@axiona.com>";
 
 /** Sends an email through Resend. No-ops (and logs) when RESEND_API_KEY isn't set. */
 export async function sendEmail(opts: { to: string | string[]; subject: string; html: string; replyTo?: string }) {

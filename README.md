@@ -168,8 +168,8 @@ Sign in at **`/admin/login`** with email + password. There are two admins:
 ```bash
 # with a database
 DATABASE_URL=... \
-ADMIN_MASTER_EMAIL=nigel@axionassist.com ADMIN_MASTER_PASSWORD='…' \
-ADMIN_AGENTS_EMAIL=omid@axionassist.com ADMIN_AGENTS_PASSWORD='…' \
+ADMIN_MASTER_EMAIL=nigel@axiona.com ADMIN_MASTER_PASSWORD='…' \
+ADMIN_AGENTS_EMAIL=omid@axiona.com ADMIN_AGENTS_PASSWORD='…' \
 pnpm --filter @axion/db seed:admins
 
 # without a database: hash a password and put it in apps/web/.env.local
