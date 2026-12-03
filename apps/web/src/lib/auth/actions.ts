@@ -7,7 +7,8 @@ import { rateLimit } from "@/lib/rate-limit";
 import { signIn, signOut } from "./index";
 import { authConfigured, enabledProviders } from "./config";
 import { findClientForPassword } from "./client-accounts";
-import { CLIENT_COOKIE, CLIENT_SESSION_DAYS, signClientToken } from "./client-session";
+import { CLIENT_COOKIE } from "./client-session";
+import { setClientCookie } from "./client-cookie";
 import { verifyPassword } from "./password";
 
 const safeCallback = (v: FormDataEntryValue | null) => {
@@ -43,13 +44,7 @@ export async function signInWithPassword(_prev: { error?: string } | undefined, 
   const ok = await verifyPassword(parsed.data.password, account?.passwordHash ?? "scrypt$16384$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAA");
   if (!account || !ok) return { error: "Wrong username or password." };
 
-  (await cookies()).set(CLIENT_COOKIE, await signClientToken(account.id), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: CLIENT_SESSION_DAYS * 86400,
-  });
+  await setClientCookie(account.id);
   redirect(safeCallback(formData.get("callbackUrl")));
 }
 

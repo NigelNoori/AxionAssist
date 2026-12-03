@@ -101,6 +101,13 @@ export const users = pgTable("users", {
   emailVerified: timestamp("email_verified", { withTimezone: true, mode: "date" }),
   image: text("image"),
   passwordHash: text("password_hash"),
+  /** Set when an admin resets the password: the person must choose a new one at next sign-in. */
+  mustChangePassword: boolean("must_change_password").notNull().default(false),
+  /** Sessions issued before this moment are no longer accepted. */
+  passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }),
+  /** Mobile for urgent alerts (clients). */
+  alertPhone: text("alert_phone"),
+  notificationPrefs: jsonb("notification_prefs").$type<Record<string, boolean>>(),
   platformRole: platformRole("platform_role").notNull().default("user"),
   twoFactorEnabled: boolean("two_factor_enabled").notNull().default(false),
   onboardedAt: timestamp("onboarded_at", { withTimezone: true }),
@@ -136,6 +143,22 @@ export const sessions = pgTable("sessions", {
   expires: timestamp("expires", { withTimezone: true, mode: "date" }).notNull(),
 });
 
+/** One-time links for "Forgot password". Only a SHA-256 of the token is stored. */
+export const passwordResetTokens = pgTable(
+  "password_reset_tokens",
+  {
+    id: id(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("password_reset_tokens_user_idx").on(t.userId)],
+);
+
 export const verificationTokens = pgTable(
   "verification_tokens",
   {
@@ -161,6 +184,8 @@ export const workspaces = pgTable("workspaces", {
   stripeCustomerId: text("stripe_customer_id").unique(),
   creditBalance: integer("credit_balance").notNull().default(0),
   goals: jsonb("goals").$type<string[]>().default([]),
+  phone: text("phone"),
+  address: text("address"),
   ...timestamps,
 });
 

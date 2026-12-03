@@ -36,6 +36,13 @@
       "when": 1796311060987,
       "tag": "0004_sms_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796313766066,
+      "tag": "0005_accounts_passwords",
+      "breakpoints": true
     }
   ]
 }

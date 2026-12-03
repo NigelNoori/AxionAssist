@@ -6,8 +6,8 @@ import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
 import { findAdminByEmail } from "./accounts";
 import { verifyPassword } from "@/lib/auth/password";
-import { ADMIN_COOKIE, ADMIN_SESSION_HOURS } from "./roles";
-import { signAdminToken } from "./token";
+import { ADMIN_COOKIE } from "./roles";
+import { setAdminCookie } from "./cookie";
 
 export async function adminLogin(_prev: { error?: string } | undefined, formData: FormData) {
   const parsed = z
@@ -23,20 +23,7 @@ export async function adminLogin(_prev: { error?: string } | undefined, formData
   const ok = await verifyPassword(parsed.data.password, account?.passwordHash ?? "scrypt$16384$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAA");
   if (!account || !ok) return { error: "Wrong email or password." };
 
-  const token = await signAdminToken({
-    sub: account.id,
-    email: account.email,
-    name: account.name,
-    role: account.role,
-    exp: Math.floor(Date.now() / 1000) + ADMIN_SESSION_HOURS * 3600,
-  });
-  (await cookies()).set(ADMIN_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: ADMIN_SESSION_HOURS * 3600,
-  });
+  await setAdminCookie(account);
   redirect("/admin");
 }
 

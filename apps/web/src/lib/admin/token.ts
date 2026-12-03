@@ -6,6 +6,7 @@ export interface AdminTokenPayload {
   email: string;
   name: string;
   role: AdminRole;
+  iat?: number; // issued at (unix seconds)
   exp: number; // unix seconds
 }
 

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuthForm } from "@/components/auth/AuthForm";
+import { ForgotPasswordForm } from "@/components/account/ResetForms";
 
-export const metadata: Metadata = { title: "Trouble signing in" };
+export const metadata: Metadata = { title: "Forgot password" };
 
 export default function ForgotPasswordPage() {
   return (
     <div>
-      <div className="mb-8 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-4 text-sm text-slate-600 dark:text-zinc-400">
-        Forgot your password? Choose <b>Email link</b> below and we’ll send you a one-time sign-in link — no password needed.
-        To set a new password, call or email us and we’ll reset it for you.
-      </div>
-      <AuthForm />
-      <p className="mt-6 text-sm"><Link href="/login" className="text-[#008A7E] dark:text-[#00E5D1]">← Back to log in</Link></p>
+      <h1 className="font-heading text-3xl font-semibold">Forgot your password?</h1>
+      <p className="mt-2 mb-6 text-sm text-slate-600 dark:text-zinc-400">Enter the email you sign in with and we’ll send you a link to choose a new password.</p>
+      <ForgotPasswordForm />
+      <p className="mt-6 text-sm text-slate-600 dark:text-zinc-400">
+        You can also sign in with an <Link href="/login" className="text-[#008A7E] dark:text-[#00E5D1]">email link or Google</Link> — no password needed.
+      </p>
     </div>
   );
 }

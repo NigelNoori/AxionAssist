@@ -1,6 +1,6 @@
 import "server-only";
 import { eq, inArray } from "drizzle-orm";
-import { getDb, users } from "@axion/db";
+import { getDb, users, workspaceMembers, workspaces } from "@axion/db";
 import type { AdminRole } from "./roles";
 
 export interface AdminAccount {
@@ -36,6 +36,19 @@ export async function findAdminByEmail(email: string): Promise<AdminAccount | nu
     }
   }
   return envAccounts().find((x) => x.email === e) ?? null;
+}
+
+/** Client logins (people who sign in to /dashboard), for the admin Clients page. */
+export async function listClientLogins() {
+  const db = getDb();
+  if (!db) return null;
+  return db
+    .select({ id: users.id, name: users.name, email: users.email, username: users.username, hasPassword: users.passwordHash, mustChange: users.mustChangePassword, business: workspaces.name })
+    .from(users)
+    .leftJoin(workspaceMembers, eq(workspaceMembers.userId, users.id))
+    .leftJoin(workspaces, eq(workspaces.id, workspaceMembers.workspaceId))
+    .where(eq(users.platformRole, "user"))
+    .orderBy(workspaces.name);
 }
 
 export async function listAdmins() {

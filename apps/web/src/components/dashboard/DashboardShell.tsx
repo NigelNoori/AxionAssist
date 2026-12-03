@@ -205,6 +205,7 @@ function UserMenu({ initials, name, email, signOut, admin }: { initials: string;
             <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">{email}</div>
           </div>
           <div className="h-px my-1 bg-[#D5E1E3] dark:bg-[#22222C]" />
+          {admin && <Link href="/admin/profile" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Your profile &amp; password</Link>}
           {!admin && (
             <>
               <Link href="/dashboard/settings" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Settings</Link>
@@ -229,11 +230,15 @@ function CommandPalette({ onClose, nav, admin }: { onClose: () => void; nav: typ
     const all = [
       ...nav.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href, hint: g.group }))),
       ...(admin
-        ? [{ label: "Open agent builder", href: "/admin/agents", hint: "Action" }]
+        ? [
+            { label: "Open agent builder", href: "/admin/agents", hint: "Action" },
+            { label: "Change my password", href: "/admin/profile", hint: "Account" },
+          ]
         : [
             { label: "Request a website change", href: "/dashboard/requests", hint: "Action" },
             { label: "Update business hours", href: "/dashboard/business-info", hint: "Action" },
             { label: "Reply to reviews", href: "/dashboard/reviews", hint: "Action" },
+            { label: "Change my password", href: "/dashboard/settings", hint: "Account" },
           ]),
     ];
     return all.filter((i) => i.label.toLowerCase().includes(q.toLowerCase()));

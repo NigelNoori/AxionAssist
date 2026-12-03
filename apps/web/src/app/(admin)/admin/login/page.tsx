@@ -8,7 +8,8 @@ import { getAdmin } from "@/lib/admin/session";
 export const metadata = { title: "Admin sign in" };
 export const dynamic = "force-dynamic";
 
-export default async function AdminLoginPage() {
+export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ reset?: string }> }) {
+  const { reset } = await searchParams;
   if (await getAdmin()) redirect("/admin");
   return (
     <main className="min-h-screen flex items-center justify-center px-4 bg-[#F3F6F7] dark:bg-[#08080B]">
@@ -18,6 +19,7 @@ export default async function AdminLoginPage() {
           <span className="mt-5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/12 text-red-600 dark:text-red-300 text-[11px] font-mono"><Shield className="w-3 h-3" /> AXION TEAM ONLY</span>
           <h1 className="mt-3 font-heading text-2xl font-semibold">Admin sign in</h1>
         </div>
+        {reset && <p role="status" className="mb-4 rounded-xl border border-[#00A898]/40 bg-[#00E5D1]/10 px-4 py-3 text-sm">Your password has been reset. Sign in with the new one.</p>}
         <div className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] p-6">
           <AdminLoginForm />
         </div>

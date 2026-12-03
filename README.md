@@ -176,6 +176,19 @@ pnpm --filter @axion/db seed:admins
 node packages/db/scripts/hash-password.mjs '…'   # escape each $ as \$ in .env files
 ```
 
+### Accounts & passwords (self-serve)
+
+Needs migration `0005_accounts_passwords` (`pnpm db:migrate`).
+
+| Who | Can do |
+|---|---|
+| **Clients** (`/dashboard/settings`) | Edit name, alert phone, business details (owners only), alert preferences; change password |
+| **Both admins** (`/admin/profile`) | Edit their own name; change their own password |
+| **Nigel only** (Team page, Clients → Client logins) | Reset anyone's password to a one-time temporary password (they must pick a new one at next sign-in); change anyone's sign-in email |
+| **Anyone** | `/forgot-password` emails a 1-hour, single-use reset link (needs `EMAIL_*` configured) |
+
+Rules: new passwords need 12+ characters with a letter and a number, can't contain the email name, and can't repeat the current one. Changing or resetting a password signs that person out everywhere else (cookie `iat` vs `users.password_changed_at`, and Auth.js sessions are deleted). Admins defined only in env vars (no database) can't be edited from the panel.
+
 ---
 
 ## Every page that exists
