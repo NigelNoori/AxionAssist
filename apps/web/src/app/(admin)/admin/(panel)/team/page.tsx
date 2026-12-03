@@ -1,7 +1,7 @@
 import { Check, X } from "lucide-react";
 import { PageHeader, Panel, Table, Td, Badge } from "@/components/dashboard/ui";
 import { listAdmins } from "@/lib/admin/accounts";
-import { ADMIN_ROLE_LABEL, type AdminRole } from "@/lib/admin/roles";
+import { ADMIN_ROLE_LABEL, adminLabel, type AdminRole } from "@/lib/admin/roles";
 import { requireMasterAdmin } from "@/lib/admin/session";
 
 export const metadata = { title: "Team & access" };
@@ -21,12 +21,12 @@ export default async function TeamPage() {
   const admins = await listAdmins();
   return (
     <>
-      <PageHeader title="Team & access" description="Master admin only. Who can sign in to the admin panel and what each role can see." />
+      <PageHeader title="Team & access" description="Who can sign in to the admin panel and what each person can see." />
       <Panel title="Admin accounts" padded={false}>
         <Table head={["Name", "Email", "Role"]}>
           {admins.map((a) => (
             <tr key={a.email}>
-              <Td className="font-medium">{a.name ?? a.email}</Td>
+              <Td className="font-medium">{adminLabel(a.name ?? a.email)} <span className="text-slate-500 font-normal">({a.name})</span></Td>
               <Td>{a.email}</Td>
               <Td><Badge tone={a.role === "master_admin" ? "active" : "scheduled"}>{ADMIN_ROLE_LABEL[a.role as AdminRole] ?? a.role}</Badge></Td>
             </tr>
@@ -37,7 +37,7 @@ export default async function TeamPage() {
         </p>
       </Panel>
       <Panel title="What each role can access" className="mt-6" padded={false}>
-        <Table head={["Area", "Ni Admin (master)", "Om Admin"]}>
+        <Table head={["Area", "Ni Admin", "Om Admin"]}>
           {ACCESS.map(([area, m, a]) => (
             <tr key={area}>
               <Td>{area}</Td>

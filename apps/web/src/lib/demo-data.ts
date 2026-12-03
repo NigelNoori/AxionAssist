@@ -262,8 +262,8 @@ export const NOTIFICATIONS = [
 /* ================================================================== */
 
 export const ADMIN_TEAM = [
-  { id: "t1", name: "Ni Admin", email: "master@axionassist.com", role: "master_admin", lastActive: "Now" },
-  { id: "t2", name: "Om Admin", email: "agents@axionassist.com", role: "agents_admin", lastActive: "1 h ago" },
+  { id: "t1", name: "Ni Admin", email: "nigel@axionassist.com", role: "master_admin", lastActive: "Now" },
+  { id: "t2", name: "Om Admin", email: "omid@axionassist.com", role: "agents_admin", lastActive: "1 h ago" },
 ];
 
 export const CLIENTS = [

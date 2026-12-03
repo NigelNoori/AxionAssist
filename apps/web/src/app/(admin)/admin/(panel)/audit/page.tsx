@@ -8,7 +8,7 @@ export default async function AuditPage() {
   await requireMasterAdmin("/admin/audit");
   return (
     <>
-      <PageHeader title="Audit log" description="Master admin only. Sign-ins and changes made in the admin panel." />
+      <PageHeader title="Audit log" description="Sign-ins and changes made in the admin panel." />
       <Panel padded={false}>
         <Table head={["When", "Who", "Action", "Target"]}>
           {AUDIT_LOG.map((e, i) => (

@@ -50,7 +50,7 @@ const ALL: { group: string; items: NavItem[] }[] = [
     ],
   },
   {
-    group: "Master admin",
+    group: "Team",
     items: [
       { label: "Team & access", href: "/admin/team", icon: UsersRound },
       { label: "Audit log", href: "/admin/audit", icon: ScrollText },

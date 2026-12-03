@@ -139,7 +139,7 @@ Also: **Leads & bookings**, **Requests & help** (send a change request, see stat
 
 Sign in at **`/admin/login`** with email + password. There are two admins:
 
-| | Ni Admin (master) | Om Admin |
+| | Ni Admin (Nigel) | Om Admin (Omid) |
 |---|---|---|
 | Overview, client requests, meetings & bookings | ✅ | ✅ |
 | Builds & progress, AI agents (builder, tests, logs) | ✅ | ✅ |
@@ -168,8 +168,8 @@ Sign in at **`/admin/login`** with email + password. There are two admins:
 ```bash
 # with a database
 DATABASE_URL=... \
-ADMIN_MASTER_EMAIL=master@axionassist.com ADMIN_MASTER_PASSWORD='…' \
-ADMIN_AGENTS_EMAIL=agents@axionassist.com ADMIN_AGENTS_PASSWORD='…' \
+ADMIN_MASTER_EMAIL=nigel@axionassist.com ADMIN_MASTER_PASSWORD='…' \
+ADMIN_AGENTS_EMAIL=omid@axionassist.com ADMIN_AGENTS_PASSWORD='…' \
 pnpm --filter @axion/db seed:admins
 
 # without a database: hash a password and put it in apps/web/.env.local

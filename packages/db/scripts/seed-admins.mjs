@@ -1,8 +1,8 @@
 // Creates or updates the two Axion Assist admin accounts in the database.
 // Usage:
 //   DATABASE_URL=... \
-//   ADMIN_MASTER_EMAIL=master@axionassist.com ADMIN_MASTER_PASSWORD='...' \
-//   ADMIN_AGENTS_EMAIL=agents@axionassist.com ADMIN_AGENTS_PASSWORD='...' \
+//   ADMIN_MASTER_EMAIL=nigel@axionassist.com ADMIN_MASTER_PASSWORD='...' \
+//   ADMIN_AGENTS_EMAIL=omid@axionassist.com ADMIN_AGENTS_PASSWORD='...' \
 //   node scripts/seed-admins.mjs
 // Passwords are hashed with scrypt; plain passwords are never stored.
 import { randomBytes, scryptSync } from "node:crypto";
@@ -19,8 +19,8 @@ function hash(pw) {
 }
 
 const accounts = [
-  { email: process.env.ADMIN_MASTER_EMAIL, password: process.env.ADMIN_MASTER_PASSWORD, name: "Ni Admin", role: "master_admin" },
-  { email: process.env.ADMIN_AGENTS_EMAIL, password: process.env.ADMIN_AGENTS_PASSWORD, name: "Om Admin", role: "agents_admin" },
+  { email: process.env.ADMIN_MASTER_EMAIL, password: process.env.ADMIN_MASTER_PASSWORD, name: process.env.ADMIN_MASTER_NAME ?? "Nigel", role: "master_admin" },
+  { email: process.env.ADMIN_AGENTS_EMAIL, password: process.env.ADMIN_AGENTS_PASSWORD, name: process.env.ADMIN_AGENTS_NAME ?? "Omid", role: "agents_admin" },
 ].filter((a) => a.email && a.password);
 
 if (!accounts.length) throw new Error("Set ADMIN_MASTER_EMAIL/PASSWORD and/or ADMIN_AGENTS_EMAIL/PASSWORD");
@@ -32,7 +32,7 @@ for (const a of accounts) {
     INSERT INTO users (email, name, password_hash, platform_role, email_verified)
     VALUES (${a.email.toLowerCase()}, ${a.name}, ${hash(a.password)}, ${a.role}, now())
     ON CONFLICT (email) DO UPDATE
-      SET password_hash = EXCLUDED.password_hash, platform_role = EXCLUDED.platform_role`;
+      SET name = EXCLUDED.name, password_hash = EXCLUDED.password_hash, platform_role = EXCLUDED.platform_role`;
   console.log(`✓ ${a.role}: ${a.email}`);
 }
 await sql.end();
