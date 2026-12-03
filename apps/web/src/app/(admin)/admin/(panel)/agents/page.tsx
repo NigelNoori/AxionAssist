@@ -9,7 +9,7 @@ export default async function AgentsPage() {
   await requireAdmin({ path: "/admin/agents" });
   return (
     <>
-      <PageHeader title="AI agents" description="Chat, phone, text and review agents running for clients. Open one to edit its flow, test it and watch live logs." />
+      <PageHeader title="AI agents" description="Chat, phone, text, social media and review agents running for clients. Open one to edit its flow, test it and watch live logs." />
       <Panel padded={false}>
         <Table head={["Client", "Agent", "Type", "Status", "Handled (30d)", "Flagged", "Last activity", ""]}>
           {CLIENT_AGENTS.map((a) => (

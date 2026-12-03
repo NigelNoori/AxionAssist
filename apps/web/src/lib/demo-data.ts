@@ -40,7 +40,7 @@ export const ACTIVITY_SERIES = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
-export type Channel = "call" | "chat" | "sms" | "form" | "review";
+export type Channel = "call" | "chat" | "sms" | "social" | "form" | "review";
 export interface InboxItem {
   id: string;
   channel: Channel;
@@ -101,6 +101,22 @@ export const INBOX: InboxItem[] = [
       { who: "customer", text: "New kitchen sink and dishwasher install. Can I get a quote?" },
       { who: "assistant", text: "Absolutely. What's the best email or phone for our team to send the quote?" },
       { who: "customer", text: "jen.k@example.com" },
+    ],
+  },
+  {
+    id: "m6",
+    channel: "social",
+    from: "@calgary.reno.dan",
+    contact: "Instagram DM",
+    preview: "Saw your post about tankless heaters — do you install in Airdrie?",
+    time: "2:15 pm",
+    status: "handled",
+    outcome: "Lead captured · Tankless water heater quote",
+    transcript: [
+      { who: "customer", text: "Saw your post about tankless heaters, do you install in Airdrie?" },
+      { who: "assistant", text: "Yes, we install in Airdrie! Most tankless installs are $3,500–$5,200 depending on the unit and venting. Want a free quote visit?" },
+      { who: "customer", text: "Sure, I'm free Thursday afternoon. 403-555-0163" },
+      { who: "assistant", text: "Thanks Dan! I've passed this to our team and someone will call you today to confirm Thursday." },
     ],
   },
   {
@@ -175,7 +191,7 @@ export const REVIEWS = [
 export interface Assistant {
   id: string;
   name: string;
-  type: "chat" | "phone" | "sms" | "reviews";
+  type: "chat" | "phone" | "sms" | "social" | "reviews";
   enabled: boolean;
   status: string;
   handled30d: number;
@@ -187,6 +203,7 @@ export const ASSISTANTS: Assistant[] = [
   { id: "a1", name: "Website chat assistant", type: "chat", enabled: true, status: "Live on bowriverplumbing.ca", handled30d: 247, detail: "Answers questions, captures leads, books appointments", greeting: "Hi! I'm the Bow River assistant. How can we help today?" },
   { id: "a2", name: "AI phone receptionist", type: "phone", enabled: true, status: "Answering (403) 555-0100 after hours", handled30d: 214, detail: "Answers after-hours & overflow calls, books jobs, flags emergencies", greeting: "Thanks for calling Bow River Plumbing & Heating…" },
   { id: "a3", name: "Missed-call text back", type: "sms", enabled: true, status: "On", handled30d: 139, detail: "Texts anyone you miss within seconds", greeting: "Hi, this is Bow River Plumbing & Heating — sorry we missed your call! How can we help? Reply STOP to opt out." },
+  { id: "a5", name: "Social media assistant", type: "social", enabled: true, status: "Replying on Facebook & Instagram", handled30d: 96, detail: "Answers DMs and comments, captures leads, drafts weekly posts for your approval", greeting: "Hi! Thanks for reaching out to Bow River Plumbing & Heating. What can we help with?" },
   { id: "a4", name: "Google review requests", type: "reviews", enabled: true, status: "Sends 2 hours after each job", handled30d: 58, detail: "Asks every customer for an honest review, one reminder", greeting: "Thanks for choosing Bow River Plumbing & Heating! Would you leave us a quick review? Reply STOP to opt out." },
 ];
 
@@ -290,6 +307,8 @@ export const CLIENT_AGENTS = [
   { id: "bow-river-chat", client: "Bow River Plumbing & Heating", name: "Website chat", type: "chat", status: "active", handled30d: 247, attention: 1, lastActivity: "1 h ago" },
   { id: "peak-smile-phone", client: "Peak Smile Dental", name: "Phone receptionist", type: "phone", status: "active", handled30d: 402, attention: 2, lastActivity: "2 min ago" },
   { id: "kensington-chat", client: "Kensington Cuts", name: "Booking chat", type: "chat", status: "draft", handled30d: 0, attention: 0, lastActivity: "In setup" },
+  { id: "kensington-social", client: "Kensington Cuts", name: "Instagram & Facebook replies", type: "social", status: "active", handled30d: 188, attention: 1, lastActivity: "12 min ago" },
+  { id: "marda-loop-social", client: "Marda Loop Bistro", name: "Social DMs & post drafts", type: "social", status: "testing", handled30d: 41, attention: 0, lastActivity: "3 h ago" },
   { id: "foothills-chat", client: "Foothills Auto Care", name: "Website chat (trial)", type: "chat", status: "testing", handled30d: 37, attention: 3, lastActivity: "20 min ago" },
 ];
 
@@ -324,6 +343,41 @@ export const RUN_LOGS = [
   { t: "00:24.600", level: "info", step: "sms", msg: "Confirmation text sent to customer" },
   { t: "00:24.900", level: "info", step: "sms", msg: "Summary texted to owner" },
   { t: "00:25.010", level: "info", step: "done", msg: "Call complete · 1m 32s" },
+];
+
+export const SOCIAL_AGENT_GRAPH = {
+  nodes: [
+    { id: "trigger", type: "axion", position: { x: 0, y: 40 }, data: { kind: "trigger", label: "New DM or comment", detail: "Instagram · Facebook" } },
+    { id: "schedule", type: "axion", position: { x: 0, y: 240 }, data: { kind: "trigger", label: "Weekly post plan", detail: "Mondays 9:00 am" } },
+    { id: "kb", type: "axion", position: { x: 210, y: 140 }, data: { kind: "memory", label: "Business info", detail: "Services · prices · tone" } },
+    { id: "sensitive", type: "axion", position: { x: 210, y: 0 }, data: { kind: "condition", label: "Complaint or sensitive?", detail: "Refunds · upset · health" } },
+    { id: "llm", type: "axion", position: { x: 420, y: 60 }, data: { kind: "model", label: "Reply & qualify", detail: "AI model" } },
+    { id: "book", type: "axion", position: { x: 640, y: 0 }, data: { kind: "tool", label: "Book appointment", detail: "Google Calendar" } },
+    { id: "notify", type: "axion", position: { x: 640, y: 130 }, data: { kind: "tool", label: "Flag to owner", detail: "SMS + inbox" } },
+    { id: "draft", type: "axion", position: { x: 420, y: 240 }, data: { kind: "model", label: "Draft posts", detail: "From photos & offers" } },
+    { id: "approve", type: "axion", position: { x: 640, y: 260 }, data: { kind: "tool", label: "Owner approves", detail: "Then schedules" } },
+  ],
+  edges: [
+    { id: "e1", source: "trigger", target: "sensitive" },
+    { id: "e2", source: "kb", target: "llm" },
+    { id: "e3", source: "sensitive", target: "llm", label: "no" },
+    { id: "e4", source: "sensitive", target: "notify", label: "yes" },
+    { id: "e5", source: "llm", target: "book" },
+    { id: "e6", source: "schedule", target: "draft" },
+    { id: "e7", source: "kb", target: "draft" },
+    { id: "e8", source: "draft", target: "approve" },
+  ],
+};
+
+export const SOCIAL_RUN_LOGS = [
+  { t: "00:00.000", level: "info", step: "dm", msg: "Instagram DM from @yyc.jess: \"do you have anything open saturday for a cut + colour?\"" },
+  { t: "00:00.410", level: "info", step: "rules", msg: "Not sensitive → AI reply" },
+  { t: "00:01.920", level: "info", step: "calendar", msg: "Slots offered: Sat 10:30 am, Sat 2:00 pm (cut + colour, 2.5 h)" },
+  { t: "00:41.300", level: "info", step: "dm", msg: "Customer picked Sat 10:30 am, shared phone number" },
+  { t: "00:42.050", level: "info", step: "book", msg: "Booked Sat 10:30 am · Cut + colour · with Maya" },
+  { t: "00:42.600", level: "info", step: "sms", msg: "Confirmation text sent (customer opted in)" },
+  { t: "00:42.900", level: "info", step: "inbox", msg: "New lead added to inbox" },
+  { t: "00:43.010", level: "info", step: "done", msg: "Conversation complete · 43 s" },
 ];
 
 export const ALL_REQUESTS = [

@@ -66,6 +66,7 @@ const PALETTE: { kind: Kind; label: string; detail: string }[] = [
   { kind: "trigger", label: "Missed call", detail: "Text back in seconds" },
   { kind: "trigger", label: "Website chat", detail: "Chat widget" },
   { kind: "trigger", label: "New Google review", detail: "Business Profile" },
+  { kind: "trigger", label: "New DM or comment", detail: "Instagram · Facebook" },
   { kind: "model", label: "Answer & qualify", detail: "AI model" },
   { kind: "memory", label: "Business info", detail: "Hours · prices · FAQs" },
   { kind: "condition", label: "Open now?", detail: "Business hours" },
@@ -75,6 +76,8 @@ const PALETTE: { kind: Kind; label: string; detail: string }[] = [
   { kind: "tool", label: "Send email", detail: "Email" },
   { kind: "tool", label: "Transfer call", detail: "To owner's cell" },
   { kind: "tool", label: "Request review", detail: "Google review link" },
+  { kind: "tool", label: "Reply on social", detail: "Instagram · Facebook" },
+  { kind: "tool", label: "Schedule post", detail: "After owner approves" },
 ];
 
 export function AgentBuilder({

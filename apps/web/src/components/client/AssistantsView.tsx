@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Bot, MessageCircle, MessageSquareText, Phone, Star } from "lucide-react";
+import { Bot, MessageCircle, MessageSquareText, Phone, Share2, Star } from "lucide-react";
 import type { Assistant } from "@/lib/demo-data";
 
-const ICON = { chat: MessageCircle, phone: Phone, sms: MessageSquareText, reviews: Star } as const;
+const ICON = { chat: MessageCircle, phone: Phone, sms: MessageSquareText, social: Share2, reviews: Star } as const;
 
 export function AssistantsView({ assistants }: { assistants: Assistant[] }) {
   const [state, setState] = useState(assistants);

@@ -13,6 +13,7 @@ const COLUMNS = [
       { label: "AI Chat Assistant", href: "/services/ai-chatbots" },
       { label: "Phone & Text Receptionist", href: "/services/ai-receptionist" },
       { label: "Google Reviews", href: "/services/google-reviews" },
+      { label: "Social Media Assistant", href: "/services/social-media" },
       { label: "Local SEO & Marketing", href: "/services/local-marketing" },
     ],
   },

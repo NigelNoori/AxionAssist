@@ -11,6 +11,7 @@ const FILTERS: { id: "all" | Channel; label: string }[] = [
   { id: "call", label: "Calls" },
   { id: "sms", label: "Texts" },
   { id: "chat", label: "Chats" },
+  { id: "social", label: "Social" },
   { id: "form", label: "Forms" },
   { id: "review", label: "Reviews" },
 ];
@@ -39,9 +40,9 @@ export function InboxView({ items: initial }: { items: InboxItem[] }) {
   return (
     <div className="grid lg:grid-cols-[360px_1fr] gap-4 min-h-[600px]">
       <section className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] overflow-hidden flex flex-col">
-        <div className="flex gap-1.5 p-3 border-b border-[#D5E1E3] dark:border-[#22222C] overflow-x-auto">
+        <div className="flex flex-wrap gap-1.5 p-3 border-b border-[#D5E1E3] dark:border-[#22222C]">
           {FILTERS.map((f) => (
-            <button key={f.id} onClick={() => setFilter(f.id)} aria-pressed={filter === f.id} className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer ${filter === f.id ? "bg-[#00E5D1]/15 text-[#007A70] dark:text-[#5CFFF0]" : "text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-[#16161D]"}`}>
+            <button key={f.id} onClick={() => { setFilter(f.id); const first = items.find((i) => f.id === "all" || i.channel === f.id); if (first) setActiveId(first.id); }} aria-pressed={filter === f.id} className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer ${filter === f.id ? "bg-[#00E5D1]/15 text-[#007A70] dark:text-[#5CFFF0]" : "text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-[#16161D]"}`}>
               {f.label}
             </button>
           ))}

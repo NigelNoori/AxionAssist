@@ -1,12 +1,12 @@
 /**
  * Marketing content — Axion Assist helps Calgary small businesses with
- * websites and AI assistants (chat, phone, text, reviews, bookings).
+ * websites and AI assistants (chat, phone, text, social media, reviews, bookings).
  * Pages render from this file, so edit copy and prices here.
  *
  * NOTE: prices are starting points — set your real numbers before launch.
  */
 
-export type ServiceSlug = "websites" | "ai-chatbots" | "ai-receptionist" | "google-reviews" | "local-marketing";
+export type ServiceSlug = "websites" | "ai-chatbots" | "ai-receptionist" | "google-reviews" | "social-media" | "local-marketing";
 
 export interface Service {
   slug: ServiceSlug;
@@ -14,7 +14,7 @@ export interface Service {
   short: string;
   headline: string;
   intro: string;
-  icon: "globe" | "message" | "phone" | "star" | "megaphone";
+  icon: "globe" | "message" | "phone" | "star" | "share" | "megaphone";
   benefits: string[];
   features: { title: string; body: string }[];
   howItWorks: { title: string; body: string }[];
@@ -154,6 +154,38 @@ export const SERVICES: Service[] = [
     priceNote: "per month",
   },
   {
+    slug: "social-media",
+    name: "AI Social Media Assistant",
+    short: "Replies to Facebook & Instagram messages and comments 24/7, and drafts posts for you to approve.",
+    headline: "Never leave a DM or comment unanswered",
+    intro:
+      "Customers message you on Facebook and Instagram at all hours. Your AI social media assistant replies within seconds using your prices, hours and policies, turns questions into bookings and leads, and drafts on-brand posts each week that you approve with one tap.",
+    icon: "share",
+    benefits: ["Instant replies to DMs", "Answers comments", "Weekly post drafts", "Leads sent to your inbox"],
+    features: [
+      { title: "DM replies 24/7", body: "Answers Facebook Messenger and Instagram DMs in seconds, in your tone." },
+      { title: "Comment replies", body: "Replies to common questions in comments and moves sales chats to DMs." },
+      { title: "Lead capture & booking", body: "Collects name, phone and what they need, or books them straight into your calendar." },
+      { title: "Post drafts", body: "Writes posts from your photos, offers and seasonal ideas; nothing goes live until you approve it." },
+      { title: "Scheduling", body: "Approved posts go out at the best times for your audience." },
+      { title: "Hands off to you", body: "Complaints, refunds and anything sensitive are flagged to you, never answered by AI." },
+    ],
+    howItWorks: [
+      { title: "Connect your pages", body: "You give us access to your Facebook Page and Instagram business account." },
+      { title: "Teach it your business", body: "We load your services, prices, FAQs and the kind of posts you like." },
+      { title: "Test together", body: "You message it and we fine-tune replies before it goes live." },
+      { title: "Go live", body: "Messages and comments appear in your dashboard inbox; post drafts wait for your approval." },
+    ],
+    goodFor: ["Salons, barbers & studios", "Restaurants & cafés", "Clinics & wellness", "Retail shops", "Trades with busy Facebook pages"],
+    faqs: [
+      { q: "Will it post without asking me?", a: "Not unless you want it to. By default every post waits for your approval in the dashboard." },
+      { q: "Which platforms does it work on?", a: "Facebook and Instagram to start. Google Business messages and TikTok comments can be added on request." },
+      { q: "What if someone is upset?", a: "Complaints and sensitive messages are flagged to you right away instead of getting an AI reply." },
+    ],
+    priceFrom: "$199",
+    priceNote: "per month, setup included",
+  },
+  {
     slug: "local-marketing",
     name: "Local SEO & Marketing",
     short: "Show up when Calgarians search for what you do, and stay in touch with past customers.",
@@ -255,6 +287,7 @@ export const ADD_ONS = [
   { name: "AI chat assistant (on any website)", price: "$149/mo" },
   { name: "AI phone & text receptionist", price: "$249/mo" },
   { name: "Google review automation", price: "$99/mo" },
+  { name: "AI social media assistant (DMs, comments, post drafts)", price: "$199/mo" },
   { name: "Local SEO & social posts", price: "from $399/mo" },
   { name: "Extra pages / online store", price: "quoted" },
 ];

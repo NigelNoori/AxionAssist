@@ -10,6 +10,7 @@ import {
   Heart,
   MapPin,
   Megaphone,
+  Share2,
   MessageSquare,
   PhoneCall,
   PhoneMissed,
@@ -28,7 +29,7 @@ import { Faq } from "@/components/site/PageParts";
 import { useMarketing } from "@/components/site/MarketingShell";
 import { INDUSTRIES, PACKAGES, PRICING_FAQS, PROCESS, SERVICES, WHY_US } from "@/data/marketing";
 
-const SERVICE_ICON = { globe: Globe, message: MessageSquare, phone: PhoneCall, star: Star, megaphone: Megaphone } as const;
+const SERVICE_ICON = { globe: Globe, message: MessageSquare, phone: PhoneCall, star: Star, share: Share2, megaphone: Megaphone } as const;
 const INDUSTRY_ICON = { wrench: Wrench, heart: Heart, utensils: UtensilsCrossed, scissors: Scissors, car: Car, store: Store } as const;
 
 const PROBLEMS = [
@@ -117,10 +118,12 @@ export function HomeSections() {
                 </div>
               );
             })}
-            <div className="rounded-2xl border border-dashed border-[#008A7E]/50 dark:border-[#00E5D1]/40 p-7 flex flex-col justify-center">
-              <h3 className="font-heading text-xl font-semibold">Not sure what you need?</h3>
-              <p className="mt-2 text-[15px] text-slate-600 dark:text-zinc-400">Book a free 20-minute call and we’ll recommend the simplest setup for your business.</p>
-              <Link href="/book" className="mt-5 self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold">
+            <div className="sm:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-[#008A7E]/50 dark:border-[#00E5D1]/40 p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div>
+                <h3 className="font-heading text-xl font-semibold">Not sure what you need?</h3>
+                <p className="mt-2 text-[15px] text-slate-600 dark:text-zinc-400">Book a free 20-minute call and we’ll recommend the simplest setup for your business.</p>
+              </div>
+              <Link href="/book" className="shrink-0 self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00E5D1] text-[#070709] text-sm font-semibold">
                 Book a free call <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
