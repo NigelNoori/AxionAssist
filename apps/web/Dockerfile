@@ -12,6 +12,12 @@ RUN pnpm install --frozen-lockfile
 FROM deps AS builder
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Baked in at build time: the public site address (sitemap, canonical links, social
+# image) and live mode for pre-built pages (no "demo dashboard" button on the home page).
+ARG NEXT_PUBLIC_APP_URL=https://oculonstudio.com
+ARG NEXT_PUBLIC_CAL_LINK=
+ARG DEMO_MODE=false
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL NEXT_PUBLIC_CAL_LINK=$NEXT_PUBLIC_CAL_LINK DEMO_MODE=$DEMO_MODE
 RUN pnpm --filter @axion/web build \
  && pnpm --filter @axion/db deploy --prod --legacy /out/db
 

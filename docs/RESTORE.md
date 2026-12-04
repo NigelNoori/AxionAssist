@@ -5,7 +5,7 @@
 ## Latest state (e.g. disk failure)
 
 ```bash
-cd /opt/axion/infra
+cd /opt/oculon/infra
 ./scripts/restore.sh
 ```
 
