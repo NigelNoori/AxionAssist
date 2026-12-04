@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { AxionMark } from "@/components/brand/AxionLogo";
+import { OculonMark } from "@/components/brand/OculonLogo";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
@@ -11,7 +11,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   return (
     <main className="min-h-screen flex items-center justify-center px-6 bg-architectural-grid">
       <div className="text-center max-w-md">
-        <AxionMark size={56} className="mx-auto" />
+        <OculonMark size={56} className="mx-auto" />
         <p className="mt-8 font-mono text-sm text-[#007A70] dark:text-[#00E5D1]">500</p>
         <h1 className="mt-2 font-heading text-4xl font-semibold">Something went wrong.</h1>
         <p className="mt-3 text-slate-600 dark:text-zinc-400">Our team has been notified. Try again, or head back home.</p>

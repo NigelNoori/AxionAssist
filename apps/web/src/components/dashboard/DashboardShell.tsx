@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bell, ChevronsLeft, ChevronsRight, LifeBuoy, LogOut, Menu, Phone, Search, Shield, X } from "lucide-react";
-import { AxionLogo, AxionMark } from "@/components/brand/AxionLogo";
+import { OculonLogo, OculonMark } from "@/components/brand/OculonLogo";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { DASHBOARD_NAV } from "./nav";
@@ -17,7 +17,7 @@ export interface ShellViewer {
   demo: boolean;
   name: string;
   email: string;
-  /** Client: business name. Admin: "Axion Assist". */
+  /** Client: business name. Admin: "Oculon Studio". */
   workspace: string;
   plan?: string;
   /** Set for the admin panel. */
@@ -73,7 +73,7 @@ export function DashboardShell({
   const sidebar = (compact: boolean) => (
     <div className="flex h-full flex-col">
       <div className={`flex items-center h-16 px-4 ${compact ? "justify-center" : "justify-between"}`}>
-        <Link href={home} aria-label="Home">{compact ? <AxionMark size={20} /> : <AxionLogo size="sm" />}</Link>
+        <Link href={home} aria-label="Home">{compact ? <OculonMark size={20} /> : <OculonLogo size="sm" />}</Link>
       </div>
       {!compact && (
         <div className="mx-3 mb-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] px-3 py-2.5">
@@ -113,7 +113,7 @@ export function DashboardShell({
       {!compact && !admin && (
         <div className="m-3 rounded-xl border border-[#00E5D1]/30 bg-[#00E5D1]/8 p-3.5 text-xs">
           <div className="font-medium">Need a hand?</div>
-          <p className="mt-1 text-slate-600 dark:text-zinc-400">Your Axion team is a message away.</p>
+          <p className="mt-1 text-slate-600 dark:text-zinc-400">Your Oculon team is a message away.</p>
           <div className="mt-2.5 flex flex-col gap-1.5">
             <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#007A70] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
             <a href={`tel:${SITE.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400"><Phone className="w-3.5 h-3.5" /> {SITE.phone}</a>

@@ -211,9 +211,9 @@ export const WEBSITE_PROJECT = {
   name: "bowriverplumbing.ca — redesign",
   progress: 72,
   stage: "Your review",
-  previewUrl: "https://preview.axionassist.com/bow-river",
+  previewUrl: "https://preview.oculonstudio.com/bow-river",
   liveUrl: "https://bowriverplumbing.ca",
-  manager: "Axion Assist team",
+  manager: "Oculon Studio team",
   stages: [
     { name: "Discovery call", status: "done", date: "Nov 10" },
     { name: "Design", status: "done", date: "Nov 17" },
@@ -275,12 +275,12 @@ export const NOTIFICATIONS = [
 ];
 
 /* ================================================================== */
-/* Admin (Axion Assist team) view                                      */
+/* Admin (Oculon Studio team) view                                      */
 /* ================================================================== */
 
 export const ADMIN_TEAM = [
-  { id: "t1", name: "Ni Admin", email: "nigel@axiona.com", role: "master_admin", lastActive: "Now" },
-  { id: "t2", name: "Om Admin", email: "omid@axiona.com", role: "agents_admin", lastActive: "1 h ago" },
+  { id: "t1", name: "Ni Admin", email: "nigel@oculonstudio.com", role: "master_admin", lastActive: "Now" },
+  { id: "t2", name: "Om Admin", email: "omid@oculonstudio.com", role: "agents_admin", lastActive: "1 h ago" },
 ];
 
 export const CLIENTS = [
@@ -396,7 +396,7 @@ export const SALES_LEADS = [
 export const CAMPAIGNS = [
   { id: "m1", name: "Bow River — furnace tune-up promo", client: "Bow River Plumbing & Heating", status: "running", channels: ["Email", "Facebook"], reach: 1840, results: "23 bookings" },
   { id: "m2", name: "Peak Smile — new patient special", client: "Peak Smile Dental", status: "scheduled", channels: ["Instagram", "Google"], reach: 0, results: "—" },
-  { id: "m3", name: "Axion Assist — Calgary small business tips", client: "Axion Assist (us)", status: "running", channels: ["LinkedIn", "Email"], reach: 960, results: "4 leads" },
+  { id: "m3", name: "Oculon Studio — Calgary small business tips", client: "Oculon Studio (us)", status: "running", channels: ["LinkedIn", "Email"], reach: 960, results: "4 leads" },
 ];
 
 export const ADMIN_STATS = [

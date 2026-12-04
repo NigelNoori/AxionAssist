@@ -1,4 +1,4 @@
-"""Axion Assist agents service — receives runs from the web app, executes them, streams logs."""
+"""Oculon Studio agents service — receives runs from the web app, executes them, streams logs."""
 import asyncio
 import json
 
@@ -10,7 +10,7 @@ from .config import settings
 from .events import channel, redis
 from .runner import execute_run
 
-app = FastAPI(title="Axion Agents", version="0.1.0")
+app = FastAPI(title="Oculon Agents", version="0.1.0")
 
 
 def require_token(authorization: str = Header(default="")):

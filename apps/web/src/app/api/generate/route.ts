@@ -31,7 +31,7 @@ export async function POST(req: Request) {
 
   const { text } = await generateText({
     model: resolved.model,
-    system: `You are a marketer writing for Calgary small businesses (for Axion Assist or one of its clients). Write in a ${parsed.data.tone} tone. Use Markdown. No preamble.`,
+    system: `You are a marketer writing for Calgary small businesses (for Oculon Studio or one of its clients). Write in a ${parsed.data.tone} tone. Use Markdown. No preamble.`,
     prompt: `${INSTRUCTIONS[parsed.data.kind]}\n\nTopic: ${parsed.data.topic}`,
     maxOutputTokens: 1200,
   });

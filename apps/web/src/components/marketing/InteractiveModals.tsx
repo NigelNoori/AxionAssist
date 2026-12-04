@@ -86,7 +86,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Start a project with Axion Assist"
+      aria-label="Start a project with Oculon Studio"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 dark:bg-black/80 backdrop-blur-md"
       onClick={resetAndClose}
     >
@@ -334,7 +334,7 @@ export const ShowcaseModal: React.FC<ShowcaseModalProps> = ({
             </div>
             <div>
               <h4 className="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-2">
-                Axion Engineering
+                Oculon Engineering
               </h4>
               <p className="text-slate-700 dark:text-zinc-300">{project.solution}</p>
             </div>
@@ -437,7 +437,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose, on
               onAskAi(`Tell me how to apply "${article.title}" to my business.`);
             }}
           >
-            <span>Discuss With Axion AI</span>
+            <span>Discuss With Oculon AI</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </MagneticButton>
         </div>

@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero } from "@/components/site/PageParts";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Book a free 15-minute call with Axion Assist in Calgary." };
+export const metadata: Metadata = { title: "Contact", description: "Book a free 15-minute call with Oculon Studio in Calgary." };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;

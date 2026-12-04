@@ -1,4 +1,4 @@
-# Deploying Axion Assist to your own VPS
+# Deploying Oculon Studio to your own VPS
 
 Target: **one Ubuntu 24.04 LTS VPS in a Canadian data centre** (e.g. OVHcloud Beauharnois, DigitalOcean/Vultr Toronto).
 Start with **4 vCPU · 16 GB RAM · 160 GB+ NVMe**. Everything runs in Docker; only Caddy is exposed to the internet.
@@ -51,7 +51,7 @@ curl https://YOUR_DOMAIN/api/health
 Create the two admin logins (Ni Admin and Om Admin):
 
 ```bash
-docker compose exec web sh -c 'cd packages/db && ADMIN_MASTER_EMAIL=nigel@axiona.com ADMIN_MASTER_PASSWORD=... ADMIN_AGENTS_EMAIL=omid@axiona.com ADMIN_AGENTS_PASSWORD=... node scripts/seed-admins.mjs'
+docker compose exec web sh -c 'cd packages/db && ADMIN_MASTER_EMAIL=nigel@oculonstudio.com ADMIN_MASTER_PASSWORD=... ADMIN_AGENTS_EMAIL=omid@oculonstudio.com ADMIN_AGENTS_PASSWORD=... node scripts/seed-admins.mjs'
 ```
 
 ## 4. Backups (required)

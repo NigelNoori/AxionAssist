@@ -1,4 +1,4 @@
-/** Axion Assist team (admin panel) roles. Shared by server, proxy and client. */
+/** Oculon Studio team (admin panel) roles. Shared by server, proxy and client. */
 export type AdminRole = "master_admin" | "agents_admin";
 
 export const ADMIN_ROLE_LABEL: Record<AdminRole, string> = {

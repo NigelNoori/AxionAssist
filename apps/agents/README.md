@@ -1,4 +1,4 @@
-# Axion agents service (Python / FastAPI)
+# Oculon agents service (Python / FastAPI)
 
 Executes agent runs created by the web app and streams logs back.
 

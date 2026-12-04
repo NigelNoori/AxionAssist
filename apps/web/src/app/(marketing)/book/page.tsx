@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book a free call",
-  description: "Pick a day and time for a free 15-minute call with Axion Assist in Calgary.",
+  description: "Pick a day and time for a free 15-minute call with Oculon Studio in Calgary.",
 };
 export const dynamic = "force-dynamic";
 

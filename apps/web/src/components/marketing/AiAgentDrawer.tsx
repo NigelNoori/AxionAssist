@@ -31,7 +31,7 @@ const INITIAL_WELCOME: ChatMessage = {
   id: "welcome-msg",
   role: "assistant",
   content:
-    "Hi! I'm the Axion Assist assistant — a live example of the AI chat we set up for local businesses. Ask me about websites, AI phone answering, Google reviews or prices, or book a free call.",
+    "Hi! I'm the Oculon Studio assistant — a live example of the AI chat we set up for local businesses. Ask me about websites, AI phone answering, Google reviews or prices, or book a free call.",
 };
 
 export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
@@ -74,7 +74,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Unable to reach Axion AI right now.");
+        throw new Error(data.error || "Unable to reach Oculon AI right now.");
       }
 
       setMessages((prev) => [
@@ -122,13 +122,13 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 dark:bg-[#111116]/95 border border-[#008A7E]/45 dark:border-[#00E5D1]/45 text-xs font-medium text-[#0B1215] dark:text-zinc-100 shadow-[0_8px_28px_rgba(11,18,21,0.14)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:border-[#008A7E] dark:hover:border-[#00E5D1] transition-all duration-200 cursor-pointer whitespace-nowrap"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />
-            <span>Chat with Axion AI</span>
+            <span>Chat with Oculon AI</span>
           </button>
 
           <button
             type="button"
             onClick={onOpen}
-            aria-label="Open Axion AI live assistant"
+            aria-label="Open Oculon AI live assistant"
             className="group relative w-14 h-14 rounded-full bg-white dark:bg-[#111116] border-2 border-[#00E5D1] shadow-[0_6px_26px_rgba(0,196,178,0.36)] dark:shadow-[0_0_28px_rgba(0,229,209,0.42)] hover:shadow-[0_0_38px_rgba(0,229,209,0.65)] hover:scale-105 transition-all duration-200 flex items-center justify-center cursor-pointer"
           >
             <BrandLogo compact size="sm" />
@@ -140,7 +140,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
       {isOpen && (
         <div
           role="dialog"
-          aria-label="Axion AI Live Concierge"
+          aria-label="Oculon AI Live Concierge"
           className="fixed bottom-4 end-4 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[min(620px,82vh)] rounded-2xl border border-[#008A7E]/45 dark:border-[#00E5D1]/45 bg-white/95 dark:bg-[#0C0C11]/95 backdrop-blur-2xl shadow-[0_24px_70px_rgba(11,18,21,0.22)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
         >
           {/* Drawer Header */}
@@ -149,7 +149,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
               <BrandLogo compact size="sm" />
               <div>
                 <div className="text-sm font-semibold text-[#0B1215] dark:text-white">
-                  Axion AI Agent
+                  Oculon AI Agent
                 </div>
                 <div className="font-mono text-[11px] text-[#007A70] dark:text-[#00E5D1]">
                   Ask us anything · Calgary

@@ -44,10 +44,10 @@ export async function POST(req: Request) {
       maxOutputTokens: 600,
     });
     const reply = text.trim();
-    if (!reply) return Response.json({ error: "Axion AI returned an empty response. Please try again." }, { status: 502 });
+    if (!reply) return Response.json({ error: "Oculon AI returned an empty response. Please try again." }, { status: 502 });
     return Response.json({ reply });
   } catch (err) {
     console.error("[ai-agent]", err);
-    return Response.json({ error: "Axion AI is temporarily unavailable. Please try again." }, { status: 500 });
+    return Response.json({ error: "Oculon AI is temporarily unavailable. Please try again." }, { status: 500 });
   }
 }

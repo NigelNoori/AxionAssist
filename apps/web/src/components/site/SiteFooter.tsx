@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AxionLogo } from "@/components/brand/AxionLogo";
+import { OculonLogo } from "@/components/brand/OculonLogo";
 import { SITE } from "@/lib/site";
 
 const COLUMNS = [
@@ -70,7 +70,8 @@ export function SiteFooter() {
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-5">
-            <AxionLogo size="md" />
+            <OculonLogo size="md" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#007A70] dark:text-[#00E5D1]">Vision in Motion. Intelligence at Work.</p>
             <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-xs">
               Websites and AI assistants for local small businesses. Based in {SITE.location}, serving {SITE.serviceArea}.
             </p>
@@ -131,7 +132,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 pt-6 border-t border-[#D5E1E3] dark:border-[#22222C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-zinc-500">
-          <div>© {new Date().getFullYear()} Axion Assist. All rights reserved. Data hosted in Canada.</div>
+          <div>© {new Date().getFullYear()} Oculon Studio. All rights reserved. Data hosted in Canada.</div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Privacy</Link>
             <Link href="/terms" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Terms</Link>

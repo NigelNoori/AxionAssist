@@ -2,15 +2,16 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /**
- * Axion Assist signature 3D scene.
+ * Oculon Studio signature 3D scene.
  *
- * The two logo arches are built as real 3D tubes that follow the logo's
- * centre-line. Scroll progress (0 → 1) drives a choreographed story:
+ * The logo "O" is built in real 3D: a glossy lens ring (with an inner lens
+ * element and glowing core) crossed by a tilted turquoise orbital ring.
+ * Scroll progress (0 → 1) drives a choreographed story:
  *
  *   0.00 – 0.14  Logo locked together, floating, follows the pointer
- *   0.14 – 0.42  "Build"     — arches split apart, a wireframe twin appears
- *   0.42 – 0.68  "Automate"  — arches orbit, data rings expand, particles warp
- *   0.68 – 0.90  "Grow"      — arches rise and re-lock
+ *   0.14 – 0.42  "Build"     — lens and orbit split apart, a wireframe twin appears
+ *   0.42 – 0.68  "Automate"  — the logo spins, data rings expand, particles warp
+ *   0.68 – 0.90  "Grow"      — the rings rise and re-lock
  *   0.90 – 1.00  Final lock-up, camera settles for the CTA
  */
 
@@ -26,34 +27,16 @@ export interface AxionSceneHandle {
 
 const TEAL = new THREE.Color("#00E5D1");
 const TEAL_DEEP = new THREE.Color("#008A7E");
-const INK = new THREE.Color("#0B1215");
-const SILVER = new THREE.Color("#EEF4F5");
+const ORBIT_DARK = new THREE.Color("#7DFFF4");
+const LENS_DARK = new THREE.Color("#00BFAE");
 
-// Logo centre-lines (from the SVG mark, mapped to world units, y up).
-const LEFT_POINTS = [
-  [-2.07, -0.67],
-  [-1.62, 0.08],
-  [-1.3, 0.56],
-  [-0.97, 0.83],
-  [-0.64, 0.56],
-  [-0.34, 0.08],
-  [-0.06, -0.32],
-] as const;
-// Turquoise ribbon: right leg up to the peak, down the left leg, then it folds
-// into the flat band along the bottom (the dark triangle in the logo).
-const RIGHT_POINTS = [
-  [1.97, -0.67],
-  [1.52, 0.08],
-  [1.24, 0.56],
-  [0.97, 0.83],
-  [0.66, 0.56],
-  [0.34, 0.1],
-  [0.06, -0.3],
-  [0.22, -0.44],
-  [0.62, -0.46],
-  [1.02, -0.46],
-] as const;
-const TUBE_RADIUS = 0.3;
+// Logo proportions (match the 2D mark: lens r 17, orbit 27 × 8.5, tilted -28°).
+const LENS_R = 1.15;
+const LENS_TUBE = 0.27;
+const ORBIT_R = 1.85;
+const ORBIT_TUBE = 0.055;
+const ORBIT_TILT_X = Math.acos(8.5 / 27); // seen edge-on enough to read as the 2D ellipse
+const ORBIT_TILT_Z = (-28 * Math.PI) / 180;
 
 function clamp01(v: number) {
   return Math.min(1, Math.max(0, v));
@@ -65,18 +48,6 @@ function seg(p: number, a: number, b: number) {
 }
 function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
-}
-
-function buildArch(points: readonly (readonly [number, number])[], z: number) {
-  // centripetal Catmull-Rom keeps the rounded peaks and the tight fold
-  const curve = new THREE.CatmullRomCurve3(
-    points.map(([x, y]) => new THREE.Vector3(x, y, z)),
-    false,
-    "centripetal",
-  );
-  const tube = new THREE.TubeGeometry(curve, 160, TUBE_RADIUS, 40, false);
-  const capGeo = new THREE.SphereGeometry(TUBE_RADIUS, 40, 20);
-  return { curve, tube, capGeo };
 }
 
 export function detectWebGL(): { ok: boolean; software: boolean } {
@@ -136,17 +107,20 @@ export function createAxionScene(
   const logo = new THREE.Group();
   scene.add(logo);
 
+  // Lens ring: glossy turquoise glass-metal that glows in the dark theme.
   const leftMat = new THREE.MeshPhysicalMaterial({
-    color: opts.theme === "dark" ? SILVER : INK,
-    metalness: opts.theme === "dark" ? 0.85 : 0.35,
-    roughness: opts.theme === "dark" ? 0.22 : 0.3,
+    color: opts.theme === "dark" ? LENS_DARK : TEAL_DEEP,
+    emissive: TEAL,
+    emissiveIntensity: opts.theme === "dark" ? 0.22 : 0.05,
+    metalness: 0.55,
+    roughness: 0.18,
     clearcoat: 1,
-    clearcoatRoughness: 0.12,
+    clearcoatRoughness: 0.08,
   });
   const rightMat = new THREE.MeshPhysicalMaterial({
-    color: TEAL,
+    color: opts.theme === "dark" ? ORBIT_DARK : TEAL,
     emissive: TEAL,
-    emissiveIntensity: opts.theme === "dark" ? 0.32 : 0.12,
+    emissiveIntensity: opts.theme === "dark" ? 0.6 : 0.25,
     metalness: 0.25,
     roughness: 0.16,
     clearcoat: 1,
@@ -161,33 +135,35 @@ export function createAxionScene(
     depthWrite: false,
   });
 
-  function makeArchGroup(points: readonly (readonly [number, number])[], z: number, mat: THREE.Material) {
-    const { tube, capGeo, curve } = buildArch(points, z);
-    const g = new THREE.Group();
-    const mesh = new THREE.Mesh(tube, mat);
-    g.add(mesh);
-    const startCap = new THREE.Mesh(capGeo, mat);
-    startCap.position.copy(curve.getPoint(0));
-    const endCap = new THREE.Mesh(capGeo, mat);
-    endCap.position.copy(curve.getPoint(1));
-    g.add(startCap, endCap);
+  // Lens: the "O" ring + a thin inner lens element + glowing core.
+  const lensGeo = new THREE.TorusGeometry(LENS_R, LENS_TUBE, 48, 180);
+  const innerGeo = new THREE.TorusGeometry(LENS_R * 0.56, 0.022, 12, 140);
+  const coreGeo = new THREE.SphereGeometry(0.16, 32, 16);
+  const lensGhostGeo = new THREE.TorusGeometry(LENS_R, LENS_TUBE * 1.35, 8, 36);
+  const innerMat = new THREE.MeshBasicMaterial({ color: 0x7dfff4, transparent: true, opacity: 0.45 });
+  const coreMat = new THREE.MeshBasicMaterial({ color: 0x7dfff4 });
+  const lensGroup = new THREE.Group();
+  lensGroup.add(new THREE.Mesh(lensGeo, leftMat), new THREE.Mesh(innerGeo, innerMat), new THREE.Mesh(coreGeo, coreMat));
+  lensGroup.add(new THREE.Mesh(lensGhostGeo, ghostMat));
+  const left = { group: lensGroup, disposables: [lensGeo, innerGeo, coreGeo, lensGhostGeo] };
 
-    // Low-poly wireframe twin for the "Build" chapter.
-    const ghostTube = new THREE.TubeGeometry(curve, 48, TUBE_RADIUS * 1.35, 8, false);
-    const ghost = new THREE.Mesh(ghostTube, ghostMat);
-    g.add(ghost);
-    return { group: g, disposables: [tube, capGeo, ghostTube] };
-  }
+  // Orbit: thin glowing ring tilted like the 2D mark, with a light travelling along it.
+  const orbitGeo = new THREE.TorusGeometry(ORBIT_R, ORBIT_TUBE, 16, 240);
+  const orbitGhostGeo = new THREE.TorusGeometry(ORBIT_R, ORBIT_TUBE * 3, 6, 48);
+  const glintGeo = new THREE.SphereGeometry(0.085, 20, 12);
+  const glintMat = new THREE.MeshBasicMaterial({ color: 0xe6fffc, transparent: true, opacity: 0 });
+  const orbitGroup = new THREE.Group();
+  orbitGroup.rotation.set(ORBIT_TILT_X, 0, 0);
+  const orbitTilt = new THREE.Group();
+  orbitTilt.rotation.z = ORBIT_TILT_Z;
+  orbitTilt.add(orbitGroup);
+  const glint = new THREE.Mesh(glintGeo, glintMat);
+  orbitGroup.add(new THREE.Mesh(orbitGeo, rightMat), new THREE.Mesh(orbitGhostGeo, ghostMat), glint);
+  const right = { group: orbitTilt, disposables: [orbitGeo, orbitGhostGeo, glintGeo] };
 
-  const left = makeArchGroup(LEFT_POINTS, -0.12, leftMat);
-  const right = makeArchGroup(RIGHT_POINTS, 0.12, rightMat);
-  // Pivot each arch around its own centre so it can spin independently.
+  // Pivots let the lens and the orbit drift apart and spin independently.
   const leftPivot = new THREE.Group();
   const rightPivot = new THREE.Group();
-  left.group.position.set(1.05, 0, 0);
-  right.group.position.set(-1.05, 0, 0);
-  leftPivot.position.set(-1.05, 0, 0);
-  rightPivot.position.set(1.05, 0, 0);
   leftPivot.add(left.group);
   rightPivot.add(right.group);
   logo.add(leftPivot, rightPivot);
@@ -319,10 +295,10 @@ export function createAxionScene(
     logo.rotation.y = smoothPointer.x * 0.32 + Math.sin(t * 0.35) * 0.05 + orbit * Math.PI * 2;
     logo.rotation.z = lerp(0, -0.08, split);
 
-    // Arches drift apart and spin on their own axes in "Build"
-    const spread = portrait ? 0.3 : 0.85;
-    leftPivot.position.x = -1.05 - split * spread;
-    rightPivot.position.x = 1.05 + split * spread;
+    // Lens and orbit drift apart and turn on their own axes in "Build"
+    const spread = portrait ? 0.45 : 1.15;
+    leftPivot.position.x = -split * spread;
+    rightPivot.position.x = split * spread;
     leftPivot.position.z = split * 0.6;
     rightPivot.position.z = -split * 0.6;
     leftPivot.rotation.y = split * 0.9;
@@ -331,6 +307,12 @@ export function createAxionScene(
     rightPivot.rotation.x = -split * 0.35;
 
     ghostMat.opacity = wire * 0.35;
+
+    // A light travels around the orbit; brightest while the story plays.
+    const ga = t * 0.9;
+    glint.position.set(Math.cos(ga) * ORBIT_R, Math.sin(ga) * ORBIT_R, 0);
+    glintMat.opacity = 0.55 + 0.45 * Math.max(orbit * (1 - grow), split);
+    coreMat.color.setHSL(0.48, 1, 0.68 + Math.sin(t * 2) * 0.06);
 
     // Agent rings expand during "Automate"
     ringMat.opacity = ringsIn * 0.55;
@@ -378,10 +360,10 @@ export function createAxionScene(
     },
     setTheme(theme) {
       const dark = theme === "dark";
-      leftMat.color.copy(dark ? SILVER : INK);
-      leftMat.metalness = dark ? 0.85 : 0.35;
-      leftMat.roughness = dark ? 0.22 : 0.3;
-      rightMat.emissiveIntensity = dark ? 0.32 : 0.12;
+      leftMat.color.copy(dark ? LENS_DARK : TEAL_DEEP);
+      leftMat.emissiveIntensity = dark ? 0.22 : 0.05;
+      rightMat.color.copy(dark ? ORBIT_DARK : TEAL);
+      rightMat.emissiveIntensity = dark ? 0.6 : 0.25;
       rightMat.userData.baseEmissive = rightMat.emissiveIntensity;
       particleMat.color.copy(dark ? TEAL : TEAL_DEEP);
       particleMat.opacity = dark ? 0.75 : 0.5;
@@ -399,7 +381,7 @@ export function createAxionScene(
           (m.material as THREE.Material).dispose();
         }
       });
-      [leftMat, rightMat, ghostMat, ringMat, particleMat].forEach((m) => m.dispose());
+      [leftMat, rightMat, ghostMat, ringMat, particleMat, innerMat, coreMat, glintMat].forEach((m) => m.dispose());
       envTex.dispose();
       dotTex.dispose();
       pmrem.dispose();

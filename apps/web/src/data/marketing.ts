@@ -1,5 +1,5 @@
 /**
- * Marketing content — Axion Assist (based in Calgary) helps small businesses in Calgary, across Canada and beyond with
+ * Marketing content — Oculon Studio (based in Calgary) helps small businesses in Calgary, across Canada and beyond with
  * websites and AI assistants (chat, phone, text, social media, reviews, bookings).
  * Pages render from this file, so edit copy and prices here.
  *

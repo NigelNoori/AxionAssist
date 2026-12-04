@@ -1,6 +1,6 @@
 // Creates (or updates) a client login with username + password and links it to a business workspace.
 // Usage:
-//   DATABASE_URL=... CLIENT_EMAIL=reviewer@axiona.com CLIENT_USERNAME=reviewer \
+//   DATABASE_URL=... CLIENT_EMAIL=reviewer@oculonstudio.com CLIENT_USERNAME=reviewer \
 //   CLIENT_PASSWORD='...' CLIENT_BUSINESS="Bow River Plumbing & Heating" \
 //   node scripts/seed-client.mjs
 import { randomBytes, scryptSync } from "node:crypto";

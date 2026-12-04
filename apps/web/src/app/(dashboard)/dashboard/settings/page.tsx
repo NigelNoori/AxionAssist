@@ -62,7 +62,7 @@ export default async function SettingsPage() {
               </li>
             ))}
           </ul>
-          <p className="px-5 py-3 text-xs text-slate-500 dark:text-zinc-400 border-t border-[#D5E1E3] dark:border-[#22222C]">Your Axion team sets up and maintains these connections for you. Your data is stored in Canada.</p>
+          <p className="px-5 py-3 text-xs text-slate-500 dark:text-zinc-400 border-t border-[#D5E1E3] dark:border-[#22222C]">Your Oculon team sets up and maintains these connections for you. Your data is stored in Canada.</p>
         </Panel>
       </div>
     </>

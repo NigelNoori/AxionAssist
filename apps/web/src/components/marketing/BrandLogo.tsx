@@ -1,8 +1,8 @@
 "use client";
 
-import { AxionLogo } from "@/components/brand/AxionLogo";
+import { OculonLogo } from "@/components/brand/OculonLogo";
 
 /** Kept for compatibility with the original landing page components. */
 export function BrandLogo(props: { compact?: boolean; size?: "sm" | "md" | "lg"; className?: string }) {
-  return <AxionLogo {...props} />;
+  return <OculonLogo {...props} />;
 }

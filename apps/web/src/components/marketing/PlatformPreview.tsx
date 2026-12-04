@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight, Bot, CheckCircle2, GitPullRequest, MessageSquare, Sparkles, TrendingUp } from "lucide-react";
-import { AxionMark } from "@/components/brand/AxionLogo";
+import { OculonMark } from "@/components/brand/OculonLogo";
 
 const BARS = [38, 52, 44, 68, 59, 81, 74, 92, 86, 97, 88, 100];
 
@@ -61,11 +61,11 @@ export function PlatformPreview({ showDemo = true }: { showDemo?: boolean }) {
               <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-              <span className="ms-4 font-mono text-[11px] text-slate-600 dark:text-zinc-500">axionassist.com/dashboard</span>
+              <span className="ms-4 font-mono text-[11px] text-slate-600 dark:text-zinc-500">oculonstudio.com/dashboard</span>
             </div>
             <div className="grid grid-cols-12 min-h-[420px]">
               <aside className="hidden md:flex col-span-3 flex-col gap-1 p-4 border-e border-[#D5E1E3] dark:border-[#22222C] text-[13px]">
-                <div className="mb-3"><AxionMark size={18} /></div>
+                <div className="mb-3"><OculonMark size={18} /></div>
                 {["Overview", "Inbox", "Leads & Bookings", "Reviews", "AI Assistants", "Website", "Billing"].map((item, i) => (
                   <div
                     key={item}

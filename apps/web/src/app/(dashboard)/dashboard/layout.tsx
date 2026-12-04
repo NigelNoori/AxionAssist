@@ -8,7 +8,7 @@ import { ForcedPasswordChange } from "@/components/account/ForcedPasswordChange"
 /** Always render per request: the dashboard depends on who is signed in (never prerender it at build time). */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: { default: "Dashboard", template: "%s · Axion Dashboard" }, robots: { index: false } };
+export const metadata: Metadata = { title: { default: "Dashboard", template: "%s · Oculon Dashboard" }, robots: { index: false } };
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const viewer = await getViewer();

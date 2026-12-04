@@ -16,7 +16,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
   return (
     <DashboardShell
       signOut={adminLogout}
-      viewer={{ demo: !process.env.DATABASE_URL, name: adminLabel(admin.name), email: admin.email, workspace: "Axion Assist", adminRole: admin.role }}
+      viewer={{ demo: !process.env.DATABASE_URL, name: adminLabel(admin.name), email: admin.email, workspace: "Oculon Studio", adminRole: admin.role }}
     >
       {children}
     </DashboardShell>

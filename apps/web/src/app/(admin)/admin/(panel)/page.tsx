@@ -27,7 +27,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
       )}
       <PageHeader
         title={`Welcome back, ${admin.name}`}
-        description="Everything across Axion Assist: clients, builds, agents, sales and revenue."
+        description="Everything across Oculon Studio: clients, builds, agents, sales and revenue."
         actions={<Button href="/admin/requests" variant="primary">Answer requests ({open.length})</Button>}
       />
 

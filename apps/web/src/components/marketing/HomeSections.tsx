@@ -230,7 +230,7 @@ export function HomeSections({ showDemo = true }: { showDemo?: boolean }) {
       <section className="py-20 sm:py-24 px-6 lg:px-10 border-t border-[#D5E1E3] dark:border-[#22222C]/70">
         <div className="max-w-[1320px] mx-auto grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
-            <SectionTitle eyebrow="Why Axion Assist" title="A local partner, not a faceless agency" />
+            <SectionTitle eyebrow="Why Oculon Studio" title="A local partner, not a faceless agency" />
             <div className="mt-6 space-y-2 text-sm text-slate-600 dark:text-zinc-400">
               <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> Based in Calgary · clients across Canada & beyond</p>
               <p className="flex items-center gap-2"><Clock className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> Reply within one business day</p>

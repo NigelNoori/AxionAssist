@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { ArrowDown, ArrowRight, Bot, Boxes, LineChart, Sparkles, Zap } from "lucide-react";
-import { AxionMark } from "@/components/brand/AxionLogo";
+import { OculonMark } from "@/components/brand/OculonLogo";
 import { MagneticButton } from "@/components/marketing/MagneticButton";
 import { useMarketing } from "@/components/site/MarketingShell";
 import { useTheme } from "@/components/theme/ThemeProvider";
@@ -187,6 +187,22 @@ export function AxionHero() {
   // Fallback (no WebGL): animate the SVG mark with scroll
   const fbRotate = useTransform(progress, [0, 0.5, 1], [0, 180, 360]);
   const fbScale = useTransform(progress, [0, 0.4, 0.9, 1], [1, 1.25, 0.9, 1]);
+  // Keep the fallback mark clear of the copy: beside the headline, then away
+  // from whichever side each chapter card is on, then above the final CTA.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const fbX = useTransform(
+    progress,
+    [0, 0.1, 0.2, 0.38, 0.46, 0.62, 0.7, 0.86, 0.92, 1],
+    wide ? ["24vw", "24vw", "20vw", "20vw", "-20vw", "-20vw", "20vw", "20vw", "0vw", "0vw"] : ["0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw"],
+  );
+  const fbY = useTransform(progress, [0, 0.9, 1], wide ? ["0vh", "0vh", "-16vh"] : ["-22vh", "-22vh", "-26vh"]);
 
   // Mount the Three.js scene lazily (keeps three out of the first JS chunk)
   useEffect(() => {
@@ -255,7 +271,7 @@ export function AxionHero() {
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-24 grid lg:grid-cols-2 gap-12 items-center">
           <HeroIntro onQuote={() => openQuote()} onAi={() => openAi()} />
           <div className="flex justify-center">
-            <AxionMark size={150} />
+            <OculonMark size={150} />
           </div>
         </div>
       </section>
@@ -263,7 +279,7 @@ export function AxionHero() {
   }
 
   return (
-    <section ref={sectionRef} id="hero" aria-label="Axion Assist introduction" className="relative h-[420vh] md:h-[460vh]">
+    <section ref={sectionRef} id="hero" aria-label="Oculon Studio introduction" className="relative h-[420vh] md:h-[460vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden border-b border-[#D5E1E3] dark:border-[#22222C]/70">
         {/* Layer 0 — parallax grid + glow (slowest) */}
         <motion.div aria-hidden="true" style={{ y: gridY }} className="absolute inset-0 -bottom-1/3 bg-architectural-grid" />
@@ -285,10 +301,12 @@ export function AxionHero() {
         {webgl === "off" && (
           <motion.div
             aria-hidden="true"
-            style={{ rotateY: fbRotate, scale: fbScale }}
+            style={{ x: fbX, y: fbY }}
             className="absolute inset-0 flex items-center justify-center [perspective:1200px]"
           >
-            <AxionMark size={180} />
+            <motion.div style={{ rotateY: fbRotate, scale: fbScale }}>
+              <OculonMark size={wide ? 200 : 120} className="drop-shadow-[0_0_40px_rgba(0,229,209,0.35)]" />
+            </motion.div>
           </motion.div>
         )}
         <div aria-hidden="true" className="absolute inset-0 noise-overlay pointer-events-none" />
@@ -360,7 +378,7 @@ function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void })
     >
       <div className="hidden sm:inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-slate-600 dark:text-zinc-300 uppercase">
         <span aria-hidden="true" className="w-6 h-[2px] bg-[#008A7E] dark:bg-[#00E5D1]" />
-        Calgary · Websites · AI Assistants · Reviews
+        Vision in Motion. Intelligence at Work.
       </div>
       <h1 className="font-heading text-[2.35rem] sm:text-[3.6rem] lg:text-[4.4rem] leading-[1.02] font-semibold tracking-[-0.035em] text-[#0B1215] dark:text-white">
         Websites &amp; AI assistants for <span className="text-axion-gradient">Calgary small businesses</span>.

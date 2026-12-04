@@ -98,7 +98,7 @@ export function AuthForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string 
         <Link href="/forgot-password" className="hover:underline">Forgot password?</Link>
       </p>
       <p className="mt-3 text-xs text-slate-500 dark:text-zinc-500">
-        Client accounts are created by Axion Assist. Your username and password come with your welcome email.
+        Client accounts are created by Oculon Studio. Your username and password come with your welcome email.
       </p>
     </div>
   );

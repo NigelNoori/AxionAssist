@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Join workspace" };
 export default async function InvitePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const db = getDb();
-  let workspaceName = "Axion Studio (demo)";
+  let workspaceName = "Oculon Studio (demo)";
   let valid = true;
   if (db) {
     const hash = createHash("sha256").update(token).digest("hex");

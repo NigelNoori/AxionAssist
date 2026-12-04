@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { AxionLogo } from "@/components/brand/AxionLogo";
+import { OculonLogo } from "@/components/brand/OculonLogo";
 import { MagneticButton } from "@/components/marketing/MagneticButton";
 import { MARKETING_NAV } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
@@ -46,8 +46,8 @@ export function SiteHeader() {
         className="absolute start-0 end-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#008A7E] via-[#00E5D1] to-[#5CFFF0]"
       />
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-6">
-        <Link href="/" aria-label="Axion Assist home" className="shrink-0 rounded-lg">
-          <AxionLogo size="md" />
+        <Link href="/" aria-label="Oculon Studio home" className="shrink-0 rounded-lg">
+          <OculonLogo size="md" />
         </Link>
 
         <nav aria-label="Primary" className="hidden xl:flex items-center gap-7 text-[13.5px] font-medium text-slate-600 dark:text-zinc-300">

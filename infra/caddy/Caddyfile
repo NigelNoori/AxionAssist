@@ -1,4 +1,4 @@
-# Automatic HTTPS (Let's Encrypt). Set DOMAIN in infra/.env, e.g. axionassist.com
+# Automatic HTTPS (Let's Encrypt). Set DOMAIN in infra/.env, e.g. oculonstudio.com
 {$DOMAIN} {
 	encode zstd gzip
 	header {
