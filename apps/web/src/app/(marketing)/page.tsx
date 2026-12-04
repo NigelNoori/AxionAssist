@@ -9,7 +9,7 @@ const organizationJsonLd = {
   url: SITE.url,
   description: SITE.description,
   email: SITE.email,
-  areaServed: ["Calgary", "Airdrie", "Cochrane", "Okotoks", "Chestermere"],
+  areaServed: ["Calgary", "Airdrie", "Cochrane", "Okotoks", "Chestermere", "Canada", "United States"],
   address: { "@type": "PostalAddress", addressLocality: "Calgary", addressRegion: "AB", addressCountry: "CA" },
   sameAs: Object.values(SITE.social),
 };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { LISTED_SERVICES, SERVICES, getService } from "@/data/marketing";
-import { WebExtrasBanner, WebTierGrid } from "@/components/marketing/PricingSections";
+import { ServicePriceTag, WebExtrasBanner, WebTierGrid } from "@/components/marketing/PricingSections";
 import { Card, CtaBanner, Faq, PageHero, Section } from "@/components/site/PageParts";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 
@@ -37,7 +37,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             Book a free call <ArrowRight className="w-4 h-4" />
           </Link>
           <span className="inline-flex items-center px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm">
-            From <b className="mx-1">{service.priceFrom}</b> {service.priceNote}
+            <ServicePriceTag slug={service.slug} />
           </span>
         </div>
         <ul className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl">

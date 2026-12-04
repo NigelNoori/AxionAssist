@@ -1,5 +1,5 @@
 /**
- * Marketing content — Axion Assist helps Calgary small businesses with
+ * Marketing content — Axion Assist (based in Calgary) helps small businesses in Calgary, across Canada and beyond with
  * websites and AI assistants (chat, phone, text, social media, reviews, bookings).
  * Pages render from this file, so edit copy and prices here.
  *
@@ -25,6 +25,9 @@ export interface Service {
   priceNote: string;
   /** AI agents only: monthly price after setup, e.g. "$75". */
   monthly?: string;
+  /** Numbers (CAD) used to show prices in CAD or USD. */
+  fromCad?: number;
+  monthlyCad?: number;
   /** AI agents only: what the agent does, shown on the pricing cards. */
   capabilities?: string[];
   /** false = page exists but isn't listed on the home, services or pricing pages. */
@@ -64,6 +67,7 @@ export const SERVICES: Service[] = [
     ],
     priceFrom: "$750",
     priceNote: "one-time · optional care plan $50–$100/mo",
+    fromCad: 750,
   },
   {
     slug: "ai-chatbots",
@@ -97,6 +101,8 @@ export const SERVICES: Service[] = [
     priceFrom: "$600",
     priceNote: "setup + $75/mo",
     monthly: "$75",
+    fromCad: 600,
+    monthlyCad: 75,
     capabilities: ["Answers FAQs from your business data", "Qualifies visitors and captures leads", "Books appointments into your calendar", "Hands off to you when needed"],
   },
   {
@@ -131,6 +137,8 @@ export const SERVICES: Service[] = [
     priceFrom: "$900",
     priceNote: "setup + $120/mo",
     monthly: "$120",
+    fromCad: 900,
+    monthlyCad: 120,
     capabilities: ["Answers missed calls and texts instantly", "Handles common inquiries", "Routes urgent calls to your cell", "Schedules bookings 24/7"],
   },
   {
@@ -164,6 +172,8 @@ export const SERVICES: Service[] = [
     priceFrom: "$450",
     priceNote: "setup + $60/mo",
     monthly: "$60",
+    fromCad: 450,
+    monthlyCad: 60,
     capabilities: ["Review requests by SMS and email", "One gentle reminder", "Personalized, SEO-friendly reply drafts", "Private feedback from unhappy customers"],
   },
   {
@@ -198,6 +208,8 @@ export const SERVICES: Service[] = [
     priceFrom: "$500",
     priceNote: "setup + $80/mo",
     monthly: "$80",
+    fromCad: 500,
+    monthlyCad: 80,
     capabilities: ["Posts and captions in your brand voice", "Visual concepts for each post", "Scheduling across platforms", "You approve before anything goes live"],
   },
   {
@@ -232,6 +244,8 @@ export const SERVICES: Service[] = [
     priceFrom: "$750",
     priceNote: "setup + $100/mo",
     monthly: "$100",
+    fromCad: 750,
+    monthlyCad: 100,
     capabilities: ["Email & SMS lead nurturing", "Re-engages past leads", "Pauses when someone replies or books", "Tracks campaign conversions"],
   },
   {
@@ -282,6 +296,9 @@ export interface WebTier {
   id: "launchpad" | "business" | "interactive";
   name: string;
   price: string;
+  /** CAD range, used to show the price in CAD or USD. */
+  min: number;
+  max: number;
   bestFor: string;
   includes: string[];
   featured?: boolean;
@@ -293,6 +310,8 @@ export const WEB_TIERS: WebTier[] = [
     id: "launchpad",
     name: "Portfolio & Academic Launchpad",
     price: "$750 – $1,500",
+    min: 750,
+    max: 1500,
     bestFor: "Researchers, academic labs, creatives, and consultants.",
     includes: ["1–3 custom pages", "Sleek UI/UX", "Smooth scroll & parallax transitions", "Mobile optimization", "Fast 1–2 week turnaround"],
   },
@@ -300,6 +319,8 @@ export const WEB_TIERS: WebTier[] = [
     id: "business",
     name: "Starter Business Website",
     price: "$1,500 – $3,000",
+    min: 1500,
+    max: 3000,
     bestFor: "Small businesses, clinics, local services, and early-stage startups.",
     featured: true,
     includes: ["4–6 custom pages", "Tailored brand design", "Subtle motion effects", "Technical SEO setup", "Contact/booking integration", "CMS for easy content editing"],
@@ -308,6 +329,8 @@ export const WEB_TIERS: WebTier[] = [
     id: "interactive",
     name: "Interactive 3D & Motion Experience",
     price: "$2,500 – $4,500",
+    min: 2500,
+    max: 4500,
     bestFor: "Research labs, product brands, real estate, and tech startups.",
     includes: [
       "Everything in Starter Business Website",
@@ -320,18 +343,19 @@ export const WEB_TIERS: WebTier[] = [
 export const PACKAGES = WEB_TIERS;
 
 export const WEB_EXTRAS = [
-  { name: "Interactive 3D / Motion Upgrade", price: "+$750", unit: "starting at", body: "Add a custom 3D hero or product viewer to any site." },
-  { name: "Monthly Care & Hosting Plan", price: "$50 – $100", unit: "/month", body: "Managed hosting, SSL, backups, and up to 1 hour of monthly updates." },
+  { name: "Interactive 3D / Motion Upgrade", min: 750, max: undefined as number | undefined, unit: "starting at", body: "Add a custom 3D hero or product viewer to any site." },
+  { name: "Monthly Care & Hosting Plan", min: 50, max: 100 as number | undefined, unit: "/month", body: "Managed hosting, SSL, backups, and up to 1 hour of monthly updates." },
 ];
 
 export const LAUNCH_OFFER = {
   text: "Launching a new brand? Bundle a Custom Website + AI Chatbot or Review Agent and save 15% with our Founding Client Launch Offer.",
-  note: "All prices in CAD. Founding client rates available for a limited number of projects.",
+  note: "Prices in CAD by default — USD available below. Founding client rates available for a limited number of projects.",
 };
 
 export const PRICING_FAQS = [
   { q: "Are there contracts?", a: "No long contracts. AI agent plans are month-to-month after the first 3 months." },
-  { q: "Are prices in Canadian dollars?", a: "Yes, all prices are in CAD. GST is added at checkout." },
+  { q: "Are prices in Canadian dollars?", a: "Yes, CAD is our default (plus GST for Canadian clients). Outside Canada? Switch to US dollars at the bottom of the page." },
+  { q: "Do you work with clients outside Calgary?", a: "Yes. Calgary is home and our first focus, but we work remotely with clients across Canada and beyond — by video call, email and your client dashboard." },
   { q: "Why are prices shown as a range?", a: "Website prices depend on the number of pages and how much custom design, motion and 3D you need. After a free discovery call you get a fixed quote — no surprises." },
   { q: "Can I start small and add later?", a: "Yes. Start with a website or a single AI agent and add more later." },
   { q: "What if I already have a website?", a: "Any AI agent can be added to your current site, or we can redesign it." },
@@ -350,7 +374,7 @@ export const INDUSTRIES = [
 ] as const;
 
 export const WHY_US = [
-  { title: "Local to Calgary", body: "We meet in person or on video, know the local market, and answer the phone." },
+  { title: "Calgary-based, remote-friendly", body: "We meet in person in Calgary or on video anywhere, know the local market, and answer the phone." },
   { title: "Built for small business", body: "Clear prices, no long contracts, and tools that save you time every week." },
   { title: "You stay in control", body: "See every call, chat, lead and review in one simple dashboard." },
   { title: "Your data stays in Canada", body: "Hosted on Canadian servers, with privacy built in." },

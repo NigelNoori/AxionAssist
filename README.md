@@ -40,7 +40,7 @@ Axion Assist builds **websites and AI assistants for small businesses in Calgary
 
 | | What it is | Who uses it |
 |---|---|---|
-| **Marketing website** | Services in two categories — **Web Engineering (3D, Motion & Parallax)** and **Custom AI Agents & Automation** (website chatbot, AI phone & SMS receptionist, Google review agent, social media agent, marketing & follow-up agent) — launch-stage CAD pricing, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
+| **Marketing website** | Services in two categories — **Web Engineering (3D, Motion & Parallax)** and **Custom AI Agents & Automation** (website chatbot, AI phone & SMS receptionist, Google review agent, social media agent, marketing & follow-up agent) — launch-stage CAD pricing, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary first, plus clients across Canada and beyond |
 | **Client dashboard** (`/dashboard`) | One place for the owner to see what their website and assistants did: inbox of calls/texts/chats/forms/reviews, leads & bookings, review replies, assistant on/off, website progress, business info, requests, billing. | Each client business |
 | **Admin panel** (`/admin`) | The Axion team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients, billing & revenue, settings. | The Axion team (2 admins) |
 
@@ -85,7 +85,7 @@ Industries strip → the problems small businesses have and how we fix them → 
 | Pricing | Blog post |
 |---|---|
 | <img src="docs/screenshots/12-pricing.jpg" alt="Pricing page" /> | <img src="docs/screenshots/13-blog-post.jpg" alt="Blog post" /> |
-| Two tabs: **Web Engineering** (Portfolio & Academic Launchpad $750–$1,500 · Starter Business Website $1,500–$3,000 · Interactive 3D & Motion Experience $2,500–$4,500, plus 3D upgrade from +$750 and a $50–$100/mo care plan) and **AI Agents** (5 agents, setup from $450–$900 + $60–$120/mo). Founding Client Launch Offer banner (15% off a website + chatbot or review agent bundle). All CAD + GST. Edit prices in `src/data/marketing.ts`. | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
+| Two tabs: **Web Engineering** (Portfolio & Academic Launchpad $750–$1,500 · Starter Business Website $1,500–$3,000 · Interactive 3D & Motion Experience $2,500–$4,500, plus 3D upgrade from +$750 and a $50–$100/mo care plan) and **AI Agents** (5 agents, setup from $450–$900 + $60–$120/mo). Founding Client Launch Offer banner (15% off a website + chatbot or review agent bundle). Prices are in **CAD by default**; a CAD / USD switch at the end of the Pricing and Services pages shows rounded USD prices for clients outside Canada (edit them in `src/components/site/Currency.tsx`). Edit CAD prices in `src/data/marketing.ts`. | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
 
 | About | Contact |
 |---|---|

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PRICING_FAQS } from "@/data/marketing";
+import { CurrencySwitch } from "@/components/site/Currency";
 import { Faq, PageHero, Section } from "@/components/site/PageParts";
 import { LaunchOfferBanner, PricingTabs } from "@/components/marketing/PricingSections";
 
@@ -26,6 +27,9 @@ export default function PricingPage() {
       </Section>
       <Section eyebrow="FAQ" title="Pricing questions">
         <div className="max-w-3xl"><Faq items={PRICING_FAQS} /></div>
+      </Section>
+      <Section className="!pt-0">
+        <CurrencySwitch />
       </Section>
     </>
   );

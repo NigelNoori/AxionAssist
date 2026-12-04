@@ -2,11 +2,11 @@ export const SITE = {
   name: "Axion Assist",
   url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   description:
-    "Websites and AI assistants for Calgary small businesses: chat, phone and text receptionists, social media replies, Google reviews and online booking.",
+    "Calgary-based studio building websites and AI assistants for small businesses in Calgary, across Canada and beyond: chat, phone and text receptionists, social media, Google reviews and online booking.",
   email: "hello@axiona.com",
   phone: "(403) 000-0000", // TODO(content): real business number
   location: "Calgary, Alberta",
-  serviceArea: "Calgary, Airdrie, Cochrane, Okotoks, Chestermere & area",
+  serviceArea: "Calgary and area, with clients across Canada and beyond",
   social: {
     facebook: "https://facebook.com/axionassist",
     instagram: "https://instagram.com/axionassist",

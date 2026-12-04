@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { ArrowRight, Bot, Box, CalendarCheck, Check, ChevronDown, Code2, FileText, Server, Sparkles } from "lucide-react";
-import { AI_AGENTS, LAUNCH_OFFER, WEB_EXTRAS, WEB_TIERS } from "@/data/marketing";
+import { AI_AGENTS, LAUNCH_OFFER, WEB_EXTRAS, WEB_TIERS, getService } from "@/data/marketing";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 import { useMarketing } from "@/components/site/MarketingShell";
+import { CurrencyCode, Money, MoneyRange } from "@/components/site/Currency";
 
 /* ── 3D tilt card ─────────────────────────────────────────────────────────
    Tilts a few degrees toward the pointer with a turquoise glow that follows it.
@@ -78,8 +79,8 @@ export function WebTierGrid() {
               </div>
               <h3 className="mt-5 font-heading text-2xl font-semibold leading-tight">{t.name}</h3>
               <div className="mt-5 flex flex-wrap items-baseline gap-x-2">
-                <span className="bidi-isolate font-heading text-3xl sm:text-[2.1rem] font-semibold tabular-nums text-[#0B1215] dark:text-white">{t.price}</span>
-                <span className="text-sm text-slate-500 dark:text-zinc-400">CAD</span>
+                <MoneyRange min={t.min} max={t.max} className="font-heading text-3xl sm:text-[2.1rem] font-semibold tabular-nums text-[#0B1215] dark:text-white" />
+                <CurrencyCode className="text-sm text-slate-500 dark:text-zinc-400" />
               </div>
               <p className="mt-4 text-sm text-slate-600 dark:text-zinc-400">
                 <span className="font-semibold text-[#0B1215] dark:text-zinc-200">Best for:</span> {t.bestFor}
@@ -128,8 +129,11 @@ export function WebExtrasBanner() {
                 <p className="mt-0.5 text-sm text-slate-600 dark:text-zinc-400">{x.body}</p>
                 <p className="mt-2 text-sm">
                   {x.unit === "starting at" && <span className="text-slate-500 dark:text-zinc-400">Starting at </span>}
-                  <b className="bidi-isolate font-heading text-xl tabular-nums">{x.price}</b>
-                  <span className="text-slate-500 dark:text-zinc-400"> CAD{x.unit === "/month" ? "/month" : ""}</span>
+                  <b className="font-heading text-xl tabular-nums">
+                    {x.max ? <MoneyRange min={x.min} max={x.max} /> : <span className="bidi-isolate">+<Money cad={x.min} /></span>}
+                  </b>{" "}
+                  <CurrencyCode className="text-slate-500 dark:text-zinc-400" />
+                  {x.unit === "/month" && <span className="text-slate-500 dark:text-zinc-400">/month</span>}
                 </p>
               </div>
             </div>
@@ -188,9 +192,9 @@ export function AiAgentCards() {
               <div className="mt-6 pt-5 border-t border-[#D5E1E3] dark:border-[#22222C]">
                 <div className="flex flex-wrap items-baseline gap-x-1.5">
                   <span className="text-sm text-slate-500 dark:text-zinc-400">Setup from</span>
-                  <span className="font-heading text-2xl font-semibold tabular-nums">{a.priceFrom}</span>
-                  <span className="text-sm text-slate-500 dark:text-zinc-400">CAD</span>
-                  <span className="font-semibold tabular-nums">+ {a.monthly}/mo</span>
+                  <Money cad={a.fromCad ?? 0} className="font-heading text-2xl font-semibold tabular-nums" />
+                  <CurrencyCode className="text-sm text-slate-500 dark:text-zinc-400" />
+                  <span className="font-semibold tabular-nums">+ <Money cad={a.monthlyCad ?? 0} />/mo</span>
                 </div>
                 <div className="mt-4 flex items-center gap-3">
                   <button
@@ -313,5 +317,23 @@ export function PricingTabs() {
         )}
       </div>
     </div>
+  );
+}
+
+/* ── Price pill on a service page, in the visitor's currency ──────────── */
+export function ServicePriceTag({ slug }: { slug: string }) {
+  const s = getService(slug);
+  if (!s) return null;
+  if (s.slug === "websites")
+    return (
+      <>
+        From <b className="mx-1"><Money cad={750} /></b> <CurrencyCode />&nbsp;one-time · optional care plan&nbsp;<MoneyRange min={50} max={100} />/mo
+      </>
+    );
+  if (!s.fromCad) return <>From <b className="mx-1">{s.priceFrom}</b> {s.priceNote}</>;
+  return (
+    <>
+      From <b className="mx-1"><Money cad={s.fromCad} /></b> <CurrencyCode />&nbsp;setup + <Money cad={s.monthlyCad ?? 0} />/mo
+    </>
   );
 }

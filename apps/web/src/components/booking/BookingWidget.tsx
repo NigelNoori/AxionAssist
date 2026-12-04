@@ -62,7 +62,7 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
       <section className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] p-5 sm:p-6">
         <h2 className="font-semibold">2. Pick a time</h2>
         {!day ? (
-          <p className="mt-3 text-sm text-slate-500 dark:text-zinc-400">Choose a highlighted day on the calendar. Times are Calgary time (MT).</p>
+          <p className="mt-3 text-sm text-slate-500 dark:text-zinc-400">Choose a highlighted day on the calendar. Times are Calgary time (MT) — outside Alberta? We’ll confirm the time in your time zone.</p>
         ) : (
           <>
             <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{prettyDay(day)} · 15-minute video or phone call</p>

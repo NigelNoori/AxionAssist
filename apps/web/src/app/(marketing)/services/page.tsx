@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PROCESS } from "@/data/marketing";
+import { CurrencySwitch } from "@/components/site/Currency";
 import { PageHero, Section } from "@/components/site/PageParts";
 import { AiAgentCards, LaunchOfferBanner, WebExtrasBanner, WebTierGrid } from "@/components/marketing/PricingSections";
 
@@ -72,6 +73,9 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
+      </Section>
+      <Section className="!pt-0">
+        <CurrencySwitch />
       </Section>
     </>
   );

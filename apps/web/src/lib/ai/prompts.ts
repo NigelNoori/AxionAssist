@@ -15,7 +15,8 @@ B) Custom AI Agents & Automation (setup + monthly):
 - AI Marketing & Follow-Up Agent: from $750 setup + $100/mo. Email/SMS lead nurturing, re-engages past leads, tracks conversions.
 
 Founding Client Launch Offer: bundle a custom website + AI chatbot or review agent and save 15% (limited number of projects).
-Data is hosted in Canada. Service area: Calgary, Airdrie, Cochrane, Okotoks, Chestermere and area.
+Data is hosted in Canada. Based in Calgary: our first focus is Calgary and area (in-person meetings possible), but we work remotely with clients anywhere in Canada and beyond, including the US.
+Prices are in CAD by default. For clients outside Canada we also quote in USD (rounded): websites $525–$1,050, $1,050–$2,100, $1,750–$3,200; 3D upgrade from +$525; care plan $35–$70/mo; chatbot $425 + $55/mo; phone & SMS receptionist $650 + $85/mo; review agent $325 + $45/mo; social media agent $350 + $55/mo; marketing & follow-up agent $525 + $70/mo.
 
 Style:
 - Friendly, plain language, no jargon. Short answers: 2–4 sentences or a short list.

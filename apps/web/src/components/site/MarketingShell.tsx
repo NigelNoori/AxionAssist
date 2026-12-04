@@ -6,6 +6,7 @@ import { ProjectQuoteModal } from "@/components/marketing/InteractiveModals";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CookieConsent } from "./CookieConsent";
+import { CurrencyProvider } from "./Currency";
 
 type MarketingActions = {
   openQuote: (service?: string) => void;
@@ -34,6 +35,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
 
   return (
     <MarketingContext.Provider value={{ openQuote, openAi }}>
+      <CurrencyProvider>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#00E5D1] focus:text-[#070709]"
@@ -55,6 +57,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
       />
       <CookieConsent />
       <ProjectQuoteModal isOpen={quoteOpen} initialService={quoteService} onClose={() => setQuoteOpen(false)} />
+          </CurrencyProvider>
     </MarketingContext.Provider>
   );
 }

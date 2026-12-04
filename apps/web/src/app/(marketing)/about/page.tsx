@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Axion Assist is a Calgary studio helping small businesses with websites and AI assistants.",
+  description: "Axion Assist is a Calgary-based studio helping small businesses in Calgary, across Canada and beyond with websites and AI agents.",
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title={<>Big-company tools, <span className="text-axion-gradient">small-business prices</span></>}
-        intro="Axion Assist helps Calgary small businesses look great online and never miss a customer — with modern websites and friendly AI assistants that answer, book and follow up for you."
+        intro="Axion Assist is based in Calgary and helps small businesses here, across Canada and beyond look great online and never miss a customer — with modern websites and friendly AI assistants that answer, book and follow up for you."
       />
       <Section>
         <div className="grid lg:grid-cols-2 gap-12 items-center">

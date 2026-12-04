@@ -28,6 +28,7 @@ import { PlatformPreview } from "@/components/marketing/PlatformPreview";
 import { LogoMarquee } from "@/components/marketing/LogoMarquee";
 import { Faq } from "@/components/site/PageParts";
 import { useMarketing } from "@/components/site/MarketingShell";
+import { CurrencyCode, Money, MoneyRange } from "@/components/site/Currency";
 import { INDUSTRIES, LISTED_SERVICES, PRICING_FAQS, PROCESS, WEB_TIERS, WHY_US } from "@/data/marketing";
 
 const SERVICE_ICON = { globe: Globe, message: MessageSquare, phone: PhoneCall, star: Star, share: Share2, mail: Mail, megaphone: Megaphone } as const;
@@ -112,7 +113,7 @@ export function HomeSections() {
                     <h3 className="mt-5 font-heading text-xl font-semibold">{s.name}</h3>
                     <p className="mt-2 text-[15px] text-slate-600 dark:text-zinc-400 flex-1">{s.short}</p>
                     <div className="mt-5 pt-4 border-t border-[#D5E1E3] dark:border-[#22222C] flex items-center justify-between text-sm">
-                      <span className="text-slate-500 dark:text-zinc-400">From <b className="text-[#0B1215] dark:text-white">{s.priceFrom}</b>{s.monthly && <> + {s.monthly}/mo</>}</span>
+                      <span className="text-slate-500 dark:text-zinc-400">From <b className="text-[#0B1215] dark:text-white"><Money cad={s.fromCad ?? 0} /></b>{s.monthlyCad && <> + <Money cad={s.monthlyCad} />/mo</>}</span>
                       <span className="inline-flex items-center gap-1 font-medium text-[#008A7E] dark:text-[#00E5D1]">Learn more <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></span>
                     </div>
                   </Link>
@@ -195,7 +196,7 @@ export function HomeSections() {
       <section className="py-20 sm:py-24 px-6 lg:px-10 border-t border-[#D5E1E3] dark:border-[#22222C]/70">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <SectionTitle eyebrow="Pricing · launch-stage rates" title="Web engineering packages" intro="Custom websites with motion, parallax and 3D. All prices in CAD." />
+            <SectionTitle eyebrow="Pricing · launch-stage rates" title="Web engineering packages" intro="Custom websites with motion, parallax and 3D. Prices in CAD (USD on the pricing page)." />
             <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1] whitespace-nowrap">
               Full pricing & AI agents <ArrowRight className="w-4 h-4" />
             </Link>
@@ -206,7 +207,7 @@ export function HomeSections() {
                 {p.featured && <span className="absolute -top-3 start-7 px-3 py-1 rounded-full bg-[#00E5D1] text-[#070709] font-mono text-[10.5px] font-semibold uppercase tracking-wide">Most popular</span>}
                 <h3 className="font-heading text-xl font-semibold">{p.name}</h3>
                 <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{p.bestFor}</p>
-                <div className="mt-5 font-heading text-3xl font-semibold tabular-nums"><span className="bidi-isolate">{p.price}</span><span className="text-sm font-normal text-slate-500"> CAD</span></div>
+                <div className="mt-5 font-heading text-3xl font-semibold tabular-nums"><MoneyRange min={p.min} max={p.max} /> <CurrencyCode className="text-sm font-normal text-slate-500" /></div>
                 <ul className="mt-5 space-y-2 flex-1">
                   {p.includes.slice(0, 4).map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 mt-0.5 shrink-0 text-[#008A7E] dark:text-[#00E5D1]" />{f}</li>
@@ -219,7 +220,7 @@ export function HomeSections() {
             ))}
           </div>
           <Link href="/pricing#ai-agents" className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#008A7E]/30 dark:border-[#00E5D1]/30 bg-[#00E5D1]/[0.06] px-6 py-5 hover:border-[#00E5D1] transition-colors">
-            <span><b className="font-heading text-lg">AI agents that work 24/7</b> <span className="text-sm text-slate-600 dark:text-zinc-400">— chatbot, phone & SMS receptionist, reviews, social media and follow-up. Setup from $450 CAD.</span></span>
+            <span><b className="font-heading text-lg">AI agents that work 24/7</b> <span className="text-sm text-slate-600 dark:text-zinc-400">— chatbot, phone & SMS receptionist, reviews, social media and follow-up. Setup from <Money cad={450} /> <CurrencyCode />.</span></span>
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1] whitespace-nowrap">See AI agent pricing <ArrowRight className="w-4 h-4" /></span>
           </Link>
         </div>
@@ -231,7 +232,7 @@ export function HomeSections() {
           <div className="lg:col-span-5">
             <SectionTitle eyebrow="Why Axion Assist" title="A local partner, not a faceless agency" />
             <div className="mt-6 space-y-2 text-sm text-slate-600 dark:text-zinc-400">
-              <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Calgary, Airdrie, Cochrane, Okotoks, Chestermere & area</p>
+              <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Based in Calgary · clients across Canada & beyond</p>
               <p className="flex items-center gap-2"><Clock className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Reply within one business day</p>
             </div>
           </div>
