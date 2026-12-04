@@ -161,7 +161,7 @@ Both admins sign in the same way and have the same access to everything, with a 
 
 | Ni Admin overview | Builds board |
 |---|---|
-| <img src="docs/screenshots/31-admin-master.jpg" alt="Ni Admin overview" /> | <img src="docs/screenshots/34-builds.jpg" alt="Builds board" /> |
+| <img src="docs/screenshots/31-admin-overview.jpg" alt="Ni Admin overview" /> | <img src="docs/screenshots/34-builds.jpg" alt="Builds board" /> |
 
 | Client requests | Billing & revenue |
 |---|---|
@@ -467,7 +467,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 | **Nov 27, 2026** | First landing page created in Google AI Studio: Vite + React + Express, with a Three.js emblem and a Gemini-powered chat (commit `36b92b1`). |
 | **Nov 29, 2026** | Planning: tech stack, page list, fonts (Space Grotesk + Inter + JetBrains Mono), own VPS in Canada with Postgres + pgvector. |
 | **Nov 30, 2026** | Full rebuild on Next.js 16 + Turborepo (branch `feat/nextjs-platform`):<br/>• name fixed from "Axoin" to "Axion", logo recreated in SVG<br/>• new 3D scroll-story hero<br/>• ~30 marketing pages<br/>• auth, dashboard and admin<br/>• AI chat, agents service, Stripe, VPS infrastructure and docs |
-| **Dec 2, 2026** | Refocus on **Calgary small businesses**:<br/>• real logo artwork (PNG light/dark) and 3D curves traced from it<br/>• new copy, services, packages and blog<br/>• removed case studies, docs, careers, changelog, integrations, signup, credits<br/>• new client dashboard (inbox, leads, reviews, assistants, website progress, business info, requests)<br/>• admin panel with password login and two roles (master admin, agents admin) |
+| **Dec 2, 2026** | Refocus on **Calgary small businesses**:<br/>• real logo artwork (PNG light/dark) and 3D curves traced from it<br/>• new copy, services, packages and blog<br/>• removed case studies, docs, careers, changelog, integrations, signup, credits<br/>• new client dashboard (inbox, leads, reviews, assistants, website progress, business info, requests)<br/>• admin panel with password login for two admins (Nigel, Omid) |
 
 ---
 
