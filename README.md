@@ -102,20 +102,20 @@ Industries strip → the problems small businesses have and how we fix them → 
 
 ---
 
-### 5. English, French & Farsi
+### 5. English & French
 
-Every page — website, client dashboard and admin panel — is available in **English**, **French (Canadian)** and **Farsi**. A language button (🌐 EN / FR / فا) sits next to the light/dark toggle. The page address stays the same; the choice is remembered in a cookie (`axion_lang`). Farsi switches the whole layout to **right-to-left** and uses the **Vazirmatn** font.
+Every page — website, client dashboard and admin panel — is available in **English** and **French (Canadian)**. A language button (🌐 EN / FR) sits next to the light/dark toggle. The page address stays the same; the choice is remembered in a cookie (`axion_lang`).
 
-| French | Farsi (right-to-left) | Farsi client dashboard |
-|---|---|---|
-| <img src="docs/screenshots/40-french.jpg" alt="French home page" /> | <img src="docs/screenshots/41-farsi.jpg" alt="Farsi home page" /> | <img src="docs/screenshots/42-farsi-dashboard.jpg" alt="Farsi client dashboard" /> |
+| French website | French client dashboard |
+|---|---|
+| <img src="docs/screenshots/40-french.jpg" alt="French services page" /> | <img src="docs/screenshots/41-french-dashboard.jpg" alt="French client dashboard" /> |
 
 - The website chat assistant replies in the visitor's language.
 - The Privacy Policy, Terms and Cookie Policy are translated, with a note that **the English version is the official one**.
-- Dates, times and counts ("3 h ago", "Dec 8 · 2:00 pm") are converted automatically; Farsi uses Persian digits for them.
+- Dates, times and counts ("3 h ago", "Dec 8 · 2:00 pm") are converted automatically.
 - Names, emails, phone numbers and what customers type are never translated.
 
-**How it works:** the English text in the code is the source. `src/components/i18n/Translator.tsx` swaps it for the matching entry in `src/i18n/fr.json` / `src/i18n/fa.json` after the page loads (the page stays hidden for that moment, so visitors never see English flash). **When you add or change English text, add the same text with its translation to both files** — anything missing simply shows in English. Wrap anything that must never be translated in `translate="no"`. Search engines see the English version.
+**How it works:** the English text in the code is the source. `src/components/i18n/Translator.tsx` swaps it for the matching entry in `src/i18n/fr.json` after the page loads (the page stays hidden for that moment, so visitors never see English flash). **When you add or change English text, add the same text with its French translation to that file** — anything missing simply shows in English. Wrap anything that must never be translated in `translate="no"`. Search engines see the English version.
 
 ## Client dashboard
 
@@ -488,6 +488,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 | **Nov 30, 2026** | Full rebuild on Next.js 16 + Turborepo (branch `feat/nextjs-platform`):<br/>• name fixed from "Axoin" to "Axion", logo recreated in SVG<br/>• new 3D scroll-story hero<br/>• ~30 marketing pages<br/>• auth, dashboard and admin<br/>• AI chat, agents service, Stripe, VPS infrastructure and docs |
 | **Dec 2, 2026** | Refocus on **Calgary small businesses**:<br/>• real logo artwork (PNG light/dark) and 3D curves traced from it<br/>• new copy, services, packages and blog<br/>• removed case studies, docs, careers, changelog, integrations, signup, credits<br/>• new client dashboard (inbox, leads, reviews, assistants, website progress, business info, requests)<br/>• admin panel with password login for two admins (Nigel, Omid) |
 | **Dec 4, 2026** | Rebrand from Axion Assist to **Oculon Studio** (oculonstudio.com):<br/>• new Oculon logo (iris, eye lens and orbits) as SVG, favicon, app icon and social image<br/>• tagline "Vision in Motion. Intelligence at Work."<br/>• 3D hero rebuilt around the new mark<br/>• all text, emails, legal pages and French/Farsi translations updated |
+| **Dec 4, 2026** | Farsi removed: the site, dashboard and admin are now in English and French only (Farsi dictionary, right-to-left styles and the Vazirmatn font taken out) |
 
 ---
 
@@ -495,7 +496,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 
 - [ ] Replace client-dashboard and admin sample data with database queries (inbox, bookings, reviews, builds, requests)
 - [ ] Phone & SMS provider (e.g. Twilio) for the AI receptionist and missed-call text back
-- [ ] Professional review of the French and Farsi translations (especially the legal pages)
+- [ ] Professional review of the French translations (especially the legal pages)
 - [ ] Meta (Facebook & Instagram) app + Graph API access for the AI social media assistant
 - [ ] Google Business Profile API for review sync and posting replies
 - [ ] Google Calendar booking integration

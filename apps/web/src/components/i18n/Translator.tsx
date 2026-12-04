@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { currentLang } from "@/lib/i18n/config";
 
 /**
- * Translates the page into French or Farsi in the browser.
+ * Translates the page into French in the browser.
  *
  * The English text the app renders is the dictionary key. After React has hydrated, every
  * text node and user-facing attribute is swapped for its translation, and a MutationObserver
@@ -25,7 +25,7 @@ type Dict = {
     pm: string;
     time24: boolean;
     dayFirst: boolean;
-    /** Optional native digits 0–9 for dates/times built at runtime (Farsi). */
+    /** Optional native digits 0–9 for dates/times built at runtime (for languages that need them). */
     digits?: string;
   };
 };
@@ -130,30 +130,20 @@ export function Translator() {
     let observer: MutationObserver | null = null;
     let cancelled = false;
 
-    (lang === "fr" ? import("@/i18n/fr.json") : import("@/i18n/fa.json"))
+    import("@/i18n/fr.json")
       .then((mod) => {
         if (cancelled) return;
         const t = makeTranslate((mod.default ?? mod) as unknown as Dict);
         const written = new WeakMap<Node, string>();
         const skipped = (el: Element | null) => !!el?.closest(SKIP);
 
-        // Farsi: Latin-only text (a phone number, a name) inside an inline element keeps left-to-right
-        // order, so "(403) 555-0100" doesn't come out as "555-0100 (403)".
-        const isolate = (n: Text) => {
-          if (lang !== "fa") return;
-          const p = n.parentElement;
-          if (!p || p.childNodes.length !== 1 || /[\u0600-\u06FF]/.test(n.nodeValue ?? "")) return;
-          if (!/[0-9A-Za-z]/.test(n.nodeValue ?? "")) return;
-          const display = getComputedStyle(p).display;
-          if (display.startsWith("inline") || p.classList.contains("truncate")) p.classList.add("bidi-isolate");
-        };
         const textNode = (n: Text) => {
           if (written.get(n) === n.nodeValue || skipped(n.parentElement)) return;
           const v = t(n.nodeValue ?? "");
           if (v !== null) {
             n.nodeValue = v;
             written.set(n, v);
-          } else isolate(n);
+          }
         };
         const attrs = (el: Element) => {
           if (el.closest("[translate='no'],.notranslate")) return;

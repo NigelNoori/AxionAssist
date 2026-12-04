@@ -130,7 +130,7 @@ export function WebExtrasBanner() {
                 <p className="mt-2 text-sm">
                   {x.unit === "starting at" && <span className="text-slate-600 dark:text-zinc-400">Starting at </span>}
                   <b className="font-heading text-xl tabular-nums">
-                    {x.max ? <MoneyRange min={x.min} max={x.max} /> : <span className="bidi-isolate">+<Money cad={x.min} /></span>}
+                    {x.max ? <MoneyRange min={x.min} max={x.max} /> : <span>+<Money cad={x.min} /></span>}
                   </b>{" "}
                   <CurrencyCode className="text-slate-600 dark:text-zinc-400" />
                   {x.unit === "/month" && <span className="text-slate-600 dark:text-zinc-400">/month</span>}

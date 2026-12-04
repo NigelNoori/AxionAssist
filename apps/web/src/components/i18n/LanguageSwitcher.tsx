@@ -32,8 +32,8 @@ export function LanguageSwitcher({ className = "", compact = false }: { classNam
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${cur.short} — Language / Langue / زبان`}
-        title="Language / Langue / زبان"
+        aria-label={`${cur.short} — Language / Langue`}
+        title="Language / Langue"
         className={`${compact ? "h-9 rounded-lg px-2" : "h-10 rounded-full px-3"} inline-flex items-center gap-1.5 border border-[#D5E1E3] dark:border-[#22222C] bg-white/85 dark:bg-[#111116]/85 text-[#0B1215] dark:text-zinc-200 hover:border-[#008A7E] dark:hover:border-[#00E5D1] hover:text-[#007A70] dark:hover:text-[#00E5D1] text-xs font-semibold cursor-pointer transition-colors`}
       >
         <Languages className="w-4 h-4" />
@@ -54,7 +54,7 @@ export function LanguageSwitcher({ className = "", compact = false }: { classNam
                 dir={l.dir}
                 lang={l.htmlLang}
                 onClick={() => (l.code === lang ? setOpen(false) : setLang(l.code))}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm cursor-pointer ${l.code === lang ? "bg-[#00E5D1]/12 text-[#007A70] dark:text-[#5CFFF0] font-medium" : "hover:bg-slate-100 dark:hover:bg-[#16161D]"} ${l.code === "fa" ? "font-farsi" : ""}`}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm cursor-pointer ${l.code === lang ? "bg-[#00E5D1]/12 text-[#007A70] dark:text-[#5CFFF0] font-medium" : "hover:bg-slate-100 dark:hover:bg-[#16161D]"}`}
               >
                 {l.label}
                 {l.code === lang && <Check className="w-4 h-4" />}

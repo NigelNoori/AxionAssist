@@ -74,7 +74,7 @@ export function Money({ cad, className }: { cad: number; className?: string }) {
 export function MoneyRange({ min, max, className }: { min: number; max: number; className?: string }) {
   const { currency } = useCurrency();
   return (
-    <span className={`bidi-isolate ${className ?? ""}`}>
+    <span className={className}>
       {formatMoney(min, currency)} – {formatMoney(max, currency)}
     </span>
   );

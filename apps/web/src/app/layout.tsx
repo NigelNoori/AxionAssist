@@ -20,14 +20,6 @@ const spaceGrotesk = localFont({
   weight: "300 700",
   display: "swap",
 });
-// Farsi (Arabic script) — only downloaded when Farsi text is on the page.
-const vazirmatn = localFont({
-  src: "../fonts/vazirmatn-arabic-wght-normal.woff2",
-  variable: "--font-vazirmatn",
-  weight: "100 900",
-  display: "swap",
-  preload: false,
-});
 const jetbrainsMono = localFont({
   src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-jetbrains-mono",
@@ -64,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-CA"
       suppressHydrationWarning
-      className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${vazirmatn.variable}`}
+      className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -9,13 +9,12 @@ const Body = z.object({
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(2000) }))
     .min(1)
     .max(40),
-  lang: z.enum(["en", "fr", "fa"]).optional(),
+  lang: z.enum(["en", "fr"]).optional(),
 });
 
 const LANG_NOTE = {
   en: "",
   fr: "\n\nThe visitor is using the French version of the site. Always reply in Canadian French, unless they write to you in another language.",
-  fa: "\n\nThe visitor is using the Farsi (Persian) version of the site. Always reply in Farsi, unless they write to you in another language.",
 } as const;
 
 /** Public website chatbot (marketing pages). Non-streaming for the drawer widget. */
