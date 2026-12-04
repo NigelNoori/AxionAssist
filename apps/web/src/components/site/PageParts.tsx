@@ -16,7 +16,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-architectural-grid border-b border-[#D5E1E3] dark:border-[#22222C]/70">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/3 w-[640px] h-[640px] amber-glow-radial" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 start-1/3 w-[640px] h-[640px] amber-glow-radial" />
       <div className={`relative max-w-[1320px] mx-auto px-6 lg:px-10 pt-16 pb-16 sm:pt-24 sm:pb-20 ${align === "center" ? "text-center" : ""}`}>
         <p className={`inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1] ${align === "center" ? "justify-center" : ""}`}>
           <span aria-hidden="true" className="w-6 h-[2px] bg-current" />
@@ -99,7 +99,7 @@ export function CtaBanner({
   return (
     <section className="px-6 lg:px-10 max-w-[1320px] mx-auto py-12">
       <div className="relative overflow-hidden rounded-3xl border border-[#008A7E]/40 dark:border-[#00E5D1]/40 bg-white/90 dark:bg-[#0C1416]/90 p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 w-[420px] h-[420px] amber-glow-radial" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 w-[420px] h-[420px] amber-glow-radial" />
         <div className="relative">
           <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-[#0B1215] dark:text-white">{title}</h2>
           <p className="mt-3 text-[15px] text-slate-600 dark:text-zinc-300 max-w-xl">{body}</p>

@@ -33,7 +33,7 @@ export function AssistantsView({ assistants }: { assistants: Assistant[] }) {
                 onClick={() => update(a.id, { enabled: !a.enabled })}
                 className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${a.enabled ? "bg-[#00E5D1]" : "bg-slate-300 dark:bg-[#2A2A38]"}`}
               >
-                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-[left] ${a.enabled ? "left-[22px]" : "left-0.5"}`} />
+                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-[inset-inline-start] ${a.enabled ? "start-[22px]" : "start-0.5"}`} />
               </button>
             </div>
             <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400">{a.detail}</p>

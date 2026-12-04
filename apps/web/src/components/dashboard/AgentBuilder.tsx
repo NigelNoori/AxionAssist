@@ -133,7 +133,7 @@ export function AgentBuilder({
             const Icon = KIND_META[p.kind].icon;
             return (
               <li key={p.label}>
-                <button onClick={() => addNode(p)} className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent hover:border-[#00E5D1]/50 hover:bg-[#00E5D1]/5 text-left text-sm cursor-pointer">
+                <button onClick={() => addNode(p)} className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent hover:border-[#00E5D1]/50 hover:bg-[#00E5D1]/5 text-start text-sm cursor-pointer">
                   <Icon className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" />
                   <span className="flex-1">{p.label}</span>
                   <Plus className="w-3.5 h-3.5 text-slate-400" />
@@ -146,10 +146,10 @@ export function AgentBuilder({
 
       {/* Canvas */}
       <div className="relative rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0A0A0E] overflow-hidden min-h-[420px]">
-        <div className="absolute z-10 top-3 left-3 right-3 flex items-center gap-2">
+        <div className="absolute z-10 top-3 start-3 end-3 flex items-center gap-2">
           <label className="sr-only" htmlFor="agent-name">Agent name</label>
           <input id="agent-name" value={name} onChange={(e) => setName(e.target.value)} className="flex-1 max-w-xs rounded-lg border border-[#D5E1E3] dark:border-[#22222C] bg-white/90 dark:bg-[#111116]/90 backdrop-blur px-3 py-1.5 text-sm font-semibold outline-none focus:border-[#00E5D1]" />
-          <div className="ml-auto flex gap-2">
+          <div className="ms-auto flex gap-2">
             <button onClick={testRun} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5E1E3] dark:border-[#22222C] bg-white/90 dark:bg-[#111116]/90 text-sm cursor-pointer"><Play className="w-3.5 h-3.5" /> Test run</button>
             <button
               onClick={() => {

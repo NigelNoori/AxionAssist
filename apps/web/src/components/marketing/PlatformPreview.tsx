@@ -55,10 +55,10 @@ export function PlatformPreview() {
               <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-              <span className="ml-4 font-mono text-[11px] text-slate-500 dark:text-zinc-500">axionassist.com/dashboard</span>
+              <span className="ms-4 font-mono text-[11px] text-slate-500 dark:text-zinc-500">axionassist.com/dashboard</span>
             </div>
             <div className="grid grid-cols-12 min-h-[420px]">
-              <aside className="hidden md:flex col-span-3 flex-col gap-1 p-4 border-r border-[#D5E1E3] dark:border-[#22222C] text-[13px]">
+              <aside className="hidden md:flex col-span-3 flex-col gap-1 p-4 border-e border-[#D5E1E3] dark:border-[#22222C] text-[13px]">
                 <div className="mb-3"><AxionMark size={18} /></div>
                 {["Overview", "Inbox", "Leads & Bookings", "Reviews", "AI Assistants", "Website", "Billing"].map((item, i) => (
                   <div
@@ -116,7 +116,7 @@ export function PlatformPreview() {
           {/* Floating parallax cards */}
           <motion.div
             style={reduce ? undefined : { y: cardA }}
-            className="hidden lg:flex absolute -left-2 top-24 w-64 rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#111116]/95 backdrop-blur-xl p-4 shadow-2xl items-start gap-3"
+            className="hidden lg:flex absolute -start-2 top-24 w-64 rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#111116]/95 backdrop-blur-xl p-4 shadow-2xl items-start gap-3"
           >
             <MessageSquare className="w-5 h-5 mt-0.5 text-[#008A7E] dark:text-[#00E5D1] shrink-0" />
             <div className="text-xs leading-relaxed text-slate-600 dark:text-zinc-300">
@@ -126,7 +126,7 @@ export function PlatformPreview() {
           </motion.div>
           <motion.div
             style={reduce ? undefined : { y: cardB }}
-            className="hidden lg:flex absolute -right-2 top-40 w-60 rounded-2xl border border-[#00E5D1]/40 bg-white/95 dark:bg-[#0C1617]/95 backdrop-blur-xl p-4 shadow-2xl items-center gap-3"
+            className="hidden lg:flex absolute -end-2 top-40 w-60 rounded-2xl border border-[#00E5D1]/40 bg-white/95 dark:bg-[#0C1617]/95 backdrop-blur-xl p-4 shadow-2xl items-center gap-3"
           >
             <TrendingUp className="w-5 h-5 text-[#008A7E] dark:text-[#00E5D1]" />
             <div>
@@ -136,7 +136,7 @@ export function PlatformPreview() {
           </motion.div>
           <motion.div
             style={reduce ? undefined : { y: cardC }}
-            className="hidden lg:flex absolute right-24 -bottom-6 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#111116]/95 px-4 py-2.5 shadow-xl items-center gap-2 text-xs"
+            className="hidden lg:flex absolute end-24 -bottom-6 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#111116]/95 px-4 py-2.5 shadow-xl items-center gap-2 text-xs"
           >
             <CheckCircle2 className="w-4 h-4 text-[#00B8A8]" /> Appointment booked · Tue 8:00 am
             <Sparkles className="w-3.5 h-3.5 text-[#00E5D1]" />

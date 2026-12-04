@@ -62,7 +62,7 @@ export function ContentGenerator() {
       <div className="rounded-xl border border-[#D5E1E3] dark:border-[#22222C] p-4 min-h-[240px] relative">
         {out ? (
           <>
-            <button onClick={() => navigator.clipboard.writeText(out)} aria-label="Copy" className="absolute top-3 right-3 text-slate-500 hover:text-[#00E5D1] cursor-pointer"><Copy className="w-4 h-4" /></button>
+            <button onClick={() => navigator.clipboard.writeText(out)} aria-label="Copy" className="absolute top-3 end-3 text-slate-500 hover:text-[#00E5D1] cursor-pointer"><Copy className="w-4 h-4" /></button>
             <Markdown>{out}</Markdown>
           </>
         ) : (

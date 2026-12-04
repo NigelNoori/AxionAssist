@@ -16,7 +16,7 @@ export default function BillingPage() {
               <div className="font-heading text-2xl font-semibold">{PLAN.name}</div>
               <div className="text-sm text-slate-500 dark:text-zinc-400">Next invoice {PLAN.nextInvoice}</div>
             </div>
-            <div className="text-right"><span className="font-heading text-3xl font-semibold">{PLAN.monthly}</span><span className="text-sm text-slate-500">/mo</span></div>
+            <div className="text-end"><span className="font-heading text-3xl font-semibold">{PLAN.monthly}</span><span className="text-sm text-slate-500">/mo</span></div>
           </div>
           <ul className="mt-5 grid sm:grid-cols-2 gap-2 text-sm">
             {PLAN.includes.map((i) => <li key={i} className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#008A7E] dark:text-[#00E5D1]" /> {i}</li>)}

@@ -1,5 +1,7 @@
 "use client";
 
+import { currentLang } from "@/lib/i18n/config";
+
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp, X, Sparkles, Calendar, AlertCircle } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -67,6 +69,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
+          lang: currentLang(),
         }),
       });
       const data = await res.json();
@@ -112,7 +115,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
     <>
       {/* Floating Bottom-Right Interactive AI Chat Bubble */}
       {!isOpen && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3">
+        <div className="fixed bottom-5 end-5 z-50 flex items-center gap-3">
           <button
             type="button"
             onClick={onOpen}
@@ -138,7 +141,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
         <div
           role="dialog"
           aria-label="Axion AI Live Concierge"
-          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[min(620px,82vh)] rounded-2xl border border-[#008A7E]/45 dark:border-[#00E5D1]/45 bg-white/95 dark:bg-[#0C0C11]/95 backdrop-blur-2xl shadow-[0_24px_70px_rgba(11,18,21,0.22)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
+          className="fixed bottom-4 end-4 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[min(620px,82vh)] rounded-2xl border border-[#008A7E]/45 dark:border-[#00E5D1]/45 bg-white/95 dark:bg-[#0C0C11]/95 backdrop-blur-2xl shadow-[0_24px_70px_rgba(11,18,21,0.22)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
         >
           {/* Drawer Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-[#D5E1E3] dark:border-[#22222C] bg-[#F5F8F8] dark:bg-[#111116]">
@@ -173,8 +176,8 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
                 <div
                   className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                     msg.role === "user"
-                      ? "bg-[#00E5D1] text-[#070709] font-medium rounded-br-sm"
-                      : "bg-[#F0F5F6] dark:bg-[#16161F] text-[#0B1215] dark:text-zinc-200 border border-[#D5E1E3] dark:border-[#22222C] rounded-bl-sm"
+                      ? "bg-[#00E5D1] text-[#070709] font-medium rounded-ee-sm"
+                      : "bg-[#F0F5F6] dark:bg-[#16161F] text-[#0B1215] dark:text-zinc-200 border border-[#D5E1E3] dark:border-[#22222C] rounded-es-sm"
                   }`}
                 >
                   {msg.content}
@@ -184,7 +187,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-sm bg-[#F0F5F6] dark:bg-[#16161F] border border-[#D5E1E3] dark:border-[#22222C] px-4 py-3 font-mono text-xs text-slate-600 dark:text-zinc-400">
+                <div className="rounded-2xl rounded-es-sm bg-[#F0F5F6] dark:bg-[#16161F] border border-[#D5E1E3] dark:border-[#22222C] px-4 py-3 font-mono text-xs text-slate-600 dark:text-zinc-400">
                   Synthesizing scope &amp; architecture...
                 </div>
               </div>

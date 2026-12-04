@@ -89,7 +89,7 @@ function Chapter({ chapter, progress, align }: { chapter: (typeof CHAPTERS)[numb
         align === "left" ? "justify-start" : "justify-end"
       }`}
     >
-      <div className="max-w-[1320px] w-full mx-auto flex" style={{ justifyContent: align === "left" ? "flex-start" : "flex-end" }}>
+      <div className="ltr-row max-w-[1320px] w-full mx-auto flex" style={{ justifyContent: align === "left" ? "flex-start" : "flex-end" }}>
         <div className="w-full md:max-w-md rounded-3xl border border-[#D5E1E3]/80 dark:border-[#22222C] bg-white/70 dark:bg-[#0B0B10]/60 backdrop-blur-xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(11,18,21,0.08)] dark:shadow-[0_0_60px_rgba(0,229,209,0.06)]">
           <div className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1]">
             <span className="w-9 h-9 rounded-xl border border-[#008A7E]/30 dark:border-[#00E5D1]/30 bg-[#00E5D1]/10 flex items-center justify-center">
@@ -139,7 +139,7 @@ function DepthWord({ word, progress, range, from, to }: { word: string; progress
     <motion.div
       aria-hidden="true"
       style={{ x, opacity, WebkitTextStroke: "1px currentColor" }}
-      className="absolute top-1/2 -translate-y-1/2 left-0 whitespace-nowrap font-heading font-bold uppercase leading-none text-[22vw] tracking-[-0.04em] text-transparent [color:rgba(0,138,126,0.16)] dark:[color:rgba(0,229,209,0.2)] select-none"
+      className="absolute top-1/2 -translate-y-1/2 start-0 whitespace-nowrap font-heading font-bold uppercase leading-none text-[22vw] tracking-[-0.04em] text-transparent [color:rgba(0,138,126,0.16)] dark:[color:rgba(0,229,209,0.2)] select-none"
     >
       <span className="text-transparent" style={{ WebkitTextStroke: "1.5px currentColor" }}>
         {word}
@@ -288,7 +288,7 @@ export function AxionHero() {
 
         {/* Layer 3 — intro copy (fastest) */}
         <motion.div style={{ opacity: introOpacity, y: introY, scale: introScale }} className="absolute inset-0 flex items-end pb-10 md:pb-0 md:items-center">
-          <div className="max-w-[1320px] w-full mx-auto px-6 lg:px-10">
+          <div className="ltr-row max-w-[1320px] w-full mx-auto px-6 lg:px-10">
             <div className="max-w-2xl lg:max-w-[46%]">
               <HeroIntro onQuote={() => openQuote()} onAi={() => openAi()} />
             </div>
@@ -320,7 +320,7 @@ export function AxionHero() {
         </motion.div>
 
         {/* Chapter rail (desktop) */}
-        <div aria-hidden="true" className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
+        <div aria-hidden="true" className="hidden lg:flex absolute end-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
           <span className="font-mono text-[10px] tracking-[0.22em] text-slate-400 dark:text-zinc-500 [writing-mode:vertical-rl]">
             BUILD · ANSWER · GROW
           </span>

@@ -90,7 +90,7 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
           type="button"
           onClick={resetAndClose}
           aria-label="Close project quote modal"
-          className="absolute top-5 right-5 w-10 h-10 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-[#F5F8F8] dark:bg-[#14141B] text-slate-500 dark:text-zinc-400 hover:text-[#0B1215] dark:hover:text-white flex items-center justify-center cursor-pointer"
+          className="absolute top-5 end-5 w-10 h-10 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-[#F5F8F8] dark:bg-[#14141B] text-slate-500 dark:text-zinc-400 hover:text-[#0B1215] dark:hover:text-white flex items-center justify-center cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -295,11 +295,11 @@ export const ShowcaseModal: React.FC<ShowcaseModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close case study"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:border-[#00E5D1] flex items-center justify-center cursor-pointer"
+            className="absolute top-4 end-4 w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:border-[#00E5D1] flex items-center justify-center cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="absolute bottom-5 left-6 right-6">
+          <div className="absolute bottom-5 start-6 end-6">
             <div className="font-mono text-xs text-[#00E5D1] uppercase tracking-wider">
               {project.client} · {project.category} · {project.timeline}
             </div>
@@ -384,7 +384,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose, on
           type="button"
           onClick={onClose}
           aria-label="Close article"
-          className="absolute top-5 right-5 w-10 h-10 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-[#F5F8F8] dark:bg-[#14141B] text-slate-500 dark:text-zinc-400 hover:text-[#0B1215] dark:hover:text-white flex items-center justify-center cursor-pointer"
+          className="absolute top-5 end-5 w-10 h-10 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-[#F5F8F8] dark:bg-[#14141B] text-slate-500 dark:text-zinc-400 hover:text-[#0B1215] dark:hover:text-white flex items-center justify-center cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>

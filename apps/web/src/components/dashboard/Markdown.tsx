@@ -29,7 +29,7 @@ function CodeBlock({ children, lang }: { children: string; lang?: string }) {
 
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="text-[15px] leading-relaxed [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_h1]:font-heading [&_h2]:font-heading [&_h3]:font-heading [&_h1]:text-xl [&_h2]:text-lg [&_h3]:font-semibold [&_h2]:font-semibold [&_h1]:font-semibold [&_a]:text-[#008A7E] dark:[&_a]:text-[#00E5D1] [&_a]:underline [&_table]:w-full [&_table]:text-sm [&_th]:text-left [&_th]:border-b [&_td]:border-b [&_th]:py-1.5 [&_td]:py-1.5 [&_th]:border-[#D5E1E3] dark:[&_th]:border-[#22222C] [&_td]:border-[#D5E1E3] dark:[&_td]:border-[#22222C] [&_blockquote]:border-l-2 [&_blockquote]:border-[#00E5D1] [&_blockquote]:pl-3">
+    <div className="text-[15px] leading-relaxed [&_p]:my-2 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_li]:my-1 [&_h1]:font-heading [&_h2]:font-heading [&_h3]:font-heading [&_h1]:text-xl [&_h2]:text-lg [&_h3]:font-semibold [&_h2]:font-semibold [&_h1]:font-semibold [&_a]:text-[#008A7E] dark:[&_a]:text-[#00E5D1] [&_a]:underline [&_table]:w-full [&_table]:text-sm [&_th]:text-start [&_th]:border-b [&_td]:border-b [&_th]:py-1.5 [&_td]:py-1.5 [&_th]:border-[#D5E1E3] dark:[&_th]:border-[#22222C] [&_td]:border-[#D5E1E3] dark:[&_td]:border-[#22222C] [&_blockquote]:border-s-2 [&_blockquote]:border-[#00E5D1] [&_blockquote]:ps-3">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

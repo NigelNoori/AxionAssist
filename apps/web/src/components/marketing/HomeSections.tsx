@@ -144,7 +144,7 @@ export function HomeSections() {
               <button
                 key={p}
                 onClick={() => openAi(p)}
-                className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] hover:border-[#00E5D1] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-4 text-start px-5 py-4 rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] hover:border-[#00E5D1] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-3 text-[15px]"><MessageSquare className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> “{p}”</span>
                 <ArrowRight className="w-4 h-4 text-slate-400" />

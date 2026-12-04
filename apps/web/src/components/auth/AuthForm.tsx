@@ -69,7 +69,7 @@ export function AuthForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string 
             <span className="text-sm font-medium">Password</span>
             <span className="relative block">
               <input name="password" type={show ? "text" : "password"} required autoComplete="current-password" className={`${input} pr-11`} />
-              <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-2 top-1/2 -translate-y-[calc(50%-3px)] w-8 h-8 flex items-center justify-center text-slate-400 cursor-pointer">
+              <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} className="absolute end-2 top-1/2 -translate-y-[calc(50%-3px)] w-8 h-8 flex items-center justify-center text-slate-400 cursor-pointer">
                 {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </span>

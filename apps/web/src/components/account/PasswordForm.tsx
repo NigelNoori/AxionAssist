@@ -5,7 +5,7 @@ import { Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
 import { PASSWORD_RULES } from "@/lib/auth/password-policy";
 
 type Result = { ok: true; demo?: boolean; message?: string } | { ok: false; error: string };
-const field = "mt-1 w-full rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-transparent px-3.5 py-2 pr-10 text-sm outline-none focus:border-[#00E5D1]";
+const field = "mt-1 w-full rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-transparent px-3.5 py-2 pe-10 text-sm outline-none focus:border-[#00E5D1]";
 
 /** Change-password form used by clients and admins. `hasPassword=false` = first password (no current one). */
 export function PasswordForm({ action, hasPassword = true, onDone, submitLabel }: { action: (i: { current: string; next: string; confirm: string }) => Promise<Result>; hasPassword?: boolean; onDone?: () => void; submitLabel?: string }) {
@@ -36,7 +36,7 @@ export function PasswordForm({ action, hasPassword = true, onDone, submitLabel }
       )}
       <label className="block text-sm relative">New password
         <input name="next" type={type} required minLength={12} autoComplete="new-password" className={field} aria-describedby="pw-rules" />
-        <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide passwords" : "Show passwords"} className="absolute right-2 bottom-1.5 w-7 h-7 flex items-center justify-center text-slate-400 cursor-pointer">
+        <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide passwords" : "Show passwords"} className="absolute end-2 bottom-1.5 w-7 h-7 flex items-center justify-center text-slate-400 cursor-pointer">
           {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
       </label>

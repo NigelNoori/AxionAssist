@@ -138,7 +138,7 @@ export function Table({ head, children }: { head: string[]; children: React.Reac
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs text-slate-500 dark:text-zinc-400 border-b border-[#D5E1E3] dark:border-[#22222C]">
+          <tr className="text-start text-xs text-slate-500 dark:text-zinc-400 border-b border-[#D5E1E3] dark:border-[#22222C]">
             {head.map((h) => (
               <th key={h} scope="col" className="px-5 py-3 font-medium whitespace-nowrap">{h}</th>
             ))}

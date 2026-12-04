@@ -100,6 +100,21 @@ Industries strip → the problems small businesses have and how we fix them → 
 
 ---
 
+### 5. English, French & Farsi
+
+Every page — website, client dashboard and admin panel — is available in **English**, **French (Canadian)** and **Farsi**. A language button (🌐 EN / FR / فا) sits next to the light/dark toggle. The page address stays the same; the choice is remembered in a cookie (`axion_lang`). Farsi switches the whole layout to **right-to-left** and uses the **Vazirmatn** font.
+
+| French | Farsi (right-to-left) | Farsi client dashboard |
+|---|---|---|
+| <img src="docs/screenshots/40-french.jpg" alt="French home page" /> | <img src="docs/screenshots/41-farsi.jpg" alt="Farsi home page" /> | <img src="docs/screenshots/42-farsi-dashboard.jpg" alt="Farsi client dashboard" /> |
+
+- The website chat assistant replies in the visitor's language.
+- The Privacy Policy, Terms and Cookie Policy are translated, with a note that **the English version is the official one**.
+- Dates, times and counts ("3 h ago", "Dec 8 · 2:00 pm") are converted automatically; Farsi uses Persian digits for them.
+- Names, emails, phone numbers and what customers type are never translated.
+
+**How it works:** the English text in the code is the source. `src/components/i18n/Translator.tsx` swaps it for the matching entry in `src/i18n/fr.json` / `src/i18n/fa.json` after the page loads (the page stays hidden for that moment, so visitors never see English flash). **When you add or change English text, add the same text with its translation to both files** — anything missing simply shows in English. Wrap anything that must never be translated in `translate="no"`. Search engines see the English version.
+
 ## Client dashboard
 
 Clients sign in at `/login` three ways: **Google**, an **email link**, or **username (or email) + password**. Accounts are created by the Axion team — there is no public signup.
@@ -475,6 +490,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 
 - [ ] Replace client-dashboard and admin sample data with database queries (inbox, bookings, reviews, builds, requests)
 - [ ] Phone & SMS provider (e.g. Twilio) for the AI receptionist and missed-call text back
+- [ ] Professional review of the French and Farsi translations (especially the legal pages)
 - [ ] Meta (Facebook & Instagram) app + Graph API access for the AI social media assistant
 - [ ] Google Business Profile API for review sync and posting replies
 - [ ] Google Calendar booking integration

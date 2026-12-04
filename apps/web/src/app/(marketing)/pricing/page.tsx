@@ -22,12 +22,12 @@ export default function PricingPage() {
         <div className="grid lg:grid-cols-3 gap-6">
           {PACKAGES.map((p) => (
             <div key={p.id} className={`relative rounded-3xl p-8 flex flex-col ${p.featured ? "border-2 border-[#00E5D1] bg-[#EBF7F6] dark:bg-[#0C1617] shadow-[0_20px_60px_rgba(0,229,209,0.15)]" : "border border-[#D5E1E3] dark:border-[#22222C] bg-white/85 dark:bg-[#111116]/75"}`}>
-              {p.featured && <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-[#00E5D1] text-[#070709] font-mono text-[10.5px] font-semibold uppercase tracking-wide">Most popular</span>}
+              {p.featured && <span className="absolute -top-3 start-8 px-3 py-1 rounded-full bg-[#00E5D1] text-[#070709] font-mono text-[10.5px] font-semibold uppercase tracking-wide">Most popular</span>}
               <h2 className="font-heading text-2xl font-semibold">{p.name}</h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{p.tagline}</p>
               <div className="mt-6">
                 <span className="font-heading text-4xl font-semibold tabular-nums">{p.setup}</span>
-                <span className="ml-1.5 text-sm text-slate-500 dark:text-zinc-400">one-time setup</span>
+                <span className="ms-1.5 text-sm text-slate-500 dark:text-zinc-400">one-time setup</span>
               </div>
               <div className="mt-1 text-lg font-semibold tabular-nums">+ {p.monthly}<span className="text-sm font-normal text-slate-500 dark:text-zinc-400"> / month</span></div>
               <ul className="mt-6 space-y-2.5 flex-1">

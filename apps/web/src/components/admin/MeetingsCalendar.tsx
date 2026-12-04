@@ -158,7 +158,7 @@ export function MeetingsCalendar({ initial, blocked: initialBlocked, today }: { 
             const Icon = TYPE_ICON[b.meetingType] ?? Video;
             return (
               <li key={b.id}>
-                <button onClick={() => { setDay(b.day); setMonth(monthOf(b.day)); }} className="w-full text-left px-5 py-3 flex items-center gap-3 text-sm hover:bg-slate-50 dark:hover:bg-[#111116] cursor-pointer">
+                <button onClick={() => { setDay(b.day); setMonth(monthOf(b.day)); }} className="w-full text-start px-5 py-3 flex items-center gap-3 text-sm hover:bg-slate-50 dark:hover:bg-[#111116] cursor-pointer">
                   <span className="w-9 h-9 rounded-lg bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] flex items-center justify-center"><Icon className="w-4 h-4" /></span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-medium truncate">{b.title} — {b.business || b.name}</span>
@@ -203,7 +203,7 @@ function BookingRow({ b, busy, onRsvp, faded }: { b: Booking; busy: boolean; onR
       </div>
       {b.status !== "cancelled" && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-mono uppercase tracking-wide text-slate-400 mr-1">RSVP</span>
+          <span className="text-[11px] font-mono uppercase tracking-wide text-slate-400 me-1">RSVP</span>
           {btn("accepted", "Accept", Check, b.status === "accepted")}
           {btn("tentative", "Maybe", CircleHelp, b.status === "tentative")}
           {btn("declined", "Decline", Ban, b.status === "declined")}

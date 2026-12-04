@@ -9,6 +9,7 @@ import { AxionLogo } from "@/components/brand/AxionLogo";
 import { MagneticButton } from "@/components/marketing/MagneticButton";
 import { MARKETING_NAV } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useMarketing } from "./MarketingShell";
 
 export function SiteHeader() {
@@ -42,7 +43,7 @@ export function SiteHeader() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute left-0 right-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#008A7E] via-[#00E5D1] to-[#5CFFF0]"
+        className="absolute start-0 end-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#008A7E] via-[#00E5D1] to-[#5CFFF0]"
       />
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-6">
         <Link href="/" aria-label="Axion Assist home" className="shrink-0 rounded-lg">
@@ -62,7 +63,7 @@ export function SiteHeader() {
               {link.label}
               <span
                 aria-hidden="true"
-                className={`absolute left-0 -bottom-0.5 h-[1.5px] w-full origin-left bg-[#008A7E] dark:bg-[#00E5D1] transition-transform duration-200 ${
+                className={`absolute start-0 -bottom-0.5 h-[1.5px] w-full origin-left bg-[#008A7E] dark:bg-[#00E5D1] transition-transform duration-200 ${
                   isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                 }`}
               />
@@ -71,6 +72,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
+          <LanguageSwitcher />
           <ThemeToggle />
           <Link
             href="/login"
@@ -78,9 +80,11 @@ export function SiteHeader() {
           >
             Client login
           </Link>
-          <MagneticButton variant="outline" size="sm" onClick={() => openQuote()} className="hidden sm:inline-flex">
-            Free Quote
-          </MagneticButton>
+          <div className="hidden sm:block">
+            <MagneticButton variant="outline" size="sm" onClick={() => openQuote()}>
+              Free Quote
+            </MagneticButton>
+          </div>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

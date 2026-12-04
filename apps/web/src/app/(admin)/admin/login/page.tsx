@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Shield } from "lucide-react";
 import { AxionLogo } from "@/components/brand/AxionLogo";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { getAdmin } from "@/lib/admin/session";
 
 export const metadata = { title: "Admin sign in" };
@@ -12,7 +13,8 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   const { reset } = await searchParams;
   if (await getAdmin()) redirect("/admin");
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 bg-[#F3F6F7] dark:bg-[#08080B]">
+    <main className="relative min-h-screen flex items-center justify-center px-4 bg-[#F3F6F7] dark:bg-[#08080B]">
+      <LanguageSwitcher className="absolute top-5 end-5" />
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center mb-8">
           <AxionLogo size="md" />

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import { SITE } from "@/lib/site";
+import { Translator } from "@/components/i18n/Translator";
+import { langInitScript } from "@/lib/i18n/config";
 import "./globals.css";
 
 // Self-hosted variable fonts (no runtime calls to Google — better for privacy & the VPS build).
@@ -17,6 +19,14 @@ const spaceGrotesk = localFont({
   variable: "--font-space-grotesk",
   weight: "300 700",
   display: "swap",
+});
+// Farsi (Arabic script) — only downloaded when Farsi text is on the page.
+const vazirmatn = localFont({
+  src: "../fonts/vazirmatn-arabic-wght-normal.woff2",
+  variable: "--font-vazirmatn",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
 });
 const jetbrainsMono = localFont({
   src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
@@ -54,13 +64,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-CA"
       suppressHydrationWarning
-      className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${vazirmatn.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: langInitScript }} />
       </head>
       <body className="font-sans bg-[#F5F8F8] dark:bg-[#070709] text-[#0B1215] dark:text-[#F4F4F6] antialiased selection:bg-[#00E5D1]/30 selection:text-[#070709] dark:selection:text-white transition-colors duration-200">
         <ThemeProvider>{children}</ThemeProvider>
+        <Translator />
       </body>
     </html>
   );

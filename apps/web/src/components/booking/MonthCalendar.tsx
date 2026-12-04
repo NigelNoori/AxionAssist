@@ -72,11 +72,11 @@ export function MonthCalendar({
               onClick={() => onSelect(d)}
               aria-selected={isSel}
               aria-label={`${d}: ${c.note ?? c.status}`}
-              className={`relative aspect-square sm:aspect-[1.1] rounded-xl border text-left p-1.5 sm:p-2 transition-colors ${st.cell} ${c.selectable ? "cursor-pointer" : "cursor-default"} ${isSel ? "ring-2 ring-[#008A7E] dark:ring-[#00E5D1] ring-offset-1 ring-offset-white dark:ring-offset-[#0D0D12]" : ""}`}
+              className={`relative aspect-square sm:aspect-[1.1] rounded-xl border text-start p-1.5 sm:p-2 transition-colors ${st.cell} ${c.selectable ? "cursor-pointer" : "cursor-default"} ${isSel ? "ring-2 ring-[#008A7E] dark:ring-[#00E5D1] ring-offset-1 ring-offset-white dark:ring-offset-[#0D0D12]" : ""}`}
             >
               <span className={`text-sm font-semibold tabular-nums ${d === today ? "underline decoration-2 underline-offset-4 decoration-[#00A898]" : ""}`}>{Number(d.slice(8))}</span>
-              {c.badge && <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold leading-4 text-center">{c.badge}</span>}
-              {c.note && <span className="absolute bottom-1.5 left-1.5 right-1.5 hidden sm:block truncate text-[10.5px] leading-tight opacity-80">{c.note}</span>}
+              {c.badge && <span className="absolute top-1.5 end-1.5 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold leading-4 text-center">{c.badge}</span>}
+              {c.note && <span className="absolute bottom-1.5 start-1.5 end-1.5 hidden sm:block truncate text-[10.5px] leading-tight opacity-80">{c.note}</span>}
               {c.status !== "closed" && <span className={`sm:hidden absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ${st.dot}`} />}
             </button>
           );
