@@ -26,7 +26,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <AdminLoginForm />
         </div>
         <p className="mt-6 text-center text-xs text-slate-500 dark:text-zinc-500">
-          Are you a client? <Link href="/login" className="text-[#008A7E] dark:text-[#00E5D1]">Sign in to your dashboard</Link>
+          Are you a client? <Link href="/login" className="text-[#007A70] dark:text-[#00E5D1]">Sign in to your dashboard</Link>
         </p>
       </div>
     </main>

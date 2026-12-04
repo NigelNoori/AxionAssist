@@ -19,7 +19,7 @@ export default function BillingPage() {
             <div className="text-end"><span className="font-heading text-3xl font-semibold">{PLAN.monthly}</span><span className="text-sm text-slate-500">/mo</span></div>
           </div>
           <ul className="mt-5 grid sm:grid-cols-2 gap-2 text-sm">
-            {PLAN.includes.map((i) => <li key={i} className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#008A7E] dark:text-[#00E5D1]" /> {i}</li>)}
+            {PLAN.includes.map((i) => <li key={i} className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#007A70] dark:text-[#00E5D1]" /> {i}</li>)}
           </ul>
           {PLAN.addOns.length > 0 && (
             <div className="mt-5 pt-4 border-t border-[#D5E1E3] dark:border-[#22222C]">
@@ -48,7 +48,7 @@ export default function BillingPage() {
               <Td>{inv.date}{inv.note && <span className="block text-xs text-slate-500 dark:text-zinc-400">{inv.note}</span>}</Td>
               <Td className="font-medium tabular-nums">{inv.amount}</Td>
               <Td><Badge>{inv.status}</Badge></Td>
-              <Td><span className="text-xs text-[#008A7E] dark:text-[#00E5D1]">PDF</span></Td>
+              <Td><span className="text-xs text-[#007A70] dark:text-[#00E5D1]">PDF</span></Td>
             </tr>
           ))}
         </Table>

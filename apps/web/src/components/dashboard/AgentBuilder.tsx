@@ -45,7 +45,7 @@ function AxionNodeView({ data, selected }: NodeProps<AxionNode>) {
     >
       {data.kind !== "trigger" && <Handle type="target" position={Position.Left} className="!w-2.5 !h-2.5 !bg-[#00E5D1] !border-0" />}
       <div className="flex items-center gap-2.5">
-        <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${data.kind === "model" ? "bg-[#00E5D1] text-[#070709]" : "bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1]"}`}>
+        <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${data.kind === "model" ? "bg-[#00E5D1] text-[#070709]" : "bg-[#00E5D1]/12 text-[#007A70] dark:text-[#00E5D1]"}`}>
           <Icon className="w-4 h-4" />
         </span>
         <div>
@@ -134,7 +134,7 @@ export function AgentBuilder({
             return (
               <li key={p.label}>
                 <button onClick={() => addNode(p)} className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent hover:border-[#00E5D1]/50 hover:bg-[#00E5D1]/5 text-start text-sm cursor-pointer">
-                  <Icon className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" />
+                  <Icon className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" />
                   <span className="flex-1">{p.label}</span>
                   <Plus className="w-3.5 h-3.5 text-slate-400" />
                 </button>

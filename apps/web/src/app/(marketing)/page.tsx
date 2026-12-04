@@ -1,5 +1,6 @@
 import { AxionHero } from "@/components/hero/AxionHero";
 import { HomeSections } from "@/components/marketing/HomeSections";
+import { demoMode } from "@/lib/auth/config";
 import { SITE } from "@/lib/site";
 
 const organizationJsonLd = {
@@ -19,7 +20,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       <AxionHero />
-      <HomeSections />
+      <HomeSections showDemo={demoMode} />
     </>
   );
 }

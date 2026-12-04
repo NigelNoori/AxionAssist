@@ -16,11 +16,11 @@ function CategoryHeader({ n, title, intro, href, linkLabel }: { n: string; title
   return (
     <div className="mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div className="max-w-2xl">
-        <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#008A7E] dark:text-[#00E5D1]">Category {n}</p>
+        <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#007A70] dark:text-[#00E5D1]">Category {n}</p>
         <h2 className="mt-3 font-heading text-3xl sm:text-4xl font-semibold tracking-tight">{title}</h2>
         <p className="mt-3 text-slate-600 dark:text-zinc-400">{intro}</p>
       </div>
-      <Link href={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1] whitespace-nowrap">
+      <Link href={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#007A70] dark:text-[#00E5D1] whitespace-nowrap">
         {linkLabel} <ArrowRight className="w-4 h-4" />
       </Link>
     </div>
@@ -67,7 +67,7 @@ export default function ServicesPage() {
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {PROCESS.map((step, i) => (
             <li key={step.title} className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] p-6">
-              <div className="font-mono text-xs text-[#008A7E] dark:text-[#00E5D1]">Step {i + 1}</div>
+              <div className="font-mono text-xs text-[#007A70] dark:text-[#00E5D1]">Step {i + 1}</div>
               <h3 className="mt-2 font-heading text-lg font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">{step.body}</p>
             </li>

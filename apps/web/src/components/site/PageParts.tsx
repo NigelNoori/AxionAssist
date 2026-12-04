@@ -18,7 +18,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-architectural-grid border-b border-[#D5E1E3] dark:border-[#22222C]/70">
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 start-1/3 w-[640px] h-[640px] amber-glow-radial" />
       <div className={`relative max-w-[1320px] mx-auto px-6 lg:px-10 pt-16 pb-16 sm:pt-24 sm:pb-20 ${align === "center" ? "text-center" : ""}`}>
-        <p className={`inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1] ${align === "center" ? "justify-center" : ""}`}>
+        <p className={`inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#007A70] dark:text-[#00E5D1] ${align === "center" ? "justify-center" : ""}`}>
           <span aria-hidden="true" className="w-6 h-[2px] bg-current" />
           {eyebrow}
         </p>
@@ -55,7 +55,7 @@ export function Section({
     <section id={id} className={`py-20 sm:py-24 px-6 lg:px-10 max-w-[1320px] mx-auto ${className}`}>
       {(eyebrow || title) && (
         <div className="max-w-2xl mb-12">
-          {eyebrow && <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1]">{eyebrow}</p>}
+          {eyebrow && <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#007A70] dark:text-[#00E5D1]">{eyebrow}</p>}
           {title && <h2 className="mt-3 font-heading text-3xl sm:text-4xl font-semibold leading-tight text-[#0B1215] dark:text-white">{title}</h2>}
           {intro && <p className="mt-4 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">{intro}</p>}
         </div>
@@ -80,7 +80,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         <details key={item.q} className="group py-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-[#0B1215] dark:text-white">
             {item.q}
-            <ChevronDown className="w-4 h-4 shrink-0 text-[#008A7E] dark:text-[#00E5D1] transition-transform group-open:rotate-180" />
+            <ChevronDown className="w-4 h-4 shrink-0 text-[#007A70] dark:text-[#00E5D1] transition-transform group-open:rotate-180" />
           </summary>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">{item.a}</p>
         </details>

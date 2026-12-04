@@ -16,9 +16,9 @@ export function ForgotPasswordForm({ backHref = "/login" }: { backHref?: string 
   if (sent)
     return (
       <div role="status" className="rounded-2xl border border-[#00A898]/40 bg-[#00E5D1]/8 p-6 text-center">
-        <CheckCircle2 className="w-8 h-8 mx-auto text-[#008A7E] dark:text-[#00E5D1]" />
+        <CheckCircle2 className="w-8 h-8 mx-auto text-[#007A70] dark:text-[#00E5D1]" />
         <p className="mt-3 text-sm">If <b>{sent}</b> has an account with a password, we’ve emailed a link to reset it. The link works for 1 hour.</p>
-        <Link href={backHref} className="mt-4 inline-block text-sm font-medium text-[#008A7E] dark:text-[#00E5D1]">Back to sign in</Link>
+        <Link href={backHref} className="mt-4 inline-block text-sm font-medium text-[#007A70] dark:text-[#00E5D1]">Back to sign in</Link>
       </div>
     );
   return (

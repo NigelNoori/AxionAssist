@@ -20,7 +20,7 @@ export function AssistantsView({ assistants }: { assistants: Assistant[] }) {
           <section key={a.id} className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] flex items-center justify-center"><Icon className="w-5 h-5" /></span>
+                <span className="w-10 h-10 rounded-xl bg-[#00E5D1]/12 text-[#007A70] dark:text-[#00E5D1] flex items-center justify-center"><Icon className="w-5 h-5" /></span>
                 <div>
                   <h2 className="font-semibold">{a.name}</h2>
                   <p className="text-xs text-slate-500 dark:text-zinc-400">{a.enabled ? a.status : "Paused"}</p>
@@ -47,7 +47,7 @@ export function AssistantsView({ assistants }: { assistants: Assistant[] }) {
             ) : (
               <div className="mt-4 flex items-center gap-3">
                 <button onClick={() => setEditing(a.id)} className="px-3 py-1.5 rounded-lg border border-[#D5E1E3] dark:border-[#22222C] text-xs font-medium cursor-pointer hover:border-[#00E5D1]">Edit greeting</button>
-                {saved === a.id && <span className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Saved</span>}
+                {saved === a.id && <span className="text-xs text-[#007A70] dark:text-[#00E5D1]">Saved</span>}
               </div>
             )}
           </section>

@@ -5,14 +5,17 @@
  * Files live in /public/brand. Swap them there if the logo ever changes.
  */
 
-const MARK_RATIO = 690 / 295; // width / height of the mark artwork
-const WORD_RATIO = 820 / 120; // width / height of the wordmark artwork
+const MARK_RATIO = 414 / 177; // width / height of the mark artwork
+const WORD_RATIO = 492 / 72; // width / height of the wordmark artwork
+
+const RATIO: Record<string, number> = { "axion-mark": 414 / 177, "axion-wordmark": 492 / 72, "axion-logo": 615 / 352 };
 
 function ThemedImg({ name, height, alt, className = "" }: { name: string; height: number; alt: string; className?: string }) {
+  const width = Math.round(height * (RATIO[name] ?? 1));
   return (
     <>
-      <img src={`/brand/${name}-light.png`} alt={alt} height={height} style={{ height }} className={`w-auto block dark:hidden ${className}`} draggable={false} />
-      <img src={`/brand/${name}-dark.png`} alt={alt} height={height} style={{ height }} className={`w-auto hidden dark:block ${className}`} draggable={false} />
+      <img src={`/brand/${name}-light.png`} alt={alt} width={width} height={height} style={{ height, width }} className={`w-auto block dark:hidden ${className}`} draggable={false} />
+      <img src={`/brand/${name}-dark.png`} alt={alt} width={width} height={height} style={{ height, width }} className={`w-auto hidden dark:block ${className}`} draggable={false} />
     </>
   );
 }

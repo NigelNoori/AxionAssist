@@ -77,7 +77,7 @@ export function AccountActions({ userId, name, email, allowReset = true }: { use
           </div>
         </div>
       )}
-      {msg && <p role={msg.ok ? "status" : "alert"} className={`text-xs ${msg.ok ? "text-[#008A7E] dark:text-[#00E5D1]" : "text-rose-600 dark:text-rose-400"}`}>{msg.text}</p>}
+      {msg && <p role={msg.ok ? "status" : "alert"} className={`text-xs ${msg.ok ? "text-[#007A70] dark:text-[#00E5D1]" : "text-rose-600 dark:text-rose-400"}`}>{msg.text}</p>}
     </div>
   );
 }

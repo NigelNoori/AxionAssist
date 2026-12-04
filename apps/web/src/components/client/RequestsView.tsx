@@ -51,7 +51,7 @@ export function RequestsView({ initial }: { initial: Req[] }) {
           <textarea id="rdet" rows={4} value={details} onChange={(e) => setDetails(e.target.value)} className={`${input} mt-1`} />
         </div>
         <button className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00E5D1] text-[#070709] text-sm font-semibold cursor-pointer"><Send className="w-4 h-4" /> Send to Axion team</button>
-        {sent && <p className="text-sm text-[#008A7E] dark:text-[#00E5D1]">Got it! We usually reply within 1 business day.</p>}
+        {sent && <p className="text-sm text-[#007A70] dark:text-[#00E5D1]">Got it! We usually reply within 1 business day.</p>}
       </form>
 
       <section className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12]">

@@ -53,7 +53,7 @@ export function StatCard({ label, value, delta, up = true }: { label: string; va
       <div className="text-xs text-slate-500 dark:text-zinc-400">{label}</div>
       <div className="mt-2 font-heading text-2xl sm:text-[28px] font-semibold tabular-nums">{value}</div>
       {delta && (
-        <div className={`mt-1 text-xs font-mono ${up ? "text-[#008A7E] dark:text-[#00E5D1]" : "text-amber-600 dark:text-amber-400"}`}>{delta}</div>
+        <div className={`mt-1 text-xs font-mono ${up ? "text-[#007A70] dark:text-[#00E5D1]" : "text-amber-600 dark:text-amber-400"}`}>{delta}</div>
       )}
     </div>
   );
@@ -124,7 +124,7 @@ export function EmptyState({ icon: Icon, title, body, action }: { icon: LucideIc
   return (
     <div className="text-center py-14 px-6">
       <div className="mx-auto w-12 h-12 rounded-2xl bg-[#00E5D1]/10 border border-[#00E5D1]/25 flex items-center justify-center">
-        <Icon className="w-5 h-5 text-[#008A7E] dark:text-[#00E5D1]" />
+        <Icon className="w-5 h-5 text-[#007A70] dark:text-[#00E5D1]" />
       </div>
       <h3 className="mt-4 font-heading text-lg font-semibold">{title}</h3>
       <p className="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 max-w-sm mx-auto">{body}</p>

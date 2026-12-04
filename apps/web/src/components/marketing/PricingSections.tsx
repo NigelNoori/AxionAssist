@@ -73,14 +73,14 @@ export function WebTierGrid() {
               )}
               <div className="flex items-center justify-between">
                 <span className="w-11 h-11 rounded-2xl border border-[#008A7E]/25 dark:border-[#00E5D1]/30 bg-[#00E5D1]/10 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-[#008A7E] dark:text-[#00E5D1]" />
+                  <Icon className="w-5 h-5 text-[#007A70] dark:text-[#00E5D1]" />
                 </span>
-                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-slate-400 dark:text-zinc-500">Tier {i + 1}</span>
+                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-slate-600 dark:text-zinc-500">Tier {i + 1}</span>
               </div>
               <h3 className="mt-5 font-heading text-2xl font-semibold leading-tight">{t.name}</h3>
               <div className="mt-5 flex flex-wrap items-baseline gap-x-2">
                 <MoneyRange min={t.min} max={t.max} className="font-heading text-3xl sm:text-[2.1rem] font-semibold tabular-nums text-[#0B1215] dark:text-white" />
-                <CurrencyCode className="text-sm text-slate-500 dark:text-zinc-400" />
+                <CurrencyCode className="text-sm text-slate-600 dark:text-zinc-400" />
               </div>
               <p className="mt-4 text-sm text-slate-600 dark:text-zinc-400">
                 <span className="font-semibold text-[#0B1215] dark:text-zinc-200">Best for:</span> {t.bestFor}
@@ -88,7 +88,7 @@ export function WebTierGrid() {
               <ul className="mt-6 space-y-2.5 flex-1">
                 {t.includes.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
-                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#008A7E] dark:text-[#00E5D1]" />
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#007A70] dark:text-[#00E5D1]" />
                     {f}
                   </li>
                 ))}
@@ -115,25 +115,25 @@ export function WebExtrasBanner() {
   const icons = [Sparkles, Server];
   return (
     <div className="mt-8 rounded-3xl border border-[#008A7E]/30 dark:border-[#00E5D1]/25 bg-gradient-to-r from-[#00E5D1]/[0.07] via-transparent to-[#00E5D1]/[0.07] p-6 sm:p-8">
-      <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#008A7E] dark:text-[#00E5D1]">Optional add-ons & monthly care</p>
+      <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#007A70] dark:text-[#00E5D1]">Optional add-ons & monthly care</p>
       <div className="mt-5 grid md:grid-cols-2 gap-5">
         {WEB_EXTRAS.map((x, i) => {
           const Icon = icons[i] ?? Sparkles;
           return (
             <div key={x.name} className="flex gap-4">
               <span className="w-10 h-10 shrink-0 rounded-xl bg-[#00E5D1]/12 border border-[#00E5D1]/30 flex items-center justify-center">
-                <Icon className="w-5 h-5 text-[#008A7E] dark:text-[#00E5D1]" />
+                <Icon className="w-5 h-5 text-[#007A70] dark:text-[#00E5D1]" />
               </span>
               <div>
                 <h3 className="font-heading text-lg font-semibold">{x.name}</h3>
                 <p className="mt-0.5 text-sm text-slate-600 dark:text-zinc-400">{x.body}</p>
                 <p className="mt-2 text-sm">
-                  {x.unit === "starting at" && <span className="text-slate-500 dark:text-zinc-400">Starting at </span>}
+                  {x.unit === "starting at" && <span className="text-slate-600 dark:text-zinc-400">Starting at </span>}
                   <b className="font-heading text-xl tabular-nums">
                     {x.max ? <MoneyRange min={x.min} max={x.max} /> : <span className="bidi-isolate">+<Money cad={x.min} /></span>}
                   </b>{" "}
-                  <CurrencyCode className="text-slate-500 dark:text-zinc-400" />
-                  {x.unit === "/month" && <span className="text-slate-500 dark:text-zinc-400">/month</span>}
+                  <CurrencyCode className="text-slate-600 dark:text-zinc-400" />
+                  {x.unit === "/month" && <span className="text-slate-600 dark:text-zinc-400">/month</span>}
                 </p>
               </div>
             </div>
@@ -159,7 +159,7 @@ export function AiAgentCards() {
                 <span className="w-11 h-11 rounded-2xl border border-[#008A7E]/25 dark:border-[#00E5D1]/30 bg-[#00E5D1]/10 flex items-center justify-center">
                   <ServiceIcon name={a.icon} />
                 </span>
-                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-slate-400 dark:text-zinc-500">Agent 0{i + 1}</span>
+                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-slate-600 dark:text-zinc-500">Agent 0{i + 1}</span>
               </div>
               <h3 className="mt-5 font-heading text-xl font-semibold leading-snug">{a.name}</h3>
               <p className="mt-2 text-[15px] text-slate-600 dark:text-zinc-400">{a.short}</p>
@@ -168,7 +168,7 @@ export function AiAgentCards() {
                 type="button"
                 onClick={() => setOpen(isOpen ? null : a.slug)}
                 aria-expanded={isOpen}
-                className="mt-4 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1] cursor-pointer"
+                className="mt-4 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#007A70] dark:text-[#00E5D1] cursor-pointer"
               >
                 What it does <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
               </button>
@@ -181,7 +181,7 @@ export function AiAgentCards() {
                 <ul className="pt-3 space-y-2">
                   {(a.capabilities ?? []).map((c) => (
                     <li key={c} className="flex items-start gap-2 text-sm">
-                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#008A7E] dark:text-[#00E5D1]" />
+                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#007A70] dark:text-[#00E5D1]" />
                       {c}
                     </li>
                   ))}
@@ -191,9 +191,9 @@ export function AiAgentCards() {
               <div className="flex-1" />
               <div className="mt-6 pt-5 border-t border-[#D5E1E3] dark:border-[#22222C]">
                 <div className="flex flex-wrap items-baseline gap-x-1.5">
-                  <span className="text-sm text-slate-500 dark:text-zinc-400">Setup from</span>
+                  <span className="text-sm text-slate-600 dark:text-zinc-400">Setup from</span>
                   <Money cad={a.fromCad ?? 0} className="font-heading text-2xl font-semibold tabular-nums" />
-                  <CurrencyCode className="text-sm text-slate-500 dark:text-zinc-400" />
+                  <CurrencyCode className="text-sm text-slate-600 dark:text-zinc-400" />
                   <span className="font-semibold tabular-nums">+ <Money cad={a.monthlyCad ?? 0} />/mo</span>
                 </div>
                 <div className="mt-4 flex items-center gap-3">
@@ -204,7 +204,7 @@ export function AiAgentCards() {
                   >
                     Get started
                   </button>
-                  <Link href={`/services/${a.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1]">
+                  <Link href={`/services/${a.slug}`} aria-label={`Learn more about ${a.name}`} className="inline-flex items-center gap-1 text-sm font-medium text-[#007A70] dark:text-[#00E5D1]">
                     Learn more <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -214,10 +214,10 @@ export function AiAgentCards() {
         );
       })}
       <div className="rounded-3xl border border-dashed border-[#008A7E]/50 dark:border-[#00E5D1]/40 p-7 flex flex-col justify-center">
-        <Bot className="w-8 h-8 text-[#008A7E] dark:text-[#00E5D1]" />
+        <Bot className="w-8 h-8 text-[#007A70] dark:text-[#00E5D1]" />
         <h3 className="mt-4 font-heading text-xl font-semibold">Need a custom agent?</h3>
         <p className="mt-2 text-[15px] text-slate-600 dark:text-zinc-400">Intake, quoting, scheduling or research workflows — we design AI agents around how your business actually works.</p>
-        <button type="button" onClick={() => openQuote("Custom AI agent")} className="mt-5 self-start inline-flex items-center gap-2 text-sm font-semibold text-[#008A7E] dark:text-[#00E5D1] cursor-pointer">
+        <button type="button" onClick={() => openQuote("Custom AI agent")} className="mt-5 self-start inline-flex items-center gap-2 text-sm font-semibold text-[#007A70] dark:text-[#00E5D1] cursor-pointer">
           Request a Custom Quote <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -233,7 +233,7 @@ export function LaunchOfferBanner() {
       <div aria-hidden="true" className="absolute -top-24 -end-24 w-72 h-72 rounded-full bg-[#00E5D1]/20 blur-3xl" />
       <div className="relative flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#008A7E] dark:text-[#00E5D1]">Founding Client Launch Offer · save 15%</p>
+          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#007A70] dark:text-[#00E5D1]">Founding Client Launch Offer · save 15%</p>
           <p className="mt-3 font-heading text-xl sm:text-2xl font-semibold leading-snug">{LAUNCH_OFFER.text}</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -245,7 +245,7 @@ export function LaunchOfferBanner() {
           </button>
         </div>
       </div>
-      <p className="relative mt-6 text-xs text-slate-500 dark:text-zinc-400">{LAUNCH_OFFER.note}</p>
+      <p className="relative mt-6 text-xs text-slate-600 dark:text-zinc-400">{LAUNCH_OFFER.note}</p>
     </div>
   );
 }
@@ -291,7 +291,7 @@ export function PricingTabs() {
               <Icon className="w-5 h-5 shrink-0" />
               <span className="leading-tight">
                 <span className="block text-sm font-semibold">{t.label}</span>
-                <span className={`block text-[11px] ${on ? "text-[#070709]/70" : "text-slate-500 dark:text-zinc-500"}`}>{t.sub}</span>
+                <span className={`block text-[11px] ${on ? "text-[#070709]/70" : "text-slate-600 dark:text-zinc-500"}`}>{t.sub}</span>
               </span>
             </button>
           );
@@ -301,6 +301,7 @@ export function PricingTabs() {
       <div className="mt-12">
         {tab === "web" ? (
           <motion.div key="web" id="panel-web" role="tabpanel" aria-labelledby="tab-web" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+            <h2 className="sr-only">Web Engineering (3D, Motion & Parallax)</h2>
             <WebTierGrid />
             <WebExtrasBanner />
           </motion.div>

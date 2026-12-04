@@ -36,7 +36,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
       </div>
 
       <div className="mt-6 grid lg:grid-cols-2 gap-6">
-        <Panel title={<span className="inline-flex items-center gap-2"><Inbox className="w-4 h-4" /> Client requests</span>} action={<Link href="/admin/requests" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Open inbox</Link>} padded={false}>
+        <Panel title={<span className="inline-flex items-center gap-2"><Inbox className="w-4 h-4" /> Client requests</span>} action={<Link href="/admin/requests" className="text-xs text-[#007A70] dark:text-[#00E5D1]">Open inbox</Link>} padded={false}>
           <ul className="divide-y divide-[#D5E1E3] dark:divide-[#22222C]">
             {open.map((r) => (
               <li key={r.id} className="px-5 py-3 flex items-center gap-3 text-sm">
@@ -46,12 +46,12 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
             ))}
           </ul>
         </Panel>
-        <Panel title={<span className="inline-flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Agents needing attention</span>} action={<Link href="/admin/agents" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">All agents</Link>} padded={false}>
+        <Panel title={<span className="inline-flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Agents needing attention</span>} action={<Link href="/admin/agents" className="text-xs text-[#007A70] dark:text-[#00E5D1]">All agents</Link>} padded={false}>
           <ul className="divide-y divide-[#D5E1E3] dark:divide-[#22222C]">
             {attention.map((a) => (
               <li key={a.id}>
                 <Link href={`/admin/agents/${a.id}`} className="px-5 py-3 flex items-center gap-3 text-sm hover:bg-slate-50 dark:hover:bg-[#111116]">
-                  <Bot className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" />
+                  <Bot className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" />
                   <div className="min-w-0 flex-1"><div className="font-medium truncate">{a.client} · {a.name}</div><div className="text-xs text-slate-500 dark:text-zinc-400">{a.attention} conversation{a.attention > 1 ? "s" : ""} flagged · {a.lastActivity}</div></div>
                   <Badge>{a.status}</Badge>
                 </Link>
@@ -59,7 +59,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
             ))}
           </ul>
         </Panel>
-        <Panel title="Builds in progress" action={<Link href="/admin/builds" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Board</Link>}>
+        <Panel title="Builds in progress" action={<Link href="/admin/builds" className="text-xs text-[#007A70] dark:text-[#00E5D1]">Board</Link>}>
           <ul className="space-y-3.5">
             {inProgress.map((b) => (
               <li key={b.id} className="text-sm">
@@ -72,7 +72,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         <Panel title="Revenue per day (CAD)">
             <TrendArea data={USAGE_SERIES} x="date" y="revenue" unit="$" />
           </Panel>
-        <Panel className="lg:col-span-2" title={<span className="inline-flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Upcoming meetings</span>} action={<Link href="/admin/meetings" className="text-xs text-[#008A7E] dark:text-[#00E5D1]">Schedule</Link>}>
+        <Panel className="lg:col-span-2" title={<span className="inline-flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Upcoming meetings</span>} action={<Link href="/admin/meetings" className="text-xs text-[#007A70] dark:text-[#00E5D1]">Schedule</Link>}>
             <ul className="space-y-3 text-sm">
               {upcomingMeetings.map((m) => (
                 <li key={m.id}>

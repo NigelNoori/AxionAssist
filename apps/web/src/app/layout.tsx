@@ -38,7 +38,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Axion Assist — Websites & AI Assistants for Calgary Small Businesses",
+    default: "Axion Assist — Websites & AI Agents · Calgary",
     template: "%s · Axion Assist",
   },
   description: SITE.description,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Axion Assist — Websites & AI Assistants for Calgary Small Businesses",
+    title: "Axion Assist — Websites & AI Agents · Calgary",
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },

@@ -109,7 +109,7 @@ export function CurrencySwitch() {
             aria-checked={currency === c}
             onClick={() => setCurrency(c)}
             className={`px-5 py-2 rounded-full text-sm font-semibold cursor-pointer transition-colors ${
-              currency === c ? "bg-[#00E5D1] text-[#070709] shadow-[0_0_18px_rgba(0,229,209,0.4)]" : "text-slate-600 dark:text-zinc-300 hover:text-[#008A7E] dark:hover:text-[#00E5D1]"
+              currency === c ? "bg-[#00E5D1] text-[#070709] shadow-[0_0_18px_rgba(0,229,209,0.4)]" : "text-slate-600 dark:text-zinc-300 hover:text-[#007A70] dark:hover:text-[#00E5D1]"
             }`}
           >
             <span translate="no">{c === "CAD" ? "🇨🇦 CAD" : "🇺🇸 USD"}</span>

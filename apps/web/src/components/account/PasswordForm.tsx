@@ -44,7 +44,7 @@ export function PasswordForm({ action, hasPassword = true, onDone, submitLabel }
         <input name="confirm" type={type} required minLength={12} autoComplete="new-password" className={field} />
       </label>
       <p id="pw-rules" className="text-xs text-slate-500 dark:text-zinc-400">{PASSWORD_RULES}</p>
-      {msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-[#008A7E] dark:text-[#00E5D1]" : "text-rose-600 dark:text-rose-400"}`}>{msg.text}</p>}
+      {msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-[#007A70] dark:text-[#00E5D1]" : "text-rose-600 dark:text-rose-400"}`}>{msg.text}</p>}
       <button disabled={pending} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00E5D1] text-[#070709] text-sm font-semibold cursor-pointer disabled:opacity-60">
         {pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />} {submitLabel ?? (hasPassword ? "Change password" : "Set password")}
       </button>

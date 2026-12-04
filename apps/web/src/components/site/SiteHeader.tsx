@@ -76,7 +76,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             href="/login"
-            className="hidden md:inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#008A7E] dark:hover:text-[#00E5D1] transition-colors"
+            className="hidden md:inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#007A70] dark:hover:text-[#00E5D1] transition-colors"
           >
             Client login
           </Link>
@@ -104,7 +104,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-2.5 text-[15px] text-slate-700 dark:text-zinc-200 hover:text-[#008A7E] dark:hover:text-[#00E5D1]"
+                className="py-2.5 text-[15px] text-slate-700 dark:text-zinc-200 hover:text-[#007A70] dark:hover:text-[#00E5D1]"
               >
                 {link.label}
               </Link>

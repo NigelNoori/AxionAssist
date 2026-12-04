@@ -31,7 +31,7 @@ export default function AboutPage() {
               The same AI tools big companies use can fix that, but they’re usually complicated and expensive. We set them up for you,
               connect them to a website that actually brings in customers, and give you one simple dashboard to see it all.
             </p>
-            <p className="flex items-center gap-2 text-base"><MapPin className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Based in {SITE.location}. Serving {SITE.serviceArea}.</p>
+            <p className="flex items-center gap-2 text-base"><MapPin className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> Based in {SITE.location}. Serving {SITE.serviceArea}.</p>
           </div>
           <ParallaxLayer speed={0.2} className="flex justify-center">
             <div className="relative w-full max-w-md aspect-square rounded-[40px] border border-[#D5E1E3] dark:border-[#22222C] bg-architectural-grid flex items-center justify-center overflow-hidden">

@@ -16,7 +16,7 @@ function useSave() {
       const r = await fn();
       setMsg(r.ok ? { ok: true, text: r.demo ? "Saved (demo — the preview doesn’t store changes)." : "Saved." } : { ok: false, text: r.error });
     });
-  const status = msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-[#008A7E] dark:text-[#00E5D1]" : "text-rose-600 dark:text-rose-400"}`}>{msg.text}</p>;
+  const status = msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-[#007A70] dark:text-[#00E5D1]" : "text-rose-600 dark:text-rose-400"}`}>{msg.text}</p>;
   const button = (label = "Save") => (
     <button disabled={pending} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00E5D1] text-[#070709] text-sm font-semibold cursor-pointer disabled:opacity-60">
       {pending && <Loader2 className="w-4 h-4 animate-spin" />} {label}

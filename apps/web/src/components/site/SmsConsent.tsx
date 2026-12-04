@@ -20,8 +20,8 @@ export function SmsConsent({ name = "smsConsent", checked, onChange, compact = f
       />
       <span className={`${compact ? "text-[11px]" : "text-xs"} leading-relaxed text-slate-600 dark:text-zinc-400`}>
         {SMS_CONSENT_TEXT} View our{" "}
-        <Link href="/privacy" target="_blank" className="underline text-[#008A7E] dark:text-[#00E5D1]">Privacy Policy</Link> and{" "}
-        <Link href="/terms" target="_blank" className="underline text-[#008A7E] dark:text-[#00E5D1]">Terms of Service</Link>.
+        <Link href="/privacy" target="_blank" className="underline text-[#007A70] dark:text-[#00E5D1]">Privacy Policy</Link> and{" "}
+        <Link href="/terms" target="_blank" className="underline text-[#007A70] dark:text-[#00E5D1]">Terms of Service</Link>.
       </span>
     </label>
   );

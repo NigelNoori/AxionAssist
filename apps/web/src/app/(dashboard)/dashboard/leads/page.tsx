@@ -26,7 +26,7 @@ export default function LeadsPage() {
           {LEADS.map((l) => (
             <tr key={l.id}>
               <Td className="font-medium">{l.name}</Td>
-              <Td><a href={l.contact.includes("@") ? `mailto:${l.contact}` : `tel:${l.contact.replace(/[^\d+]/g, "")}`} className="text-[#008A7E] dark:text-[#00E5D1]">{l.contact}</a></Td>
+              <Td><a href={l.contact.includes("@") ? `mailto:${l.contact}` : `tel:${l.contact.replace(/[^\d+]/g, "")}`} className="text-[#007A70] dark:text-[#00E5D1]">{l.contact}</a></Td>
               <Td>{l.need}</Td>
               <Td className="text-slate-500 dark:text-zinc-400">{l.source}</Td>
               <Td className="text-slate-500 dark:text-zinc-400">{l.date}</Td>

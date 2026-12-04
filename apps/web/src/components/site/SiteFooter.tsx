@@ -75,9 +75,9 @@ export function SiteFooter() {
               Websites and AI assistants for local small businesses. Based in {SITE.location}, serving {SITE.serviceArea}.
             </p>
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-600 dark:text-zinc-400">
-              <a href={SITE.social.facebook} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">Facebook</a>
-              <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">Instagram</a>
-              <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">LinkedIn</a>
+              <a href={SITE.social.facebook} target="_blank" rel="noreferrer" className="hover:text-[#007A70] dark:hover:text-[#00E5D1]">Facebook</a>
+              <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="hover:text-[#007A70] dark:hover:text-[#00E5D1]">Instagram</a>
+              <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#007A70] dark:hover:text-[#00E5D1]">LinkedIn</a>
               <span>{SITE.phone}</span>
             </div>
           </div>
@@ -123,14 +123,14 @@ export function SiteFooter() {
               </button>
             </form>
             {status && (
-              <p role="status" className={`text-xs font-mono ${status.ok ? "text-[#008A7E] dark:text-[#5CFFF0]" : "text-amber-600 dark:text-amber-400"}`}>
+              <p role="status" className={`text-xs font-mono ${status.ok ? "text-[#007A70] dark:text-[#5CFFF0]" : "text-amber-600 dark:text-amber-400"}`}>
                 {status.msg}
               </p>
             )}
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-[#D5E1E3] dark:border-[#22222C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-500">
+        <div className="mt-14 pt-6 border-t border-[#D5E1E3] dark:border-[#22222C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-zinc-500">
           <div>© {new Date().getFullYear()} Axion Assist. All rights reserved. Data hosted in Canada.</div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Privacy</Link>

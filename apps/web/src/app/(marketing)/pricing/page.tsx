@@ -7,7 +7,7 @@ import { LaunchOfferBanner, PricingTabs } from "@/components/marketing/PricingSe
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Launch-stage pricing in CAD: custom websites with 3D, motion and parallax from $750, and AI agents (chatbot, phone & SMS receptionist, reviews, social media, follow-up) from $450 setup.",
+    "Launch pricing: custom websites with 3D, motion and parallax from $750 CAD, and AI agents for chat, calls, reviews, social and follow-up from $450 setup.",
 };
 
 export default function PricingPage() {

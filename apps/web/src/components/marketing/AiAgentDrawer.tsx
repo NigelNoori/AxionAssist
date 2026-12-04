@@ -121,7 +121,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
             onClick={onOpen}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 dark:bg-[#111116]/95 border border-[#008A7E]/45 dark:border-[#00E5D1]/45 text-xs font-medium text-[#0B1215] dark:text-zinc-100 shadow-[0_8px_28px_rgba(11,18,21,0.14)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:border-[#008A7E] dark:hover:border-[#00E5D1] transition-all duration-200 cursor-pointer whitespace-nowrap"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />
             <span>Chat with Axion AI</span>
           </button>
 
@@ -151,7 +151,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
                 <div className="text-sm font-semibold text-[#0B1215] dark:text-white">
                   Axion AI Agent
                 </div>
-                <div className="font-mono text-[11px] text-[#008A7E] dark:text-[#00E5D1]">
+                <div className="font-mono text-[11px] text-[#007A70] dark:text-[#00E5D1]">
                   Ask us anything · Calgary
                 </div>
               </div>
@@ -160,7 +160,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close AI assistant"
-              className="w-9 h-9 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#070709] text-slate-500 dark:text-zinc-400 hover:text-[#0B1215] dark:hover:text-white hover:border-[#008A7E]/50 dark:hover:border-[#00E5D1]/50 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#070709] text-slate-600 dark:text-zinc-400 hover:text-[#0B1215] dark:hover:text-white hover:border-[#008A7E]/50 dark:hover:border-[#00E5D1]/50 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -224,7 +224,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
                 onClose();
                 onBookCall("Not sure yet");
               }}
-              className="w-full py-1.5 text-[11px] font-mono text-[#008A7E] dark:text-[#00E5D1] hover:text-[#006B62] dark:hover:text-[#5CFFF0] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-1.5 text-[11px] font-mono text-[#007A70] dark:text-[#00E5D1] hover:text-[#006B62] dark:hover:text-[#5CFFF0] inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Prefer a person? Get a free quote →</span>
@@ -250,7 +250,7 @@ export const AiAgentDrawer: React.FC<AiAgentDrawerProps> = ({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about websites, AI phone answering, prices…"
-              className="flex-1 bg-[#F5F8F8] dark:bg-[#070709] border border-[#D5E1E3] dark:border-[#22222C] focus:border-[#008A7E] dark:focus:border-[#00E5D1] rounded-xl px-3.5 py-2.5 text-sm text-[#0B1215] dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none"
+              className="flex-1 bg-[#F5F8F8] dark:bg-[#070709] border border-[#D5E1E3] dark:border-[#22222C] focus:border-[#008A7E] dark:focus:border-[#00E5D1] rounded-xl px-3.5 py-2.5 text-sm text-[#0B1215] dark:text-white placeholder:text-slate-600 dark:placeholder:text-zinc-500 outline-none"
             />
             <button
               type="submit"

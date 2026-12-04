@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  return { title: `${service.name} for Calgary businesses`, description: service.short };
+  return { title: service.name, description: service.short, alternates: { canonical: `/services/${service.slug}` } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
         <ul className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl">
           {service.benefits.map((b) => (
-            <li key={b} className="flex items-center gap-2 text-sm font-medium"><Check className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" />{b}</li>
+            <li key={b} className="flex items-center gap-2 text-sm font-medium"><Check className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" />{b}</li>
           ))}
         </ul>
       </PageHero>
@@ -82,7 +82,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <ul className="flex flex-wrap gap-3">
           {service.goodFor.map((t) => (
             <li key={t} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm">
-              <Check className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" /> {t}
+              <Check className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" /> {t}
             </li>
           ))}
         </ul>

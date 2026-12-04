@@ -26,7 +26,7 @@ export function LogoMarquee() {
         {row.map((name, i) => (
           <span
             key={`${name}-${i}`}
-            className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-slate-400 dark:text-zinc-600 whitespace-nowrap"
+            className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-slate-600 dark:text-zinc-600 whitespace-nowrap"
           >
             {name}
             <span aria-hidden="true" className="ms-12 text-[#00E5D1]/60">✦</span>

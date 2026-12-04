@@ -56,7 +56,7 @@ export default async function SettingsPage() {
           <ul className="divide-y divide-[#D5E1E3] dark:divide-[#22222C]">
             {CONNECTIONS.map((c) => (
               <li key={c.name} className="px-5 py-3.5 flex items-center gap-3 text-sm">
-                <span className="w-9 h-9 rounded-lg bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] flex items-center justify-center"><c.icon className="w-4 h-4" /></span>
+                <span className="w-9 h-9 rounded-lg bg-[#00E5D1]/12 text-[#007A70] dark:text-[#00E5D1] flex items-center justify-center"><c.icon className="w-4 h-4" /></span>
                 <div className="flex-1"><div className="font-medium">{c.name}</div><div className="text-xs text-slate-500 dark:text-zinc-400">{c.detail}</div></div>
                 {c.status === "connected" ? <Badge tone="connected">connected</Badge> : <Button href="/dashboard/requests" size="sm">Ask us to connect</Button>}
               </li>

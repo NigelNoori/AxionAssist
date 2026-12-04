@@ -28,13 +28,13 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
       <div className="text-center">
         <h1 className="font-heading text-3xl font-semibold">Invite expired</h1>
         <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400">Ask a workspace admin to send a new invite.</p>
-        <Link href="/" className="mt-6 inline-block text-sm text-[#008A7E] dark:text-[#00E5D1]">Go home</Link>
+        <Link href="/" className="mt-6 inline-block text-sm text-[#007A70] dark:text-[#00E5D1]">Go home</Link>
       </div>
     );
   }
   return (
     <div className="text-center">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#008A7E] dark:text-[#00E5D1]">You’re invited</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#007A70] dark:text-[#00E5D1]">You’re invited</p>
       <h1 className="mt-3 font-heading text-3xl font-semibold">Join {workspaceName}</h1>
       <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400">You’ll get access to the workspace’s agents, projects and chats.</p>
       <form action={acceptInvite.bind(null, token)} className="mt-8">

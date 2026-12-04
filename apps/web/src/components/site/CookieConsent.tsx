@@ -42,7 +42,7 @@ export function CookieConsent() {
     <div role="dialog" aria-label="Cookie preferences" className="fixed bottom-4 start-4 end-4 sm:end-auto sm:max-w-sm z-[55] rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white/95 dark:bg-[#0D0D12]/95 backdrop-blur-xl p-5 shadow-2xl">
       <p className="text-sm text-slate-700 dark:text-zinc-300">
         We use essential cookies to run the site and, with your OK, analytics to improve it.{" "}
-        <Link href="/cookies" className="underline">Learn more</Link>
+        <Link href="/cookies" className="underline">Read our cookie policy</Link>
       </p>
       <div className="mt-4 flex gap-2">
         <button onClick={() => choose("all")} className="px-4 py-2 rounded-full bg-[#00E5D1] text-[#070709] text-xs font-semibold cursor-pointer">Accept all</button>

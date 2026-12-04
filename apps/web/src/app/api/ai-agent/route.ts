@@ -28,8 +28,10 @@ export async function POST(req: Request) {
 
   const resolved = getLanguageModel(process.env.AXION_SITE_CHAT_MODEL);
   if (!resolved) {
+    // Server setup issue: log it for us, show visitors a friendly way forward.
+    console.error("[ai-agent] No AI provider key set (ANTHROPIC_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY).");
     return Response.json(
-      { error: "The AI agent isn't configured yet. Add ANTHROPIC_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY." },
+      { error: "Our assistant is taking a short break. Book a free call or send us a message and we'll reply within one business day." },
       { status: 503 },
     );
   }

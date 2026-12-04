@@ -109,7 +109,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       >
         {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />} Send message
       </button>
-      <p className="text-xs text-slate-500 dark:text-zinc-500">We never sell or share your details. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
+      <p className="text-xs text-slate-600 dark:text-zinc-500">We never sell or share your details. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
     </form>
   );
 }

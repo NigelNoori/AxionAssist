@@ -15,7 +15,7 @@ export function ForcedPasswordChange({ action, signOut, name }: { action: (i: { 
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8"><AxionLogo size="md" /></div>
         <div className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] p-6">
-          <div className="flex items-center gap-2 text-[#008A7E] dark:text-[#00E5D1]"><ShieldCheck className="w-5 h-5" /><span className="text-sm font-semibold">Choose a new password</span></div>
+          <div className="flex items-center gap-2 text-[#007A70] dark:text-[#00E5D1]"><ShieldCheck className="w-5 h-5" /><span className="text-sm font-semibold">Choose a new password</span></div>
           <p className="mt-2 mb-5 text-sm text-slate-600 dark:text-zinc-400">
             Hi {name.split(" ")[0]} — your password was reset by the Axion team. Enter the temporary password you were given, then choose your own.
           </p>

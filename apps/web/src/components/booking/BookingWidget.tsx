@@ -23,12 +23,12 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
   if (done) {
     return (
       <div className="rounded-2xl border border-[#00A898]/40 bg-[#00E5D1]/8 p-8 text-center">
-        <CalendarCheck className="w-10 h-10 mx-auto text-[#008A7E] dark:text-[#00E5D1]" />
+        <CalendarCheck className="w-10 h-10 mx-auto text-[#007A70] dark:text-[#00E5D1]" />
         <h3 className="mt-4 font-heading text-2xl font-semibold">Request sent!</h3>
         <p className="mt-2 text-slate-600 dark:text-zinc-400">
           We’re holding <b>{prettyDay(done.day)}</b> at <b>{prettySlot(done.slot)}</b> for you. You’ll get an email once we confirm — usually within a few hours.
         </p>
-        <button onClick={() => { setDone(null); setDay(null); setSlot(null); }} className="mt-6 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1] cursor-pointer">Book another time</button>
+        <button onClick={() => { setDone(null); setDay(null); setSlot(null); }} className="mt-6 text-sm font-medium text-[#007A70] dark:text-[#00E5D1] cursor-pointer">Book another time</button>
       </div>
     );
   }

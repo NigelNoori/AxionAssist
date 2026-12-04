@@ -12,8 +12,8 @@ export default function AssistantsPage() {
       <AssistantsView assistants={ASSISTANTS} />
       <Panel className="mt-6" title="Want it to say or do something new?">
         <p className="text-sm text-slate-600 dark:text-zinc-400">
-          Assistants answer from your <Link href="/dashboard/business-info" className="text-[#008A7E] dark:text-[#00E5D1] font-medium">business info</Link>. Update your hours, prices or FAQs there, or{" "}
-          <Link href="/dashboard/requests" className="text-[#008A7E] dark:text-[#00E5D1] font-medium">send us a request</Link> for bigger changes (new phone number, transfer rules, booking options).
+          Assistants answer from your <Link href="/dashboard/business-info" className="text-[#007A70] dark:text-[#00E5D1] font-medium">business info</Link>. Update your hours, prices or FAQs there, or{" "}
+          <Link href="/dashboard/requests" className="text-[#007A70] dark:text-[#00E5D1] font-medium">send us a request</Link> for bigger changes (new phone number, transfer rules, booking options).
         </p>
       </Panel>
     </>

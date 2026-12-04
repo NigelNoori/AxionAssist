@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
-import { SERVICES } from "@/data/marketing";
+import { LISTED_SERVICES as SERVICES } from "@/data/marketing";
 import { POSTS } from "@/content/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {

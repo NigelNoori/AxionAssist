@@ -115,7 +115,7 @@ export function DashboardShell({
           <div className="font-medium">Need a hand?</div>
           <p className="mt-1 text-slate-600 dark:text-zinc-400">Your Axion team is a message away.</p>
           <div className="mt-2.5 flex flex-col gap-1.5">
-            <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#008A7E] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
+            <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#007A70] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
             <a href={`tel:${SITE.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400"><Phone className="w-3.5 h-3.5" /> {SITE.phone}</a>
           </div>
         </div>

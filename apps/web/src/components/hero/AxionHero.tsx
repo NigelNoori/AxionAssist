@@ -91,7 +91,7 @@ function Chapter({ chapter, progress, align }: { chapter: (typeof CHAPTERS)[numb
     >
       <div className="ltr-row max-w-[1320px] w-full mx-auto flex" style={{ justifyContent: align === "left" ? "flex-start" : "flex-end" }}>
         <div className="w-full md:max-w-md rounded-3xl border border-[#D5E1E3]/80 dark:border-[#22222C] bg-white/70 dark:bg-[#0B0B10]/60 backdrop-blur-xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(11,18,21,0.08)] dark:shadow-[0_0_60px_rgba(0,229,209,0.06)]">
-          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1]">
+          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#007A70] dark:text-[#00E5D1]">
             <span className="w-9 h-9 rounded-xl border border-[#008A7E]/30 dark:border-[#00E5D1]/30 bg-[#00E5D1]/10 flex items-center justify-center">
               <Icon className="w-4 h-4" />
             </span>
@@ -193,11 +193,12 @@ export function AxionHero() {
     let disposed = false;
     let handle: AxionSceneHandle | null = null;
     let io: IntersectionObserver | null = null;
-    (async () => {
+    const start = async () => {
       const mod = await import("./axionScene");
       if (disposed || !canvasRef.current) return;
       const support = mod.detectWebGL();
-      if (!support.ok) {
+      // No GPU (software rendering) — the animated SVG logo is smoother and much lighter.
+      if (!support.ok || support.software) {
         setWebgl("off");
         return;
       }
@@ -216,9 +217,14 @@ export function AxionHero() {
       } catch {
         setWebgl("off");
       }
-    })();
+    };
+    // Let the page paint and become interactive first, then build the 3D scene.
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idle = hasIdle ? window.requestIdleCallback(() => void start(), { timeout: 1200 }) : window.setTimeout(() => void start(), 300);
     return () => {
       disposed = true;
+      if (hasIdle) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       io?.disconnect();
       handle?.dispose();
       sceneRef.current = null;
@@ -306,7 +312,7 @@ export function AxionHero() {
           style={{ opacity: finaleOpacity, y: finaleY, pointerEvents: finalePointer }}
           className="absolute inset-x-0 bottom-[9vh] px-6 text-center"
         >
-          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#008A7E] dark:text-[#00E5D1]">Local · Simple · No long contracts</p>
+          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#007A70] dark:text-[#00E5D1]">Local · Simple · No long contracts</p>
           <h2 className="mt-3 font-heading text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#0B1215] dark:text-white">
             Let’s grow your <span className="text-axion-gradient">business</span>.
           </h2>
@@ -315,7 +321,7 @@ export function AxionHero() {
               Book a Free Call <ArrowRight className="w-4 h-4" />
             </MagneticButton>
             <MagneticButton variant="glass" size="lg" onClick={() => (window.location.href = "/pricing")}>
-              <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> See pricing
+              <Sparkles className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> See pricing
             </MagneticButton>
           </div>
         </motion.div>
@@ -337,7 +343,7 @@ export function AxionHero() {
           className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-slate-500 dark:text-zinc-400"
         >
           SCROLL TO EXPLORE
-          <ArrowDown className="w-4 h-4 animate-bounce text-[#008A7E] dark:text-[#00E5D1]" />
+          <ArrowDown className="w-4 h-4 animate-bounce text-[#007A70] dark:text-[#00E5D1]" />
         </motion.div>
       </div>
     </section>
@@ -367,13 +373,13 @@ function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void })
           Get a Free Quote <ArrowRight className="w-4 h-4" />
         </MagneticButton>
         <MagneticButton variant="glass" size="lg" onClick={onAi}>
-          <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try Our AI Assistant
+          <Sparkles className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> Try Our AI Assistant
         </MagneticButton>
       </div>
       <div className="hidden sm:flex pt-5 border-t border-[#D5E1E3] dark:border-[#22222C] flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#0B1215] dark:text-zinc-200">
-        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Live in 2–3 weeks</span>
-        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Answers 24/7</span>
-        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Data hosted in Canada</span>
+        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Live in 2–3 weeks</span>
+        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Answers 24/7</span>
+        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Data hosted in Canada</span>
       </div>
     </motion.div>
   );

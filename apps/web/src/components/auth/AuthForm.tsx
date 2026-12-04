@@ -94,7 +94,7 @@ export function AuthForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string 
       )}
 
       <p className="mt-6 text-sm text-slate-600 dark:text-zinc-400">
-        Not a client yet? <Link href="/book" className="font-medium text-[#008A7E] dark:text-[#00E5D1]">Book a free call</Link> ·{" "}
+        Not a client yet? <Link href="/book" className="font-medium text-[#007A70] dark:text-[#00E5D1]">Book a free call</Link> ·{" "}
         <Link href="/forgot-password" className="hover:underline">Forgot password?</Link>
       </p>
       <p className="mt-3 text-xs text-slate-500 dark:text-zinc-500">

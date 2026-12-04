@@ -27,7 +27,7 @@ export function ReviewsView({ reviews: initial }: { reviews: Review[] }) {
           <p className="mt-3 text-sm">{r.text}</p>
           {!r.replied && (
             <div className="mt-4 rounded-xl border border-[#00E5D1]/30 bg-[#00E5D1]/6 p-3">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#008A7E] dark:text-[#00E5D1]"><Sparkles className="w-3.5 h-3.5" /> Suggested reply — edit before posting</div>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#007A70] dark:text-[#00E5D1]"><Sparkles className="w-3.5 h-3.5" /> Suggested reply — edit before posting</div>
               <label htmlFor={`d-${r.id}`} className="sr-only">Reply to {r.author}</label>
               <textarea id={`d-${r.id}`} rows={3} value={drafts[r.id]} onChange={(e) => setDrafts((d) => ({ ...d, [r.id]: e.target.value }))} className="mt-2 w-full rounded-lg border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] px-3 py-2 text-sm outline-none focus:border-[#00E5D1]" />
               <button onClick={() => setReviews((all) => all.map((x) => (x.id === r.id ? { ...x, replied: true } : x)))} className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00E5D1] text-[#070709] text-sm font-semibold cursor-pointer"><Check className="w-4 h-4" /> Post reply on Google</button>
