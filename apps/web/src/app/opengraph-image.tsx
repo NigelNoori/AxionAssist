@@ -11,17 +11,17 @@ export default async function OpengraphImage() {
   const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "radial-gradient(circle at 75% 35%, rgba(0,229,209,0.22), #040708 60%)", color: "#F4F4F6" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "radial-gradient(circle at 75% 35%, rgba(47,188,208,0.2), #0B1117 62%)", color: "#F4F4F6" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={markSrc} width={132} height={132} alt="" />
           <div style={{ display: "flex", fontSize: 64, letterSpacing: -1.5 }}>
             <span style={{ fontWeight: 700 }}>Oculon</span>
-            <span style={{ marginLeft: 18, color: "#00E5D1" }}>Studio</span>
+            <span style={{ marginLeft: 18, color: "#2FBCD0" }}>Studio</span>
           </div>
         </div>
         <div style={{ marginTop: 56, fontSize: 74, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>Vision in Motion.</div>
-        <div style={{ fontSize: 74, fontWeight: 700, letterSpacing: -2, color: "#00E5D1" }}>Intelligence at Work.</div>
+        <div style={{ fontSize: 74, fontWeight: 700, letterSpacing: -2, color: "#2FBCD0" }}>Intelligence at Work.</div>
         <div style={{ marginTop: 28, fontSize: 28, color: "#A1A1AA" }}>Based in Calgary · Websites with 3D & motion · AI agents that work 24/7</div>
       </div>
     ),

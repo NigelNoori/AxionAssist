@@ -1,22 +1,84 @@
-import { useId } from "react";
-
 /**
  * Oculon Studio logo.
  *
- * The mark is a geometric "O": an optical lens ring crossed by a tilted 3D
- * orbital ring, in glowing turquoise on a deep dark tile. The orbit passes
- * behind the lens at the top and in front of it at the bottom, which gives the
- * flat mark its depth. Everything is inline SVG, so it stays sharp at any size
- * and needs no image files.
+ * Vector version of the official logo: a camera iris inside an "eye" lens,
+ * crossed by orbit paths and framed by a ring with crosshair ticks, in cyan
+ * and slate on a deep navy tile.
  *
- * The same artwork as a file is /public/brand/oculon-mark.svg. The favicon
- * (src/app/icon.png), app icon (src/app/apple-icon.png) and
- * /public/brand/oculon-mark-512.png are PNG exports of that file — re-export
- * them if the mark ever changes.
+ * Two levels of detail:
+ *  - "full"   — the complete artwork, used at 64 px and up.
+ *  - "simple" — outer ring, eye, iris ring and centre only. Fine lines
+ *               blur together below ~64 px, so headers, favicons and other
+ *               small spots use this one.
+ * `detail="auto"` (the default) picks by size.
+ *
+ * The same artwork as files: /public/brand/oculon-mark.svg (full),
+ * /public/brand/oculon-mark-simple.svg, and the original artwork
+ * /public/brand/oculon-logo-original.webp. The favicon (src/app/icon.png),
+ * app icon (src/app/apple-icon.png) and /public/brand/oculon-mark-512.png are
+ * PNG exports — re-export them if the logo changes.
  */
 
 export const BRAND_NAME = "Oculon Studio";
 export const BRAND_TAGLINE = "Vision in Motion. Intelligence at Work.";
+
+const BG = "#131B22";
+const CYAN = "#2FBCD0";
+const SLATE = "#7690A6";
+const TICK = "#8EA3B6";
+const MIST = "#98B1C0";
+
+const TILE = <rect x="-240" y="-240" width="480" height="480" rx="108" fill={BG} stroke={CYAN} strokeOpacity="0.18" strokeWidth="3" />;
+const LOBE = "M0 -112C-108 -206 -206 -108 -113 0";
+
+function FullArt({ tile }: { tile: boolean }) {
+  return (
+    <>
+      {tile && TILE}
+      <g stroke={TICK} strokeWidth="2.2" strokeLinecap="round">
+        <path d="M0 -222V-168M0 168V222M-222 0H-168M168 0H222" />
+      </g>
+      <g fill="none" stroke={SLATE} strokeWidth="2.2">
+        {[0, 90, 180, 270].map((a) => (
+          <path key={a} d={LOBE} transform={`rotate(${a})`} />
+        ))}
+        <ellipse rx="103" ry="193" />
+      </g>
+      <path d="M-194 0A235.5 235.5 0 0 1 194 0A235.5 235.5 0 0 1 -194 0Z" fill="none" stroke={CYAN} strokeWidth="2.4" />
+      <circle r="194" fill="none" stroke={CYAN} strokeWidth="4.4" />
+      <circle r="101" fill={BG} />
+      <path
+        d="M55.1 14.8Q77.0 -29.9 76.6 -65.8M14.8 55.1Q64.4 51.8 95.3 33.5M-40.3 40.3Q-12.7 81.6 18.7 99.3M-55.1 -14.8Q-77.0 29.9 -76.6 65.8M-14.8 -55.1Q-64.4 -51.8 -95.3 -33.5M40.3 -40.3Q12.7 -81.6 -18.7 -99.3"
+        fill="none"
+        stroke={CYAN}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle r="101" fill="none" stroke={CYAN} strokeWidth="6.5" />
+      <circle r="57" fill={BG} stroke={MIST} strokeWidth="5" />
+      <circle r="12.5" fill={CYAN} />
+      <g fill={SLATE}>
+        <circle cy="-112" r="5.5" />
+        <circle cy="112" r="5.5" />
+        <circle cx="-113" r="5.5" />
+        <circle cx="113" r="5.5" />
+      </g>
+    </>
+  );
+}
+
+function SimpleArt({ tile }: { tile: boolean }) {
+  return (
+    <>
+      {tile && TILE}
+      <path d="M-188 0A235.5 235.5 0 0 1 188 0A235.5 235.5 0 0 1 -188 0Z" fill="none" stroke={SLATE} strokeWidth="12" />
+      <circle r="188" fill="none" stroke={CYAN} strokeWidth="20" />
+      <circle r="104" fill={BG} stroke={CYAN} strokeWidth="22" />
+      <circle r="50" fill="none" stroke={MIST} strokeWidth="16" />
+      <circle r="20" fill={CYAN} />
+    </>
+  );
+}
 
 type MarkProps = {
   /** Width and height in px. */
@@ -24,82 +86,26 @@ type MarkProps = {
   className?: string;
   /** Accessible name. Pass "" when the mark sits next to visible brand text. */
   title?: string;
-  /** Leave out the dark tile (for use on an already-dark surface). */
+  /** Leave out the navy tile. Only for surfaces that are already dark. */
   bare?: boolean;
+  detail?: "auto" | "full" | "simple";
 };
 
-/** The lens / orbital-ring "O" mark. */
-export function OculonMark({ size = 40, className = "", title = BRAND_NAME, bare = false }: MarkProps) {
-  const id = useId().replace(/:/g, "");
-  const ring = `oc-ring-${id}`;
-  const glow = `oc-glow-${id}`;
-  const tile = `oc-tile-${id}`;
-  const core = `oc-core-${id}`;
-  // Orbit: ellipse rx 27, ry 8.5, tilted -28° around the centre.
-  const orbit = "rotate(-28 32 32)";
+/** The Oculon logo mark. */
+export function OculonMark({ size = 40, className = "", title = BRAND_NAME, bare = false, detail = "auto" }: MarkProps) {
+  const full = detail === "full" || (detail === "auto" && size >= 64);
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 64 64"
+      viewBox="-240 -240 480 480"
       className={`shrink-0 ${className}`}
       role={title ? "img" : undefined}
       aria-label={title || undefined}
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      <defs>
-        <linearGradient id={ring} x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#B5FFF8" />
-          <stop offset="0.45" stopColor="#00E5D1" />
-          <stop offset="1" stopColor="#00A396" />
-        </linearGradient>
-        <radialGradient id={tile} cx="0.5" cy="0.42" r="0.75">
-          <stop offset="0" stopColor="#0E2A2C" />
-          <stop offset="0.55" stopColor="#071214" />
-          <stop offset="1" stopColor="#030607" />
-        </radialGradient>
-        <radialGradient id={core} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#00E5D1" stopOpacity="0.32" />
-          <stop offset="1" stopColor="#00E5D1" stopOpacity="0" />
-        </radialGradient>
-        <filter id={glow} x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="1.8" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {!bare && (
-        <rect x="0.5" y="0.5" width="63" height="63" rx="15" fill={`url(#${tile})`} stroke="#00E5D1" strokeOpacity="0.22" />
-      )}
-
-      {/* Lens glow */}
-      <circle cx="32" cy="32" r="15" fill={`url(#${core})`} />
-
-      {/* Orbit, back half (behind the lens) */}
-      <ellipse cx="32" cy="32" rx="27" ry="8.5" transform={orbit} fill="none" stroke="#00E5D1" strokeOpacity="0.35" strokeWidth="1.4" />
-
-      {/* The "O" — lens ring */}
-      <circle cx="32" cy="32" r="17" fill="none" stroke={`url(#${ring})`} strokeWidth="6" filter={`url(#${glow})`} />
-
-      {/* Orbit, front half (passes over the lens) */}
-      <path
-        d="M5 32 A27 8.5 0 0 0 59 32"
-        transform={orbit}
-        fill="none"
-        stroke="#7DFFF4"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        filter={`url(#${glow})`}
-      />
-
-      {/* Inner lens element + highlight */}
-      <circle cx="32" cy="32" r="9.5" fill="none" stroke="#7DFFF4" strokeOpacity="0.45" strokeWidth="0.9" />
-      <path d="M25.2 27.4 A8 8 0 0 1 30.6 24.1" fill="none" stroke="#FFFFFF" strokeOpacity="0.75" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="32" cy="32" r="2.4" fill="#7DFFF4" />
+      {full ? <FullArt tile={!bare} /> : <SimpleArt tile={!bare} />}
     </svg>
   );
 }
@@ -114,8 +120,8 @@ export function OculonWordmark({ height = 18, className = "" }: { height?: numbe
       style={{ fontSize: Math.round(height * 1.12), fontFamily: "var(--font-space-grotesk), var(--font-heading)" }}
       dir="ltr"
     >
-      <span className="font-semibold tracking-[-0.02em] text-[#0B1215] dark:text-white">Oculon</span>
-      <span className="font-normal tracking-[0.02em] text-[#007A70] dark:text-[#00E5D1]">Studio</span>
+      <span className="font-semibold tracking-[-0.02em] text-[#131B22] dark:text-white">Oculon</span>
+      <span className="font-normal tracking-[0.02em] text-[#11788A] dark:text-[#2FBCD0]">Studio</span>
     </span>
   );
 }

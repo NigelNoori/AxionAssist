@@ -58,7 +58,7 @@ Everything runs on **one VPS in Canada** (Docker Compose), so customer data stay
 
 <img src="docs/screenshots/01-hero.jpg" alt="Home page hero with headline and 3D logo" />
 
-The first screen: “Websites & AI assistants for Calgary small businesses”, two calls to action (**Get a Free Quote**, **Try Our AI Assistant**) and the Oculon "O" as a **real-time 3D object** (Three.js): a glossy lens ring crossed by a glowing turquoise orbital ring. As you scroll, the hero stays pinned and plays three chapters, with giant outlined words (BUILD · ANSWER · GROW) sliding past at a different depth:
+The first screen: “Websites & AI assistants for Calgary small businesses”, two calls to action (**Get a Free Quote**, **Try Our AI Assistant**) and the Oculon logo as a **real-time 3D object** (Three.js), built from the same rings, orbits and iris as the 2D mark. As you scroll, the hero stays pinned and plays three chapters, with giant outlined words (BUILD · ANSWER · GROW) sliding past at a different depth:
 
 | 01 Build | 02 Answer | Finale |
 |---|---|---|
@@ -326,7 +326,7 @@ Rules: new passwords need 12+ characters with a letter and a number, can't conta
 | Charcoal / Hairline | `#111116` / `#22222C` | Dark surfaces and borders |
 | Mist / Line | `#F5F8F8` / `#D5E1E3` | Light-mode background and borders |
 
-**Logo:** a minimalist geometric "O" — an optical lens ring crossed by a tilted 3D orbital ring, in glowing turquoise on a deep dark tile. It is an inline SVG component (`src/components/brand/OculonLogo.tsx`) with the wordmark "Oculon Studio" set in Space Grotesk. The same artwork as a file is `apps/web/public/brand/oculon-mark.svg`; the favicon, app icon and social image are PNG exports of it.
+**Logo:** the official Oculon mark — a camera iris inside an "eye" lens, crossed by orbit paths and framed by a ring with crosshair ticks, in cyan (`#2FBCD0`) and slate on a deep navy tile (`#131B22`). It is redrawn as an inline SVG component (`src/components/brand/OculonLogo.tsx`) with two levels of detail: the full artwork from 64 px up, and a simplified version (ring, eye, iris, centre) for the header and favicon, where fine lines would blur. Files: `apps/web/public/brand/oculon-mark.svg`, `oculon-mark-simple.svg` and the original artwork `oculon-logo-original.webp`. The wordmark "Oculon Studio" is set in Space Grotesk.
 
 **Tagline:** *Vision in Motion. Intelligence at Work.*
 
@@ -487,7 +487,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 | **Nov 29, 2026** | Planning: tech stack, page list, fonts (Space Grotesk + Inter + JetBrains Mono), own VPS in Canada with Postgres + pgvector. |
 | **Nov 30, 2026** | Full rebuild on Next.js 16 + Turborepo (branch `feat/nextjs-platform`):<br/>• name fixed from "Axoin" to "Axion", logo recreated in SVG<br/>• new 3D scroll-story hero<br/>• ~30 marketing pages<br/>• auth, dashboard and admin<br/>• AI chat, agents service, Stripe, VPS infrastructure and docs |
 | **Dec 2, 2026** | Refocus on **Calgary small businesses**:<br/>• real logo artwork (PNG light/dark) and 3D curves traced from it<br/>• new copy, services, packages and blog<br/>• removed case studies, docs, careers, changelog, integrations, signup, credits<br/>• new client dashboard (inbox, leads, reviews, assistants, website progress, business info, requests)<br/>• admin panel with password login for two admins (Nigel, Omid) |
-| **Dec 4, 2026** | Rebrand from Axion Assist to **Oculon Studio** (oculonstudio.com):<br/>• new lens / orbital-ring "O" logo, favicon, app icon and social image<br/>• tagline "Vision in Motion. Intelligence at Work."<br/>• 3D hero rebuilt around the new mark<br/>• all text, emails, legal pages and French/Farsi translations updated |
+| **Dec 4, 2026** | Rebrand from Axion Assist to **Oculon Studio** (oculonstudio.com):<br/>• new Oculon logo (iris, eye lens and orbits) as SVG, favicon, app icon and social image<br/>• tagline "Vision in Motion. Intelligence at Work."<br/>• 3D hero rebuilt around the new mark<br/>• all text, emails, legal pages and French/Farsi translations updated |
 
 ---
 
