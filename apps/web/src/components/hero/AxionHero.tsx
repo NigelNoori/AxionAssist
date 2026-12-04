@@ -104,8 +104,9 @@ function Chapter({ chapter, progress, align }: { chapter: (typeof CHAPTERS)[numb
           </h2>
           <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-zinc-300">{chapter.body}</p>
 
+          {/* Terminal log: kept exactly as designed in every language — left-to-right, never translated. */}
           {chapter.key === "automate" && (
-            <div className="hidden sm:block mt-5 rounded-2xl bg-[#070709] border border-[#22222C] p-4 font-mono text-[12px] leading-[1.7] text-[#B8FFF8] min-h-[150px]">
+            <div translate="no" dir="ltr" lang="en" className="hidden sm:block mt-5 rounded-2xl bg-[#070709] border border-[#22222C] p-4 font-mono text-[12px] leading-[1.7] text-[#B8FFF8] min-h-[150px] text-left">
               {AGENT_LOG.slice(0, visibleLines).map((line) => (
                 <div key={line} className={line.startsWith("✓") ? "text-[#00E5D1]" : ""}>
                   {line}
