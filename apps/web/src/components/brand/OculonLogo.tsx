@@ -24,10 +24,11 @@ export const BRAND_NAME = "Oculon Studio";
 export const BRAND_TAGLINE = "Vision in Motion. Intelligence at Work.";
 
 const BG = "#131B22";
-const CYAN = "#2FBCD0";
-const SLATE = "#7690A6";
-const TICK = "#8EA3B6";
-const MIST = "#98B1C0";
+const CYAN = "#18BFD5";
+const PETAL = "#3BB6CB";
+const SLATE = "#74A6BA";
+const TICK = "#82A9B8";
+const MIST = "#84BFD2";
 
 const TILE = <rect x="-240" y="-240" width="480" height="480" rx="108" fill={BG} stroke={CYAN} strokeOpacity="0.18" strokeWidth="3" />;
 const LOBE = "M0 -112C-108 -206 -206 -108 -113 0";
@@ -39,11 +40,11 @@ function FullArt({ tile }: { tile: boolean }) {
       <g stroke={TICK} strokeWidth="2.2" strokeLinecap="round">
         <path d="M0 -222V-168M0 168V222M-222 0H-168M168 0H222" />
       </g>
-      <g fill="none" stroke={SLATE} strokeWidth="2.2">
+      <g fill="none" stroke={PETAL} strokeWidth="2.2">
         {[0, 90, 180, 270].map((a) => (
           <path key={a} d={LOBE} transform={`rotate(${a})`} />
         ))}
-        <ellipse rx="103" ry="193" />
+        <ellipse rx="103" ry="193" stroke={SLATE} />
       </g>
       <path d="M-194 0A235.5 235.5 0 0 1 194 0A235.5 235.5 0 0 1 -194 0Z" fill="none" stroke={CYAN} strokeWidth="2.4" />
       <circle r="194" fill="none" stroke={CYAN} strokeWidth="4.4" />
@@ -121,7 +122,7 @@ export function OculonWordmark({ height = 18, className = "" }: { height?: numbe
       dir="ltr"
     >
       <span className="font-semibold tracking-[-0.02em] text-[#131B22] dark:text-white">Oculon</span>
-      <span className="font-normal tracking-[0.02em] text-[#11788A] dark:text-[#2FBCD0]">Studio</span>
+      <span className="font-normal tracking-[0.02em] text-[#0E7C8C] dark:text-[#18BFD5]">Studio</span>
     </span>
   );
 }

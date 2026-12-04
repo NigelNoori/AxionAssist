@@ -26,12 +26,12 @@ export interface AxionSceneHandle {
   dispose: () => void;
 }
 
-const TEAL = new THREE.Color("#2FBCD0"); // logo cyan
+const TEAL = new THREE.Color("#18BFD5"); // logo cyan
 const TEAL_DEEP = new THREE.Color("#11788A");
-const SLATE = new THREE.Color("#7690A6");
-const SLATE_DEEP = new THREE.Color("#4E6579");
-const MIST = new THREE.Color("#98B1C0");
-const MIST_DEEP = new THREE.Color("#5F7889");
+const SLATE = new THREE.Color("#74A6BA");
+const SLATE_DEEP = new THREE.Color("#4F8193");
+const MIST = new THREE.Color("#84BFD2");
+const MIST_DEEP = new THREE.Color("#4E8FA3");
 
 // The 2D logo is drawn on a 480 px grid; U maps its pixels to world units (outer ring r 194 px).
 const U = 0.0095;

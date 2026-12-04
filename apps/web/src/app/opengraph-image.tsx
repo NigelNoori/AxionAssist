@@ -17,11 +17,11 @@ export default async function OpengraphImage() {
           <img src={markSrc} width={132} height={132} alt="" />
           <div style={{ display: "flex", fontSize: 64, letterSpacing: -1.5 }}>
             <span style={{ fontWeight: 700 }}>Oculon</span>
-            <span style={{ marginLeft: 18, color: "#2FBCD0" }}>Studio</span>
+            <span style={{ marginLeft: 18, color: "#18BFD5" }}>Studio</span>
           </div>
         </div>
         <div style={{ marginTop: 56, fontSize: 74, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>Vision in Motion.</div>
-        <div style={{ fontSize: 74, fontWeight: 700, letterSpacing: -2, color: "#2FBCD0" }}>Intelligence at Work.</div>
+        <div style={{ fontSize: 74, fontWeight: 700, letterSpacing: -2, color: "#18BFD5" }}>Intelligence at Work.</div>
         <div style={{ marginTop: 28, fontSize: 28, color: "#A1A1AA" }}>Based in Calgary · Websites with 3D & motion · AI agents that work 24/7</div>
       </div>
     ),
