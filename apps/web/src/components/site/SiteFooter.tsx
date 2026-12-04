@@ -9,12 +9,12 @@ const COLUMNS = [
   {
     title: "Services",
     links: [
-      { label: "Websites", href: "/services/websites" },
-      { label: "AI Chat Assistant", href: "/services/ai-chatbots" },
-      { label: "Phone & Text Receptionist", href: "/services/ai-receptionist" },
-      { label: "Google Reviews", href: "/services/google-reviews" },
-      { label: "Social Media Assistant", href: "/services/social-media" },
-      { label: "Local SEO & Marketing", href: "/services/local-marketing" },
+      { label: "Web Engineering", href: "/services/websites" },
+      { label: "Website Chatbot", href: "/services/ai-chatbots" },
+      { label: "Phone & SMS Receptionist", href: "/services/ai-receptionist" },
+      { label: "Review & Reputation Agent", href: "/services/google-reviews" },
+      { label: "Social Media Agent", href: "/services/social-media" },
+      { label: "Marketing & Follow-Up Agent", href: "/services/ai-follow-up" },
     ],
   },
   {

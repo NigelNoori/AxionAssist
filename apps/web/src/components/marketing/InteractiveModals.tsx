@@ -6,6 +6,14 @@ import React, { useState } from "react";
 import { X, CheckCircle2, ArrowRight, Clock, Layers } from "lucide-react";
 import { InsightArticle, ShowcaseProject } from "@/data/siteData";
 import { MagneticButton } from "./MagneticButton";
+import { AI_AGENTS, WEB_TIERS } from "@/data/marketing";
+
+const QUOTE_OPTIONS = [
+  ...WEB_TIERS.map((t) => `Website — ${t.name}`),
+  ...AI_AGENTS.map((a) => a.name),
+  "Website + AI agent bundle (Founding Client Launch Offer)",
+  "Not sure yet",
+];
 
 interface ProjectQuoteModalProps {
   isOpen: boolean;
@@ -167,12 +175,9 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                     onChange={(e) => setService(e.target.value)}
                     className={inputCls}
                   >
-                    <option value="New website">New website</option>
-                    <option value="Website + AI assistant">Website + AI assistant</option>
-                    <option value="AI chat assistant">AI chat assistant</option>
-                    <option value="AI phone & text receptionist">AI phone &amp; text receptionist</option>
-                    <option value="Google reviews">Google reviews</option>
-                    <option value="Local SEO & marketing">Local SEO &amp; marketing</option>
+                    {(QUOTE_OPTIONS.includes(service) ? QUOTE_OPTIONS : [service, ...QUOTE_OPTIONS]).map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
                   </select>
                 </div>
                 <div>
@@ -184,8 +189,9 @@ export const ProjectQuoteModal: React.FC<ProjectQuoteModalProps> = ({
                     onChange={(e) => setBudget(e.target.value)}
                     className={inputCls}
                   >
-                    <option value="Under $2,000">Under $2,000</option>
-                    <option value="$2,000 – $5,000">$2,000 – $5,000</option>
+                    <option value="Under $1,500">Under $1,500</option>
+                    <option value="$1,500 – $3,000">$1,500 – $3,000</option>
+                    <option value="$3,000 – $5,000">$3,000 – $5,000</option>
                     <option value="$5,000+">$5,000+</option>
                     <option value="Monthly plan only">Monthly plan only</option>
                     <option value="Not sure yet">Not sure yet</option>

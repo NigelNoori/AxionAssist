@@ -40,7 +40,7 @@ Axion Assist builds **websites and AI assistants for small businesses in Calgary
 
 | | What it is | Who uses it |
 |---|---|---|
-| **Marketing website** | Services (websites, AI chat, AI phone & text receptionist, AI social media assistant, Google reviews, local marketing), simple packages, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
+| **Marketing website** | Services in two categories — **Web Engineering (3D, Motion & Parallax)** and **Custom AI Agents & Automation** (website chatbot, AI phone & SMS receptionist, Google review agent, social media agent, marketing & follow-up agent) — launch-stage CAD pricing, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
 | **Client dashboard** (`/dashboard`) | One place for the owner to see what their website and assistants did: inbox of calls/texts/chats/forms/reviews, leads & bookings, review replies, assistant on/off, website progress, business info, requests, billing. | Each client business |
 | **Admin panel** (`/admin`) | The Axion team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients, billing & revenue, settings. | The Axion team (2 admins) |
 
@@ -85,14 +85,14 @@ Industries strip → the problems small businesses have and how we fix them → 
 | Pricing | Blog post |
 |---|---|
 | <img src="docs/screenshots/12-pricing.jpg" alt="Pricing page" /> | <img src="docs/screenshots/13-blog-post.jpg" alt="Blog post" /> |
-| Starter / Growth / Pro packages (setup + monthly), add-ons, FAQ. CAD + GST. **Prices are placeholders — set your own in `src/data/marketing.ts`.** | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
+| Two tabs: **Web Engineering** (Portfolio & Academic Launchpad $750–$1,500 · Starter Business Website $1,500–$3,000 · Interactive 3D & Motion Experience $2,500–$4,500, plus 3D upgrade from +$750 and a $50–$100/mo care plan) and **AI Agents** (5 agents, setup from $450–$900 + $60–$120/mo). Founding Client Launch Offer banner (15% off a website + chatbot or review agent bundle). All CAD + GST. Edit prices in `src/data/marketing.ts`. | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
 
 | About | Contact |
 |---|---|
 | <img src="docs/screenshots/14-about.jpg" alt="About page" /> | <img src="docs/screenshots/15-contact.jpg" alt="Contact page" /> |
-| Local, plain-language, why us. | Quote form (saves a lead + emails you), phone, free 20-minute call. |
+| Local, plain-language, why us. | Quote form (saves a lead + emails you), phone, free 15-minute call. |
 
-**Booking calendar (`/book`):** visitors pick a day on a month calendar — each day shows **Available**, **Some times booked** (with how many left), **Fully booked** or **Closed** — then a time (20-minute calls, Mon–Fri, Calgary time) and their details. The time is held as a request until the team RSVPs in the admin panel. Visitors only see which times are taken, never who booked them.
+**Booking calendar (`/book`):** visitors pick a day on a month calendar — each day shows **Available**, **Some times booked** (with how many left), **Fully booked** or **Closed** — then a time (15-minute calls, Mon–Fri, Calgary time) and their details. The time is held as a request until the team RSVPs in the admin panel. Visitors only see which times are taken, never who booked them.
 
 **Site-wide:** AI assistant bubble (answers questions, quotes packages, captures leads), free-quote pop-up, newsletter, cookie consent (analytics only after “Accept all”), LocalBusiness structured data for Calgary, sitemap, robots.txt, Open Graph image, branded 404/500.
 

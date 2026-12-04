@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { SERVICES, getService } from "@/data/marketing";
+import { LISTED_SERVICES, SERVICES, getService } from "@/data/marketing";
+import { WebExtrasBanner, WebTierGrid } from "@/components/marketing/PricingSections";
 import { Card, CtaBanner, Faq, PageHero, Section } from "@/components/site/PageParts";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const service = getService((await params).slug);
   if (!service) notFound();
-  const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const others = LISTED_SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -45,6 +46,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           ))}
         </ul>
       </PageHero>
+
+      {service.slug === "websites" && (
+        <Section eyebrow="Packages · CAD" title="Web engineering pricing">
+          <WebTierGrid />
+          <WebExtrasBanner />
+        </Section>
+      )}
 
       <Section eyebrow="What you get" title="Features">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

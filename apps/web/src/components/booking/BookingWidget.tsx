@@ -65,7 +65,7 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
           <p className="mt-3 text-sm text-slate-500 dark:text-zinc-400">Choose a highlighted day on the calendar. Times are Calgary time (MT).</p>
         ) : (
           <>
-            <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{prettyDay(day)} · 20-minute video or phone call</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{prettyDay(day)} · 15-minute video or phone call</p>
             <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2">
               {SLOTS.map((s) => {
                 const free = slots.includes(s);
@@ -121,7 +121,7 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
             <button disabled={pending} className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] disabled:opacity-60 cursor-pointer">
               {pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <CalendarCheck className="w-4 h-4" />} Request {prettySlot(slot)} on {prettyDay(day, { month: "short", day: "numeric" })}
             </button>
-            <p className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400"><Clock className="w-3.5 h-3.5" /> 20 minutes <Video className="w-3.5 h-3.5 ms-2" /> Video or phone · free, no obligation</p>
+            <p className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400"><Clock className="w-3.5 h-3.5" /> 15 minutes <Video className="w-3.5 h-3.5 ms-2" /> Video or phone · free, no obligation</p>
           </form>
         )}
       </section>

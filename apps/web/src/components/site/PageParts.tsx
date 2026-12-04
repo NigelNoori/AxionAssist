@@ -91,7 +91,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 
 export function CtaBanner({
   title = "Ready to stop missing customers?",
-  body = "Book a free 20-minute call. We’ll show you what we’d do for your business — no obligation.",
+  body = "Book a free 15-minute call. We’ll show you what we’d do for your business — no obligation.",
 }: {
   title?: string;
   body?: string;

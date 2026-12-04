@@ -6,7 +6,7 @@
  * NOTE: prices are starting points — set your real numbers before launch.
  */
 
-export type ServiceSlug = "websites" | "ai-chatbots" | "ai-receptionist" | "google-reviews" | "social-media" | "local-marketing";
+export type ServiceSlug = "websites" | "ai-chatbots" | "ai-receptionist" | "google-reviews" | "social-media" | "ai-follow-up" | "local-marketing";
 
 export interface Service {
   slug: ServiceSlug;
@@ -14,26 +14,33 @@ export interface Service {
   short: string;
   headline: string;
   intro: string;
-  icon: "globe" | "message" | "phone" | "star" | "share" | "megaphone";
+  icon: "globe" | "message" | "phone" | "star" | "share" | "mail" | "megaphone";
   benefits: string[];
   features: { title: string; body: string }[];
   howItWorks: { title: string; body: string }[];
   goodFor: string[];
   faqs: { q: string; a: string }[];
+  /** Website: one-time price. AI agents: one-time setup price. */
   priceFrom: string;
   priceNote: string;
+  /** AI agents only: monthly price after setup, e.g. "$75". */
+  monthly?: string;
+  /** AI agents only: what the agent does, shown on the pricing cards. */
+  capabilities?: string[];
+  /** false = page exists but isn't listed on the home, services or pricing pages. */
+  listed?: boolean;
 }
 
 export const SERVICES: Service[] = [
   {
     slug: "websites",
-    name: "Websites",
-    short: "Fast, mobile-friendly websites that get you found on Google and turn visitors into calls and bookings.",
-    headline: "A website that brings in customers, not just looks nice",
+    name: "Web Engineering (3D, Motion & Parallax)",
+    short: "Custom websites with smooth scrolling, parallax and interactive 3D — from academic portfolios to small business sites.",
+    headline: "Websites that move, load fast and bring in customers",
     intro:
-      "We design and build modern websites for Calgary small businesses: quick to load, easy to read on a phone, set up for local Google searches, and connected to your bookings, reviews and AI assistant.",
+      "We design and engineer custom websites for researchers, creatives, small businesses and startups: smooth scroll and parallax, subtle motion, optional interactive 3D, quick to load, easy to read on a phone, and set up for Google.",
     icon: "globe",
-    benefits: ["Live in 2–3 weeks", "Built for phones first", "Set up for local Google search", "You own it, no lock-in"],
+    benefits: ["Live in 1–3 weeks", "Smooth scroll & parallax", "Optional interactive 3D", "You own it, no lock-in"],
     features: [
       { title: "Custom design", body: "Your brand, your photos, your services — no cookie-cutter template." },
       { title: "Local SEO setup", body: "Page titles, Google Business Profile link, map, service areas (Calgary, Airdrie, Okotoks, Cochrane…)." },
@@ -55,13 +62,13 @@ export const SERVICES: Service[] = [
       { q: "Can you redo my existing site?", a: "Yes — we can redesign it and keep your Google rankings by redirecting old pages." },
       { q: "What do I need to provide?", a: "Your logo, a few photos and a list of services. We can write the text for you." },
     ],
-    priceFrom: "$1,800",
-    priceNote: "one-time, plus $49/mo hosting & care",
+    priceFrom: "$750",
+    priceNote: "one-time · optional care plan $50–$100/mo",
   },
   {
     slug: "ai-chatbots",
-    name: "AI Chat Assistant",
-    short: "A friendly chat assistant on your website that answers questions 24/7, captures leads and books appointments.",
+    name: "24/7 Website & Lead Capture Chatbot",
+    short: "Trained on your business data to answer FAQs, qualify visitors, and book appointments directly into your calendar.",
     headline: "Answer every customer question — even at 11 pm",
     intro:
       "Your AI chat assistant knows your services, prices, hours and policies. It answers questions instantly, collects contact details from people who are ready to buy, and books appointments straight into your calendar.",
@@ -87,13 +94,15 @@ export const SERVICES: Service[] = [
       { q: "Does it work with my current website?", a: "Yes. We can add it to almost any website, including Wix, Squarespace and WordPress." },
       { q: "Can I see what it says?", a: "Yes — every conversation is in your dashboard inbox." },
     ],
-    priceFrom: "$149",
-    priceNote: "per month, setup included",
+    priceFrom: "$600",
+    priceNote: "setup + $75/mo",
+    monthly: "$75",
+    capabilities: ["Answers FAQs from your business data", "Qualifies visitors and captures leads", "Books appointments into your calendar", "Hands off to you when needed"],
   },
   {
     slug: "ai-receptionist",
-    name: "AI Phone & Text Receptionist",
-    short: "Never miss a call again. An AI receptionist answers calls and texts, books appointments and texts back missed callers.",
+    name: "AI Phone & Text (SMS) Receptionist",
+    short: "Answers missed calls and texts instantly, handles inquiries, routes urgent calls, and schedules bookings 24/7.",
     headline: "Never miss another call or text",
     intro:
       "When you're on a job, with a client or closed for the night, your AI receptionist picks up. It answers common questions, books appointments, takes messages and texts back anyone you missed — so the customer doesn't call your competitor.",
@@ -119,13 +128,15 @@ export const SERVICES: Service[] = [
       { q: "What if a caller wants a real person?", a: "It can transfer the call to you or take a detailed message." },
       { q: "Are calls recorded?", a: "Only if you turn it on. Callers hear a short notice when recording is on." },
     ],
-    priceFrom: "$249",
-    priceNote: "per month, includes 300 minutes",
+    priceFrom: "$900",
+    priceNote: "setup + $120/mo",
+    monthly: "$120",
+    capabilities: ["Answers missed calls and texts instantly", "Handles common inquiries", "Routes urgent calls to your cell", "Schedules bookings 24/7"],
   },
   {
     slug: "google-reviews",
-    name: "Google Reviews & Reputation",
-    short: "Get more 5-star Google reviews automatically and reply to every review in minutes.",
+    name: "Google Review & Reputation Agent",
+    short: "Automatically requests reviews from happy customers via SMS/email and drafts personalized, SEO-friendly replies to Google reviews.",
     headline: "More 5-star reviews, on autopilot",
     intro:
       "Happy customers rarely leave reviews unless you ask. We send a friendly text or email after each visit with a one-tap link to your Google review page, and draft polite replies to every review for you to approve.",
@@ -150,18 +161,20 @@ export const SERVICES: Service[] = [
       { q: "Is this allowed by Google?", a: "Yes. We ask every customer for an honest review and never offer rewards for reviews or filter who gets asked, in line with Google's rules." },
       { q: "Do I need special software?", a: "No. We work with most booking tools, or you can upload a customer list." },
     ],
-    priceFrom: "$99",
-    priceNote: "per month",
+    priceFrom: "$450",
+    priceNote: "setup + $60/mo",
+    monthly: "$60",
+    capabilities: ["Review requests by SMS and email", "One gentle reminder", "Personalized, SEO-friendly reply drafts", "Private feedback from unhappy customers"],
   },
   {
     slug: "social-media",
-    name: "AI Social Media Assistant",
-    short: "Replies to Facebook & Instagram messages and comments 24/7, and drafts posts for you to approve.",
-    headline: "Never leave a DM or comment unanswered",
+    name: "Social Media Content & Scheduling Agent",
+    short: "Generates on-brand posts, captions, and visual concepts tailored to your niche and schedules them across platforms.",
+    headline: "On-brand posts, written and scheduled for you",
     intro:
-      "Customers message you on Facebook and Instagram at all hours. Your AI social media assistant replies within seconds using your prices, hours and policies, turns questions into bookings and leads, and drafts on-brand posts each week that you approve with one tap.",
+      "Your social media agent learns your brand and niche, then generates posts, captions and visual concepts each week. You approve them with one tap and it schedules them across Facebook, Instagram and more. It can also answer DMs and comments using your prices, hours and policies.",
     icon: "share",
-    benefits: ["Instant replies to DMs", "Answers comments", "Weekly post drafts", "Leads sent to your inbox"],
+    benefits: ["On-brand posts & captions", "Visual concepts", "Scheduled across platforms", "Optional DM & comment replies"],
     features: [
       { title: "DM replies 24/7", body: "Answers Facebook Messenger and Instagram DMs in seconds, in your tone." },
       { title: "Comment replies", body: "Replies to common questions in comments and moves sales chats to DMs." },
@@ -182,11 +195,48 @@ export const SERVICES: Service[] = [
       { q: "Which platforms does it work on?", a: "Facebook and Instagram to start. Google Business messages and TikTok comments can be added on request." },
       { q: "What if someone is upset?", a: "Complaints and sensitive messages are flagged to you right away instead of getting an AI reply." },
     ],
-    priceFrom: "$199",
-    priceNote: "per month, setup included",
+    priceFrom: "$500",
+    priceNote: "setup + $80/mo",
+    monthly: "$80",
+    capabilities: ["Posts and captions in your brand voice", "Visual concepts for each post", "Scheduling across platforms", "You approve before anything goes live"],
+  },
+  {
+    slug: "ai-follow-up",
+    name: "AI Marketing & Follow-Up Agent",
+    short: "Automates email/SMS lead nurturing campaigns, re-engages past leads, and tracks campaign conversions.",
+    headline: "Every lead followed up — automatically",
+    intro:
+      "Most leads don't buy on the first contact. Your follow-up agent sends timely, personal emails and texts to new leads, wakes up past customers and old inquiries with the right offer, and shows you which campaigns actually turn into bookings.",
+    icon: "mail",
+    benefits: ["Email & SMS nurturing", "Re-engages past leads", "Conversion tracking", "Stops when they book"],
+    features: [
+      { title: "Lead nurturing sequences", body: "A short series of friendly emails and texts after every new inquiry, written in your voice." },
+      { title: "Re-engagement campaigns", body: "Reaches out to past leads and customers with seasonal offers and reminders." },
+      { title: "Smart timing", body: "Sends at sensible hours and pauses as soon as someone replies or books." },
+      { title: "Conversion tracking", body: "See opens, replies and bookings for every campaign in your dashboard." },
+      { title: "Consent built in", body: "Only messages people who opted in, with easy unsubscribe (CASL-friendly)." },
+      { title: "You approve the messages", body: "We draft every sequence with you before it goes live." },
+    ],
+    howItWorks: [
+      { title: "Connect your leads", body: "From your website forms, chatbot, booking tool or a simple list." },
+      { title: "Plan the messages", body: "We write the sequences and offers with you." },
+      { title: "Go live", body: "New and past leads start getting timely follow-ups." },
+      { title: "Track and improve", body: "Monthly results and tweaks to what's working." },
+    ],
+    goodFor: ["Clinics & wellness", "Home services", "Salons & studios", "Real estate", "Startups & online services"],
+    faqs: [
+      { q: "Will it spam my customers?", a: "No. It only contacts people who opted in, sends a few well-timed messages and stops when they reply or book." },
+      { q: "Which tools does it work with?", a: "Most email and SMS providers, CRMs and booking tools. We can also start from a spreadsheet." },
+      { q: "Can I see the results?", a: "Yes — opens, replies and bookings for each campaign are in your dashboard." },
+    ],
+    priceFrom: "$750",
+    priceNote: "setup + $100/mo",
+    monthly: "$100",
+    capabilities: ["Email & SMS lead nurturing", "Re-engages past leads", "Pauses when someone replies or books", "Tracks campaign conversions"],
   },
   {
     slug: "local-marketing",
+    listed: false,
     name: "Local SEO & Marketing",
     short: "Show up when Calgarians search for what you do, and stay in touch with past customers.",
     headline: "Get found by customers in Calgary",
@@ -219,84 +269,72 @@ export const SERVICES: Service[] = [
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+/** Services shown on the home, services and pricing pages. */
+export const LISTED_SERVICES = SERVICES.filter((s) => s.listed !== false);
+/** The AI agent services, in the order they're shown. */
+export const AI_AGENTS = LISTED_SERVICES.filter((s) => s.slug !== "websites");
 
 /* ------------------------------------------------------------------ */
 /* Packages (pricing page)                                             */
 /* ------------------------------------------------------------------ */
 
-export interface Package {
-  id: "starter" | "growth" | "pro";
+export interface WebTier {
+  id: "launchpad" | "business" | "interactive";
   name: string;
-  tagline: string;
-  setup: string;
-  monthly: string;
-  features: string[];
+  price: string;
+  bestFor: string;
+  includes: string[];
   featured?: boolean;
 }
 
-export const PACKAGES: Package[] = [
+/** Web Engineering (3D, Motion & Parallax) — launch-stage starter pricing, CAD. */
+export const WEB_TIERS: WebTier[] = [
   {
-    id: "starter",
-    name: "Starter",
-    tagline: "A professional website to get you online.",
-    setup: "$1,800",
-    monthly: "$49",
-    features: [
-      "Up to 5-page custom website",
-      "Mobile-friendly & fast",
-      "Local SEO setup + Google Business Profile",
-      "Contact & quote forms",
-      "Hosting in Canada, backups, updates",
-      "Client dashboard",
-    ],
+    id: "launchpad",
+    name: "Portfolio & Academic Launchpad",
+    price: "$750 – $1,500",
+    bestFor: "Researchers, academic labs, creatives, and consultants.",
+    includes: ["1–3 custom pages", "Sleek UI/UX", "Smooth scroll & parallax transitions", "Mobile optimization", "Fast 1–2 week turnaround"],
   },
   {
-    id: "growth",
-    name: "Growth",
-    tagline: "Website + AI assistant + reviews. Most popular.",
-    setup: "$2,900",
-    monthly: "$249",
+    id: "business",
+    name: "Starter Business Website",
+    price: "$1,500 – $3,000",
+    bestFor: "Small businesses, clinics, local services, and early-stage startups.",
     featured: true,
-    features: [
-      "Everything in Starter (up to 8 pages)",
-      "AI chat assistant on your website",
-      "Online booking",
-      "Automatic Google review requests",
-      "Unified inbox for chats, forms & reviews",
-      "Monthly improvement check-in",
-    ],
+    includes: ["4–6 custom pages", "Tailored brand design", "Subtle motion effects", "Technical SEO setup", "Contact/booking integration", "CMS for easy content editing"],
   },
   {
-    id: "pro",
-    name: "Pro",
-    tagline: "Never miss a customer — calls, texts and chat.",
-    setup: "$3,900",
-    monthly: "$449",
-    features: [
-      "Everything in Growth",
-      "AI phone receptionist (300 min/mo)",
-      "Missed-call text back & two-way texting",
-      "Appointment reminders by text",
-      "Monthly social posts (8)",
-      "Priority support",
+    id: "interactive",
+    name: "Interactive 3D & Motion Experience",
+    price: "$2,500 – $4,500",
+    bestFor: "Research labs, product brands, real estate, and tech startups.",
+    includes: [
+      "Everything in Starter Business Website",
+      "1–2 interactive 3D elements (Three.js/Spline product viewer, interactive data model, or animated 3D hero section)",
+      "Custom scroll-driven storytelling",
     ],
   },
+];
+/** Kept for forms that list packages. */
+export const PACKAGES = WEB_TIERS;
+
+export const WEB_EXTRAS = [
+  { name: "Interactive 3D / Motion Upgrade", price: "+$750", unit: "starting at", body: "Add a custom 3D hero or product viewer to any site." },
+  { name: "Monthly Care & Hosting Plan", price: "$50 – $100", unit: "/month", body: "Managed hosting, SSL, backups, and up to 1 hour of monthly updates." },
 ];
 
-export const ADD_ONS = [
-  { name: "AI chat assistant (on any website)", price: "$149/mo" },
-  { name: "AI phone & text receptionist", price: "$249/mo" },
-  { name: "Google review automation", price: "$99/mo" },
-  { name: "AI social media assistant (DMs, comments, post drafts)", price: "$199/mo" },
-  { name: "Local SEO & social posts", price: "from $399/mo" },
-  { name: "Extra pages / online store", price: "quoted" },
-];
+export const LAUNCH_OFFER = {
+  text: "Launching a new brand? Bundle a Custom Website + AI Chatbot or Review Agent and save 15% with our Founding Client Launch Offer.",
+  note: "All prices in CAD. Founding client rates available for a limited number of projects.",
+};
 
 export const PRICING_FAQS = [
-  { q: "Are there contracts?", a: "No long contracts. Monthly plans are month-to-month after the first 3 months." },
+  { q: "Are there contracts?", a: "No long contracts. AI agent plans are month-to-month after the first 3 months." },
   { q: "Are prices in Canadian dollars?", a: "Yes, all prices are in CAD. GST is added at checkout." },
-  { q: "Can I start small and add later?", a: "Yes. Most clients start with a website and add an assistant or review automation later." },
-  { q: "What if I already have a website?", a: "Add any assistant to your current site, or we can redesign it." },
+  { q: "Why are prices shown as a range?", a: "Website prices depend on the number of pages and how much custom design, motion and 3D you need. After a free discovery call you get a fixed quote — no surprises." },
+  { q: "Can I start small and add later?", a: "Yes. Start with a website or a single AI agent and add more later." },
+  { q: "What if I already have a website?", a: "Any AI agent can be added to your current site, or we can redesign it." },
   { q: "Where is my data stored?", a: "On servers in Canada. AI requests are processed by trusted AI providers under agreements that don't let them train on your data." },
 ];
 
@@ -319,8 +357,8 @@ export const WHY_US = [
 ];
 
 export const PROCESS = [
-  { title: "Free 20-minute call", body: "Tell us about your business and what's eating up your time." },
+  { title: "Free 15-minute call", body: "Tell us about your business and what's eating up your time." },
   { title: "Clear proposal", body: "A fixed price and timeline — no surprises." },
-  { title: "We build & set up", body: "Website and assistants ready in 2–3 weeks." },
+  { title: "We build & set up", body: "Website and AI agents ready in 1–3 weeks." },
   { title: "Launch & support", body: "We train you on your dashboard and keep improving things monthly." },
 ];
