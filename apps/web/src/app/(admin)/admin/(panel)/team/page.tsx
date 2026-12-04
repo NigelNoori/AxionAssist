@@ -33,7 +33,7 @@ export default async function TeamPage() {
               <Td><Badge tone={a.role === "master_admin" ? "active" : "scheduled"}>{ADMIN_ROLE_LABEL[a.role as AdminRole] ?? a.role}</Badge></Td>
               <Td>
                 {a.id === me.sub ? (
-                  <Link href="/admin/profile" className="text-xs font-medium text-[#008A7E] dark:text-[#00E5D1]">Your profile →</Link>
+                  <Link href="/admin/profile" className="text-xs font-medium text-[#007A70] dark:text-[#00E5D1]">Your profile →</Link>
                 ) : (
                   <AccountActions userId={a.id} name={adminLabel(a.name ?? a.email)} email={a.email} />
                 )}
@@ -50,8 +50,8 @@ export default async function TeamPage() {
           {ACCESS.map(([area, m, a]) => (
             <tr key={area}>
               <Td>{area}</Td>
-              <Td>{m ? <Check className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" aria-label="Yes" /> : <X className="w-4 h-4 text-slate-400" aria-label="No" />}</Td>
-              <Td>{a ? <Check className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" aria-label="Yes" /> : <X className="w-4 h-4 text-slate-400" aria-label="No" />}</Td>
+              <Td>{m ? <Check className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" aria-label="Yes" /> : <X className="w-4 h-4 text-slate-400" aria-label="No" />}</Td>
+              <Td>{a ? <Check className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" aria-label="Yes" /> : <X className="w-4 h-4 text-slate-400" aria-label="No" />}</Td>
             </tr>
           ))}
         </Table>

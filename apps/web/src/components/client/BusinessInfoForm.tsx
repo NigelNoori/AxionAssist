@@ -40,7 +40,7 @@ export function BusinessInfoForm({ initial }: { initial: Info }) {
         <section className={card}>
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-semibold text-sm">Services & prices</h2>
-            <button type="button" onClick={() => set("services", [...info.services, { name: "", price: "" }])} className="inline-flex items-center gap-1 text-xs font-medium text-[#008A7E] dark:text-[#00E5D1] cursor-pointer"><Plus className="w-3.5 h-3.5" /> Add</button>
+            <button type="button" onClick={() => set("services", [...info.services, { name: "", price: "" }])} className="inline-flex items-center gap-1 text-xs font-medium text-[#007A70] dark:text-[#00E5D1] cursor-pointer"><Plus className="w-3.5 h-3.5" /> Add</button>
           </div>
           <div className="space-y-2">
             {info.services.map((s, i) => (
@@ -57,7 +57,7 @@ export function BusinessInfoForm({ initial }: { initial: Info }) {
       <section className={card}>
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-semibold text-sm">Common questions</h2>
-          <button type="button" onClick={() => set("faqs", [...info.faqs, { q: "", a: "" }])} className="inline-flex items-center gap-1 text-xs font-medium text-[#008A7E] dark:text-[#00E5D1] cursor-pointer"><Plus className="w-3.5 h-3.5" /> Add question</button>
+          <button type="button" onClick={() => set("faqs", [...info.faqs, { q: "", a: "" }])} className="inline-flex items-center gap-1 text-xs font-medium text-[#007A70] dark:text-[#00E5D1] cursor-pointer"><Plus className="w-3.5 h-3.5" /> Add question</button>
         </div>
         <div className="space-y-3">
           {info.faqs.map((f, i) => (
@@ -81,7 +81,7 @@ export function BusinessInfoForm({ initial }: { initial: Info }) {
 
       <div className="flex items-center gap-3">
         <button className="px-5 py-2.5 rounded-xl bg-[#00E5D1] text-[#070709] text-sm font-semibold cursor-pointer">Save changes</button>
-        {saved && <span className="text-sm text-[#008A7E] dark:text-[#00E5D1]">Saved — your assistants now use the new info.</span>}
+        {saved && <span className="text-sm text-[#007A70] dark:text-[#00E5D1]">Saved — your assistants now use the new info.</span>}
       </div>
     </form>
   );

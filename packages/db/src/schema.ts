@@ -1,5 +1,5 @@
 /**
- * Axion Assist — database schema (PostgreSQL + pgvector).
+ * Oculon Studio — database schema (PostgreSQL + pgvector).
  *
  * Multi-tenant model: almost everything belongs to a `workspace`.
  * Every server query MUST be scoped by workspaceId and checked against

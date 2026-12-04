@@ -12,7 +12,7 @@ export default async function ClientsPage() {
   const logins =
     (await listClientLogins()) ??
     [
-      { id: "demo-reviewer", name: "Client review", email: "reviewer@axiona.com", username: "reviewer", hasPassword: "yes", mustChange: false, business: "Bow River Plumbing & Heating" },
+      { id: "demo-reviewer", name: "Client review", email: "reviewer@oculonstudio.com", username: "reviewer", hasPassword: "yes", mustChange: false, business: "Bow River Plumbing & Heating" },
       ...CLIENTS.map((c) => ({ id: `demo-${c.id}`, name: c.owner, email: `${c.owner.split(" ").pop()!.toLowerCase()}@example.ca`, username: null, hasPassword: c.id === "c2" ? "yes" : null, mustChange: false, business: c.business })),
     ];
   return (
@@ -25,7 +25,7 @@ export default async function ClientsPage() {
               <Td className="font-medium">{c.business}</Td>
               <Td>{c.industry}</Td>
               <Td>{c.owner}</Td>
-              <Td><a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} className="text-[#008A7E] dark:text-[#00E5D1]">{c.phone}</a></Td>
+              <Td><a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} className="text-[#007A70] dark:text-[#00E5D1]">{c.phone}</a></Td>
               <Td>{c.plan}</Td>
               <Td className="tabular-nums font-medium">${c.mrr}</Td>
               <Td><Badge tone={c.status === "onboarding" ? "building" : c.status === "trial" ? "scheduled" : c.status}>{c.status}</Badge></Td>

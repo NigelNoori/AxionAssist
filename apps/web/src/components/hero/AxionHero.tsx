@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { ArrowDown, ArrowRight, Bot, Boxes, LineChart, Sparkles, Zap } from "lucide-react";
-import { AxionMark } from "@/components/brand/AxionLogo";
+import { OculonMark } from "@/components/brand/OculonLogo";
 import { MagneticButton } from "@/components/marketing/MagneticButton";
 import { useMarketing } from "@/components/site/MarketingShell";
 import { useTheme } from "@/components/theme/ThemeProvider";
@@ -89,9 +89,9 @@ function Chapter({ chapter, progress, align }: { chapter: (typeof CHAPTERS)[numb
         align === "left" ? "justify-start" : "justify-end"
       }`}
     >
-      <div className="max-w-[1320px] w-full mx-auto flex" style={{ justifyContent: align === "left" ? "flex-start" : "flex-end" }}>
+      <div className="ltr-row max-w-[1320px] w-full mx-auto flex" style={{ justifyContent: align === "left" ? "flex-start" : "flex-end" }}>
         <div className="w-full md:max-w-md rounded-3xl border border-[#D5E1E3]/80 dark:border-[#22222C] bg-white/70 dark:bg-[#0B0B10]/60 backdrop-blur-xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(11,18,21,0.08)] dark:shadow-[0_0_60px_rgba(0,229,209,0.06)]">
-          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#008A7E] dark:text-[#00E5D1]">
+          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#007A70] dark:text-[#00E5D1]">
             <span className="w-9 h-9 rounded-xl border border-[#008A7E]/30 dark:border-[#00E5D1]/30 bg-[#00E5D1]/10 flex items-center justify-center">
               <Icon className="w-4 h-4" />
             </span>
@@ -104,8 +104,9 @@ function Chapter({ chapter, progress, align }: { chapter: (typeof CHAPTERS)[numb
           </h2>
           <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-zinc-300">{chapter.body}</p>
 
+          {/* Terminal log: kept exactly as designed in every language — left-to-right, never translated. */}
           {chapter.key === "automate" && (
-            <div className="hidden sm:block mt-5 rounded-2xl bg-[#070709] border border-[#22222C] p-4 font-mono text-[12px] leading-[1.7] text-[#B8FFF8] min-h-[150px]">
+            <div translate="no" dir="ltr" lang="en" className="hidden sm:block mt-5 rounded-2xl bg-[#070709] border border-[#22222C] p-4 font-mono text-[12px] leading-[1.7] text-[#B8FFF8] min-h-[150px] text-left">
               {AGENT_LOG.slice(0, visibleLines).map((line) => (
                 <div key={line} className={line.startsWith("✓") ? "text-[#00E5D1]" : ""}>
                   {line}
@@ -139,7 +140,7 @@ function DepthWord({ word, progress, range, from, to }: { word: string; progress
     <motion.div
       aria-hidden="true"
       style={{ x, opacity, WebkitTextStroke: "1px currentColor" }}
-      className="absolute top-1/2 -translate-y-1/2 left-0 whitespace-nowrap font-heading font-bold uppercase leading-none text-[22vw] tracking-[-0.04em] text-transparent [color:rgba(0,138,126,0.16)] dark:[color:rgba(0,229,209,0.2)] select-none"
+      className="absolute top-1/2 -translate-y-1/2 start-0 whitespace-nowrap font-heading font-bold uppercase leading-none text-[22vw] tracking-[-0.04em] text-transparent [color:rgba(0,138,126,0.16)] dark:[color:rgba(0,229,209,0.2)] select-none"
     >
       <span className="text-transparent" style={{ WebkitTextStroke: "1.5px currentColor" }}>
         {word}
@@ -186,17 +187,34 @@ export function AxionHero() {
   // Fallback (no WebGL): animate the SVG mark with scroll
   const fbRotate = useTransform(progress, [0, 0.5, 1], [0, 180, 360]);
   const fbScale = useTransform(progress, [0, 0.4, 0.9, 1], [1, 1.25, 0.9, 1]);
+  // Keep the fallback mark clear of the copy: beside the headline, then away
+  // from whichever side each chapter card is on, then above the final CTA.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const fbX = useTransform(
+    progress,
+    [0, 0.1, 0.2, 0.38, 0.46, 0.62, 0.7, 0.86, 0.92, 1],
+    wide ? ["24vw", "24vw", "20vw", "20vw", "-20vw", "-20vw", "20vw", "20vw", "0vw", "0vw"] : ["0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw", "0vw"],
+  );
+  const fbY = useTransform(progress, [0, 0.9, 1], wide ? ["0vh", "0vh", "-16vh"] : ["-22vh", "-22vh", "-26vh"]);
 
   // Mount the Three.js scene lazily (keeps three out of the first JS chunk)
   useEffect(() => {
     let disposed = false;
     let handle: AxionSceneHandle | null = null;
     let io: IntersectionObserver | null = null;
-    (async () => {
+    const start = async () => {
       const mod = await import("./axionScene");
       if (disposed || !canvasRef.current) return;
       const support = mod.detectWebGL();
-      if (!support.ok) {
+      // No GPU (software rendering) — the animated SVG logo is smoother and much lighter.
+      if (!support.ok || support.software) {
         setWebgl("off");
         return;
       }
@@ -215,9 +233,14 @@ export function AxionHero() {
       } catch {
         setWebgl("off");
       }
-    })();
+    };
+    // Let the page paint and become interactive first, then build the 3D scene.
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idle = hasIdle ? window.requestIdleCallback(() => void start(), { timeout: 1200 }) : window.setTimeout(() => void start(), 300);
     return () => {
       disposed = true;
+      if (hasIdle) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       io?.disconnect();
       handle?.dispose();
       sceneRef.current = null;
@@ -248,7 +271,7 @@ export function AxionHero() {
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-24 grid lg:grid-cols-2 gap-12 items-center">
           <HeroIntro onQuote={() => openQuote()} onAi={() => openAi()} />
           <div className="flex justify-center">
-            <AxionMark size={150} />
+            <OculonMark size={150} />
           </div>
         </div>
       </section>
@@ -256,7 +279,7 @@ export function AxionHero() {
   }
 
   return (
-    <section ref={sectionRef} id="hero" aria-label="Axion Assist introduction" className="relative h-[420vh] md:h-[460vh]">
+    <section ref={sectionRef} id="hero" aria-label="Oculon Studio introduction" className="relative h-[420vh] md:h-[460vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden border-b border-[#D5E1E3] dark:border-[#22222C]/70">
         {/* Layer 0 — parallax grid + glow (slowest) */}
         <motion.div aria-hidden="true" style={{ y: gridY }} className="absolute inset-0 -bottom-1/3 bg-architectural-grid" />
@@ -278,17 +301,19 @@ export function AxionHero() {
         {webgl === "off" && (
           <motion.div
             aria-hidden="true"
-            style={{ rotateY: fbRotate, scale: fbScale }}
+            style={{ x: fbX, y: fbY }}
             className="absolute inset-0 flex items-center justify-center [perspective:1200px]"
           >
-            <AxionMark size={180} />
+            <motion.div style={{ rotateY: fbRotate, scale: fbScale }}>
+              <OculonMark size={wide ? 200 : 120} className="drop-shadow-[0_0_40px_rgba(0,229,209,0.35)]" />
+            </motion.div>
           </motion.div>
         )}
         <div aria-hidden="true" className="absolute inset-0 noise-overlay pointer-events-none" />
 
         {/* Layer 3 — intro copy (fastest) */}
         <motion.div style={{ opacity: introOpacity, y: introY, scale: introScale }} className="absolute inset-0 flex items-end pb-10 md:pb-0 md:items-center">
-          <div className="max-w-[1320px] w-full mx-auto px-6 lg:px-10">
+          <div className="ltr-row max-w-[1320px] w-full mx-auto px-6 lg:px-10">
             <div className="max-w-2xl lg:max-w-[46%]">
               <HeroIntro onQuote={() => openQuote()} onAi={() => openAi()} />
             </div>
@@ -305,7 +330,7 @@ export function AxionHero() {
           style={{ opacity: finaleOpacity, y: finaleY, pointerEvents: finalePointer }}
           className="absolute inset-x-0 bottom-[9vh] px-6 text-center"
         >
-          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#008A7E] dark:text-[#00E5D1]">Local · Simple · No long contracts</p>
+          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#007A70] dark:text-[#00E5D1]">Local · Simple · No long contracts</p>
           <h2 className="mt-3 font-heading text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#0B1215] dark:text-white">
             Let’s grow your <span className="text-axion-gradient">business</span>.
           </h2>
@@ -314,13 +339,13 @@ export function AxionHero() {
               Book a Free Call <ArrowRight className="w-4 h-4" />
             </MagneticButton>
             <MagneticButton variant="glass" size="lg" onClick={() => (window.location.href = "/pricing")}>
-              <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> See pricing
+              <Sparkles className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> See pricing
             </MagneticButton>
           </div>
         </motion.div>
 
         {/* Chapter rail (desktop) */}
-        <div aria-hidden="true" className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
+        <div aria-hidden="true" className="hidden lg:flex absolute end-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
           <span className="font-mono text-[10px] tracking-[0.22em] text-slate-400 dark:text-zinc-500 [writing-mode:vertical-rl]">
             BUILD · ANSWER · GROW
           </span>
@@ -336,7 +361,7 @@ export function AxionHero() {
           className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-slate-500 dark:text-zinc-400"
         >
           SCROLL TO EXPLORE
-          <ArrowDown className="w-4 h-4 animate-bounce text-[#008A7E] dark:text-[#00E5D1]" />
+          <ArrowDown className="w-4 h-4 animate-bounce text-[#007A70] dark:text-[#00E5D1]" />
         </motion.div>
       </div>
     </section>
@@ -353,7 +378,7 @@ function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void })
     >
       <div className="hidden sm:inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-slate-600 dark:text-zinc-300 uppercase">
         <span aria-hidden="true" className="w-6 h-[2px] bg-[#008A7E] dark:bg-[#00E5D1]" />
-        Calgary · Websites · AI Assistants · Reviews
+        Vision in Motion. Intelligence at Work.
       </div>
       <h1 className="font-heading text-[2.35rem] sm:text-[3.6rem] lg:text-[4.4rem] leading-[1.02] font-semibold tracking-[-0.035em] text-[#0B1215] dark:text-white">
         Websites &amp; AI assistants for <span className="text-axion-gradient">Calgary small businesses</span>.
@@ -366,13 +391,13 @@ function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void })
           Get a Free Quote <ArrowRight className="w-4 h-4" />
         </MagneticButton>
         <MagneticButton variant="glass" size="lg" onClick={onAi}>
-          <Sparkles className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" /> Try Our AI Assistant
+          <Sparkles className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" /> Try Our AI Assistant
         </MagneticButton>
       </div>
       <div className="hidden sm:flex pt-5 border-t border-[#D5E1E3] dark:border-[#22222C] flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#0B1215] dark:text-zinc-200">
-        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Live in 2–3 weeks</span>
-        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Answers 24/7</span>
-        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" />Data hosted in Canada</span>
+        <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Live in 2–3 weeks</span>
+        <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Answers 24/7</span>
+        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Data hosted in Canada</span>
       </div>
     </motion.div>
   );

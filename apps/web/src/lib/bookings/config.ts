@@ -3,7 +3,7 @@
  * All days and times are Calgary time (America/Edmonton).
  */
 export const BOOKING_TZ = "America/Edmonton";
-/** 20-minute calls at these start times, Monday–Friday. */
+/** 15-minute calls at these start times, Monday–Friday. */
 export const SLOTS = ["09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"] as const;
 /** How far ahead visitors can book. */
 export const BOOKING_WINDOW_DAYS = 60;

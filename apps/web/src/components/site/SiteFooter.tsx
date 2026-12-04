@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AxionLogo } from "@/components/brand/AxionLogo";
+import { OculonLogo } from "@/components/brand/OculonLogo";
 import { SITE } from "@/lib/site";
 
 const COLUMNS = [
   {
     title: "Services",
     links: [
-      { label: "Websites", href: "/services/websites" },
-      { label: "AI Chat Assistant", href: "/services/ai-chatbots" },
-      { label: "Phone & Text Receptionist", href: "/services/ai-receptionist" },
-      { label: "Google Reviews", href: "/services/google-reviews" },
-      { label: "Social Media Assistant", href: "/services/social-media" },
-      { label: "Local SEO & Marketing", href: "/services/local-marketing" },
+      { label: "Web Engineering", href: "/services/websites" },
+      { label: "Website Chatbot", href: "/services/ai-chatbots" },
+      { label: "Phone & SMS Receptionist", href: "/services/ai-receptionist" },
+      { label: "Review & Reputation Agent", href: "/services/google-reviews" },
+      { label: "Social Media Agent", href: "/services/social-media" },
+      { label: "Marketing & Follow-Up Agent", href: "/services/ai-follow-up" },
     ],
   },
   {
@@ -70,14 +70,15 @@ export function SiteFooter() {
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-5">
-            <AxionLogo size="md" />
+            <OculonLogo size="md" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#007A70] dark:text-[#00E5D1]">Vision in Motion. Intelligence at Work.</p>
             <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-xs">
               Websites and AI assistants for local small businesses. Based in {SITE.location}, serving {SITE.serviceArea}.
             </p>
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-600 dark:text-zinc-400">
-              <a href={SITE.social.facebook} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">Facebook</a>
-              <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">Instagram</a>
-              <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#008A7E] dark:hover:text-[#00E5D1]">LinkedIn</a>
+              <a href={SITE.social.facebook} target="_blank" rel="noreferrer" className="hover:text-[#007A70] dark:hover:text-[#00E5D1]">Facebook</a>
+              <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="hover:text-[#007A70] dark:hover:text-[#00E5D1]">Instagram</a>
+              <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#007A70] dark:hover:text-[#00E5D1]">LinkedIn</a>
               <span>{SITE.phone}</span>
             </div>
           </div>
@@ -123,15 +124,15 @@ export function SiteFooter() {
               </button>
             </form>
             {status && (
-              <p role="status" className={`text-xs font-mono ${status.ok ? "text-[#008A7E] dark:text-[#5CFFF0]" : "text-amber-600 dark:text-amber-400"}`}>
+              <p role="status" className={`text-xs font-mono ${status.ok ? "text-[#007A70] dark:text-[#5CFFF0]" : "text-amber-600 dark:text-amber-400"}`}>
                 {status.msg}
               </p>
             )}
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-[#D5E1E3] dark:border-[#22222C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-500">
-          <div>© {new Date().getFullYear()} Axion Assist. All rights reserved. Data hosted in Canada.</div>
+        <div className="mt-14 pt-6 border-t border-[#D5E1E3] dark:border-[#22222C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-zinc-500">
+          <div>© {new Date().getFullYear()} Oculon Studio. All rights reserved. Data hosted in Canada.</div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Privacy</Link>
             <Link href="/terms" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Terms</Link>

@@ -5,14 +5,14 @@ import { SmsConsent } from "./SmsConsent";
 
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { PACKAGES, SERVICES } from "@/data/marketing";
+import { LISTED_SERVICES, WEB_TIERS } from "@/data/marketing";
 
-const BUDGETS = ["Under $2,000", "$2,000 – $5,000", "$5,000+", "Monthly plan only", "Not sure yet"];
+const BUDGETS = ["Under $1,500", "$1,500 – $3,000", "$3,000 – $5,000", "$5,000+", "Monthly plan only", "Not sure yet"];
 
 export function ContactForm({ defaultService }: { defaultService?: string }) {
   const initialService =
-    SERVICES.find((s) => s.slug === defaultService)?.name ??
-    (PACKAGES.find((p) => p.id === defaultService) ? `${PACKAGES.find((p) => p.id === defaultService)!.name} package` : "Not sure yet");
+    LISTED_SERVICES.find((s) => s.slug === defaultService)?.name ??
+    (WEB_TIERS.find((p) => p.id === defaultService) ? `Website — ${WEB_TIERS.find((p) => p.id === defaultService)!.name}` : "Not sure yet");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const [ref, setRef] = useState<string | null>(null);
@@ -79,11 +79,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         <label className="block">
           <span className="text-sm font-medium">Interested in</span>
           <select name="service" defaultValue={initialService} className={`mt-1.5 ${field}`}>
-            {SERVICES.map((s) => (
+            {LISTED_SERVICES.map((s) => (
               <option key={s.slug}>{s.name}</option>
             ))}
-            {PACKAGES.map((p) => (
-              <option key={p.id}>{p.name} package</option>
+            {WEB_TIERS.map((p) => (
+              <option key={p.id}>Website — {p.name}</option>
             ))}
             <option>Not sure yet</option>
           </select>
@@ -109,7 +109,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       >
         {state === "sending" && <Loader2 className="w-4 h-4 animate-spin" />} Send message
       </button>
-      <p className="text-xs text-slate-500 dark:text-zinc-500">We never sell or share your details. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
+      <p className="text-xs text-slate-600 dark:text-zinc-500">We never sell or share your details. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
     </form>
   );
 }

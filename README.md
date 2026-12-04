@@ -1,14 +1,16 @@
 <div align="center">
 
-<img src="apps/web/public/brand/axion-logo-light.png" width="260" alt="Axion Assist logo" />
+<img src="apps/web/public/brand/oculon-mark.svg" width="120" alt="Oculon Studio logo" />
 
-# Axion Assist
+# Oculon Studio
+
+*Vision in Motion. Intelligence at Work.*
 
 **Websites and AI assistants (chat, phone & text, Google reviews) for Calgary small businesses — plus a client dashboard and a team admin panel.**
 
 Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQL + pgvector · Claude / Gemini / GPT · FastAPI · Docker on a Canadian VPS
 
-<img src="docs/screenshots/01-hero.jpg" width="720" alt="Axion Assist home page" />
+<img src="docs/screenshots/01-hero.jpg" width="720" alt="Oculon Studio home page" />
 
 </div>
 
@@ -36,13 +38,13 @@ Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQ
 
 ## What this is
 
-Axion Assist builds **websites and AI assistants for small businesses in Calgary** (plumbers, clinics, salons, restaurants, trades). This repo has three parts:
+Oculon Studio builds **websites and AI assistants for small businesses in Calgary** (plumbers, clinics, salons, restaurants, trades). This repo has three parts:
 
 | | What it is | Who uses it |
 |---|---|---|
-| **Marketing website** | Services (websites, AI chat, AI phone & text receptionist, AI social media assistant, Google reviews, local marketing), simple packages, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
+| **Marketing website** | Services in two categories — **Web Engineering (3D, Motion & Parallax)** and **Custom AI Agents & Automation** (website chatbot, AI phone & SMS receptionist, Google review agent, social media agent, marketing & follow-up agent) — launch-stage CAD pricing, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary first, plus clients across Canada and beyond |
 | **Client dashboard** (`/dashboard`) | One place for the owner to see what their website and assistants did: inbox of calls/texts/chats/forms/reviews, leads & bookings, review replies, assistant on/off, website progress, business info, requests, billing. | Each client business |
-| **Admin panel** (`/admin`) | The Axion team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients, billing & revenue, settings. | The Axion team (2 admins) |
+| **Admin panel** (`/admin`) | The Oculon team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients, billing & revenue, settings. | The Oculon team (2 admins) |
 
 Everything runs on **one VPS in Canada** (Docker Compose), so customer data stays in Canada.
 
@@ -56,7 +58,7 @@ Everything runs on **one VPS in Canada** (Docker Compose), so customer data stay
 
 <img src="docs/screenshots/01-hero.jpg" alt="Home page hero with headline and 3D logo" />
 
-The first screen: “Websites & AI assistants for Calgary small businesses”, two calls to action (**Get a Free Quote**, **Try Our AI Assistant**) and the Axion logo as a **real-time 3D object** (Three.js) traced from the actual logo artwork. As you scroll, the hero stays pinned and plays three chapters, with giant outlined words (BUILD · ANSWER · GROW) sliding past at a different depth:
+The first screen: “Websites & AI assistants for Calgary small businesses”, two calls to action (**Get a Free Quote**, **Try Our AI Assistant**) and the Oculon logo as a **real-time 3D object** (Three.js), built from the same rings, orbits and iris as the 2D mark. As you scroll, the hero stays pinned and plays three chapters, with giant outlined words (BUILD · ANSWER · GROW) sliding past at a different depth:
 
 | 01 Build | 02 Answer | Finale |
 |---|---|---|
@@ -85,14 +87,14 @@ Industries strip → the problems small businesses have and how we fix them → 
 | Pricing | Blog post |
 |---|---|
 | <img src="docs/screenshots/12-pricing.jpg" alt="Pricing page" /> | <img src="docs/screenshots/13-blog-post.jpg" alt="Blog post" /> |
-| Starter / Growth / Pro packages (setup + monthly), add-ons, FAQ. CAD + GST. **Prices are placeholders — set your own in `src/data/marketing.ts`.** | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
+| Two tabs: **Web Engineering** (Portfolio & Academic Launchpad $750–$1,500 · Starter Business Website $1,500–$3,000 · Interactive 3D & Motion Experience $2,500–$4,500, plus 3D upgrade from +$750 and a $50–$100/mo care plan) and **AI Agents** (5 agents, setup from $450–$900 + $60–$120/mo). Founding Client Launch Offer banner (15% off a website + chatbot or review agent bundle). Prices are in **CAD by default**; a CAD / USD switch at the end of the Pricing and Services pages shows rounded USD prices for clients outside Canada (edit them in `src/components/site/Currency.tsx`). Edit CAD prices in `src/data/marketing.ts`. | Practical posts for owners (missed calls, Google reviews, website checklist), written as MDX. |
 
 | About | Contact |
 |---|---|
 | <img src="docs/screenshots/14-about.jpg" alt="About page" /> | <img src="docs/screenshots/15-contact.jpg" alt="Contact page" /> |
-| Local, plain-language, why us. | Quote form (saves a lead + emails you), phone, free 20-minute call. |
+| Local, plain-language, why us. | Quote form (saves a lead + emails you), phone, free 15-minute call. |
 
-**Booking calendar (`/book`):** visitors pick a day on a month calendar — each day shows **Available**, **Some times booked** (with how many left), **Fully booked** or **Closed** — then a time (20-minute calls, Mon–Fri, Calgary time) and their details. The time is held as a request until the team RSVPs in the admin panel. Visitors only see which times are taken, never who booked them.
+**Booking calendar (`/book`):** visitors pick a day on a month calendar — each day shows **Available**, **Some times booked** (with how many left), **Fully booked** or **Closed** — then a time (15-minute calls, Mon–Fri, Calgary time) and their details. The time is held as a request until the team RSVPs in the admin panel. Visitors only see which times are taken, never who booked them.
 
 **Site-wide:** AI assistant bubble (answers questions, quotes packages, captures leads), free-quote pop-up, newsletter, cookie consent (analytics only after “Accept all”), LocalBusiness structured data for Calgary, sitemap, robots.txt, Open Graph image, branded 404/500.
 
@@ -100,9 +102,24 @@ Industries strip → the problems small businesses have and how we fix them → 
 
 ---
 
+### 5. English & French
+
+Every page — website, client dashboard and admin panel — is available in **English** and **French (Canadian)**. A language button (🌐 EN / FR) sits next to the light/dark toggle. The page address stays the same; the choice is remembered in a cookie (`axion_lang`).
+
+| French website | French client dashboard |
+|---|---|
+| <img src="docs/screenshots/40-french.jpg" alt="French services page" /> | <img src="docs/screenshots/41-french-dashboard.jpg" alt="French client dashboard" /> |
+
+- The website chat assistant replies in the visitor's language.
+- The Privacy Policy, Terms and Cookie Policy are translated, with a note that **the English version is the official one**.
+- Dates, times and counts ("3 h ago", "Dec 8 · 2:00 pm") are converted automatically.
+- Names, emails, phone numbers and what customers type are never translated.
+
+**How it works:** the English text in the code is the source. `src/components/i18n/Translator.tsx` swaps it for the matching entry in `src/i18n/fr.json` after the page loads (the page stays hidden for that moment, so visitors never see English flash). **When you add or change English text, add the same text with its French translation to that file** — anything missing simply shows in English. Wrap anything that must never be translated in `translate="no"`. Search engines see the English version.
+
 ## Client dashboard
 
-Clients sign in at `/login` three ways: **Google**, an **email link**, or **username (or email) + password**. Accounts are created by the Axion team — there is no public signup.
+Clients sign in at `/login` three ways: **Google**, an **email link**, or **username (or email) + password**. Accounts are created by the Oculon team — there is no public signup.
 
 Create a client login with a password:
 
@@ -122,7 +139,7 @@ Passwords are stored as scrypt hashes; a password sign-in sets an HMAC-signed, h
 | AI assistants | Website progress |
 |---|---|
 | <img src="docs/screenshots/23-assistants.jpg" alt="Assistants" /> | <img src="docs/screenshots/24-website-progress.jpg" alt="Website progress" /> |
-| Turn each assistant on/off and edit its greeting. Building/training is done by the Axion team. | Stages from discovery to launch, updates from the team, preview link, approve or request changes. |
+| Turn each assistant on/off and edit its greeting. Building/training is done by the Oculon team. | Stages from discovery to launch, updates from the team, preview link, approve or request changes. |
 
 | Reviews | Business info |
 |---|---|
@@ -131,7 +148,7 @@ Passwords are stored as scrypt hashes; a password sign-in sets an HMAC-signed, h
 
 Also: **Leads & bookings**, **Requests & help** (send a change request, see status), **Billing** (plan, add-ons, invoices, update card via Stripe portal), **Settings** (profile, business, alert preferences, team, connected accounts).
 
-**Removed from the client side** (too technical for a small-business owner, or now done by the Axion team): AI chat playground, agent builder, website code editor, templates, marketing hub, analytics page, integrations, API keys, files page, credits.
+**Removed from the client side** (too technical for a small-business owner, or now done by the Oculon team): AI chat playground, agent builder, website code editor, templates, marketing hub, analytics page, integrations, API keys, files page, credits.
 
 ---
 
@@ -176,8 +193,8 @@ Both admins sign in the same way and have the same access to everything, with a 
 ```bash
 # with a database
 DATABASE_URL=... \
-ADMIN_MASTER_EMAIL=nigel@axiona.com ADMIN_MASTER_PASSWORD='…' \
-ADMIN_AGENTS_EMAIL=omid@axiona.com ADMIN_AGENTS_PASSWORD='…' \
+ADMIN_MASTER_EMAIL=nigel@oculonstudio.com ADMIN_MASTER_PASSWORD='…' \
+ADMIN_AGENTS_EMAIL=omid@oculonstudio.com ADMIN_AGENTS_PASSWORD='…' \
 pnpm --filter @axion/db seed:admins
 
 # without a database: hash a password and put it in apps/web/.env.local
@@ -304,12 +321,14 @@ Rules: new passwords need 12+ characters with a letter and a number, can't conta
 | Electric turquoise | `#00E5D1` | Brand accent, primary buttons, dark-mode highlights |
 | Deep teal | `#008A7E` | Light-mode accent text |
 | Glow | `#5CFFF0` | Gradients, hovers |
-| Ink | `#0B1215` | Light-mode text, logo ink arch |
+| Ink | `#0B1215` | Light-mode text, "Oculon" in the wordmark |
 | Obsidian | `#070709` | Dark-mode background |
 | Charcoal / Hairline | `#111116` / `#22222C` | Dark surfaces and borders |
 | Mist / Line | `#F5F8F8` / `#D5E1E3` | Light-mode background and borders |
 
-**Logo:** the two-arch mark is an SVG component (`src/components/brand/AxionLogo.tsx`). The ink arch follows the theme (black in light mode, white in dark mode) and the turquoise arch has a gradient.
+**Logo:** the official Oculon mark — a camera iris inside an "eye" lens, crossed by orbit paths and framed by a ring with crosshair ticks, in cyan and light steel-blue on a transparent background, so it works on light and dark pages. The navy tile (`#131B22`) from the original artwork is only used for the iPhone home-screen icon. It is redrawn as an inline SVG component (`src/components/brand/OculonLogo.tsx`) with two levels of detail: the full artwork from 64 px up, and a simplified version (ring, eye, iris, centre) for the header and favicon, where fine lines would blur. Files: `apps/web/public/brand/oculon-mark.svg`, `oculon-mark-simple.svg` and the original artwork `oculon-logo-original.webp`. The wordmark "Oculon Studio" is set in Space Grotesk.
+
+**Tagline:** *Vision in Motion. Intelligence at Work.*
 
 ---
 
@@ -359,7 +378,7 @@ axion-assist/
 │  │     │  ├─ dashboard/         app shell (client + admin), charts, agent builder
 │  │     │  ├─ client/            client dashboard widgets (inbox, reviews…)
 │  │     │  ├─ admin/             admin nav, login, requests, builds board
-│  │     │  └─ brand/             Axion logo
+│  │     │  └─ brand/             Oculon logo
 │  │     ├─ content/              MDX blog posts
 │  │     ├─ data/                 marketing copy & showcase data
 │  │     ├─ lib/                  ai, auth, admin (roles, sessions), stripe, crypto, demo data
@@ -468,6 +487,8 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 | **Nov 29, 2026** | Planning: tech stack, page list, fonts (Space Grotesk + Inter + JetBrains Mono), own VPS in Canada with Postgres + pgvector. |
 | **Nov 30, 2026** | Full rebuild on Next.js 16 + Turborepo (branch `feat/nextjs-platform`):<br/>• name fixed from "Axoin" to "Axion", logo recreated in SVG<br/>• new 3D scroll-story hero<br/>• ~30 marketing pages<br/>• auth, dashboard and admin<br/>• AI chat, agents service, Stripe, VPS infrastructure and docs |
 | **Dec 2, 2026** | Refocus on **Calgary small businesses**:<br/>• real logo artwork (PNG light/dark) and 3D curves traced from it<br/>• new copy, services, packages and blog<br/>• removed case studies, docs, careers, changelog, integrations, signup, credits<br/>• new client dashboard (inbox, leads, reviews, assistants, website progress, business info, requests)<br/>• admin panel with password login for two admins (Nigel, Omid) |
+| **Dec 4, 2026** | Rebrand from Axion Assist to **Oculon Studio** (oculonstudio.com):<br/>• new Oculon logo (iris, eye lens and orbits) as SVG, favicon, app icon and social image<br/>• tagline "Vision in Motion. Intelligence at Work."<br/>• 3D hero rebuilt around the new mark<br/>• all text, emails, legal pages and French/Farsi translations updated |
+| **Dec 4, 2026** | Farsi removed: the site, dashboard and admin are now in English and French only (Farsi dictionary, right-to-left styles and the Vazirmatn font taken out) |
 
 ---
 
@@ -475,6 +496,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 
 - [ ] Replace client-dashboard and admin sample data with database queries (inbox, bookings, reviews, builds, requests)
 - [ ] Phone & SMS provider (e.g. Twilio) for the AI receptionist and missed-call text back
+- [ ] Professional review of the French translations (especially the legal pages)
 - [ ] Meta (Facebook & Instagram) app + Graph API access for the AI social media assistant
 - [ ] Google Business Profile API for review sync and posting replies
 - [ ] Google Calendar booking integration
@@ -485,5 +507,5 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 ---
 
 <div align="center">
-<sub>Built in Calgary, Alberta 🇨🇦 · © 2026 Axion Assist</sub>
+<sub>Built in Calgary, Alberta 🇨🇦 · © 2026 Oculon Studio</sub>
 </div>

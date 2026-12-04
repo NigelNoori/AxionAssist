@@ -15,7 +15,7 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
           <ResetPasswordForm token={token} />
         </>
       ) : (
-        <p className="mt-4 text-sm">This link is missing its code. <Link href="/forgot-password" className="text-[#008A7E] dark:text-[#00E5D1]">Ask for a new reset link</Link>.</p>
+        <p className="mt-4 text-sm">This link is missing its code. <Link href="/forgot-password" className="text-[#007A70] dark:text-[#00E5D1]">Ask for a new reset link</Link>.</p>
       )}
     </div>
   );

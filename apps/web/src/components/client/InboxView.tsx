@@ -50,8 +50,8 @@ export function InboxView({ items: initial }: { items: InboxItem[] }) {
         <ul className="flex-1 overflow-y-auto divide-y divide-[#D5E1E3] dark:divide-[#22222C]">
           {list.map((m) => (
             <li key={m.id}>
-              <button onClick={() => setActiveId(m.id)} className={`w-full text-left flex gap-3 px-4 py-3.5 cursor-pointer ${m.id === activeId ? "bg-[#00E5D1]/8" : "hover:bg-slate-50 dark:hover:bg-[#111116]"}`}>
-                <span className="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-[#00E5D1]/12 text-[#008A7E] dark:text-[#00E5D1] flex items-center justify-center"><ChannelIcon channel={m.channel} /></span>
+              <button onClick={() => setActiveId(m.id)} className={`w-full text-start flex gap-3 px-4 py-3.5 cursor-pointer ${m.id === activeId ? "bg-[#00E5D1]/8" : "hover:bg-slate-50 dark:hover:bg-[#111116]"}`}>
+                <span className="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-[#00E5D1]/12 text-[#007A70] dark:text-[#00E5D1] flex items-center justify-center"><ChannelIcon channel={m.channel} /></span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2 text-sm font-medium"><span className="truncate">{m.from}</span><span className="text-[11px] font-mono text-slate-400 shrink-0">{m.time}</span></span>
                   <span className="block text-xs text-slate-500 dark:text-zinc-400 truncate">{m.preview}</span>
@@ -81,11 +81,11 @@ export function InboxView({ items: initial }: { items: InboxItem[] }) {
           {active.outcome && <div className="mx-5 mt-4 rounded-xl bg-[#00E5D1]/10 border border-[#00E5D1]/30 px-4 py-2.5 text-sm"><b>Result:</b> {active.outcome}</div>}
           <ol className="flex-1 p-5 space-y-3 overflow-y-auto">
             {active.transcript.map((t, i) => (
-              <li key={i} className={`flex gap-2.5 ${t.who === "customer" ? "" : "flex-row-reverse text-right"}`}>
-                <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center ${t.who === "customer" ? "bg-slate-200 dark:bg-[#1A1A22]" : "bg-[#00E5D1]/15 text-[#008A7E] dark:text-[#00E5D1]"}`}>
+              <li key={i} className={`flex gap-2.5 ${t.who === "customer" ? "" : "flex-row-reverse text-end"}`}>
+                <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center ${t.who === "customer" ? "bg-slate-200 dark:bg-[#1A1A22]" : "bg-[#00E5D1]/15 text-[#007A70] dark:text-[#00E5D1]"}`}>
                   {t.who === "assistant" ? <Bot className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
                 </span>
-                <div className={`max-w-[75%] rounded-2xl px-3.5 py-2.5 text-sm text-left ${t.who === "customer" ? "bg-slate-100 dark:bg-[#16161D]" : t.who === "you" ? "bg-[#00E5D1] text-[#070709]" : "bg-[#00E5D1]/10"}`}>
+                <div className={`max-w-[75%] rounded-2xl px-3.5 py-2.5 text-sm text-start ${t.who === "customer" ? "bg-slate-100 dark:bg-[#16161D]" : t.who === "you" ? "bg-[#00E5D1] text-[#070709]" : "bg-[#00E5D1]/10"}`}>
                   <div className="text-[10.5px] font-mono uppercase tracking-wide opacity-60 mb-0.5">{t.who === "assistant" ? "AI assistant" : t.who === "you" ? "You" : "Customer"}</div>
                   {t.text}
                 </div>

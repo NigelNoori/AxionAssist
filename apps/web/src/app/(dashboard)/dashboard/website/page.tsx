@@ -25,7 +25,7 @@ export default function WebsitePage() {
           <ol className="mt-6 space-y-4">
             {P.stages.map((s) => (
               <li key={s.name} className="flex items-center gap-3">
-                <span className={`w-7 h-7 rounded-full flex items-center justify-center ${s.status === "done" ? "bg-[#00E5D1] text-[#070709]" : s.status === "current" ? "border-2 border-[#00E5D1] text-[#008A7E] dark:text-[#00E5D1]" : "border border-[#D5E1E3] dark:border-[#2A2A38] text-slate-400"}`}>
+                <span className={`w-7 h-7 rounded-full flex items-center justify-center ${s.status === "done" ? "bg-[#00E5D1] text-[#070709]" : s.status === "current" ? "border-2 border-[#00E5D1] text-[#007A70] dark:text-[#00E5D1]" : "border border-[#D5E1E3] dark:border-[#2A2A38] text-slate-400"}`}>
                   {s.status === "done" ? <Check className="w-4 h-4" /> : <Circle className="w-2.5 h-2.5 fill-current" />}
                 </span>
                 <span className={`flex-1 text-sm ${s.status === "current" ? "font-semibold" : ""}`}>{s.name}</span>
@@ -53,7 +53,7 @@ export default function WebsitePage() {
             ))}
           </ol>
           <div className="mt-6 pt-4 border-t border-[#D5E1E3] dark:border-[#22222C] text-sm text-slate-600 dark:text-zinc-400">
-            Live site: <a href={P.liveUrl} target="_blank" rel="noreferrer" className="text-[#008A7E] dark:text-[#00E5D1]">{P.liveUrl.replace("https://", "")}</a><br />
+            Live site: <a href={P.liveUrl} target="_blank" rel="noreferrer" className="text-[#007A70] dark:text-[#00E5D1]">{P.liveUrl.replace("https://", "")}</a><br />
             Hosting, SSL, backups and updates are included in your plan.
           </div>
         </Panel>

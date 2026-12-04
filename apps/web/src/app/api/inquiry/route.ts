@@ -58,7 +58,7 @@ export async function POST(req: Request) {
     sendEmail({
       to: data.email,
       subject: `We received your message (${referenceId})`,
-      html: `<p>Hi ${escapeHtml(data.name.split(" ")[0])},</p><p>Thanks for reaching out to Axion Assist. We’ll reply within one business day.</p><p>Your reference: <b>${referenceId}</b></p><p>— Axion Assist</p>`,
+      html: `<p>Hi ${escapeHtml(data.name.split(" ")[0])},</p><p>Thanks for reaching out to Oculon Studio. We’ll reply within one business day.</p><p>Your reference: <b>${referenceId}</b></p><p>— Oculon Studio</p>`,
     }),
   ]);
 

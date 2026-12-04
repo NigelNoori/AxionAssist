@@ -9,7 +9,7 @@ export default async function MarketingPage() {
   await requireAdmin({ path: "/admin/marketing" });
   return (
     <>
-      <PageHeader title="Marketing" description="Campaigns we run for clients and for Axion Assist, plus an AI writer for posts, emails and ads." />
+      <PageHeader title="Marketing" description="Campaigns we run for clients and for Oculon Studio, plus an AI writer for posts, emails and ads." />
       <Panel title="Campaigns" padded={false}>
         <Table head={["Campaign", "For", "Channels", "Status", "Reach", "Results"]}>
           {CAMPAIGNS.map((c) => (

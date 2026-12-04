@@ -1,8 +1,8 @@
-// Creates or updates the two Axion Assist admin accounts in the database.
+// Creates or updates the two Oculon Studio admin accounts in the database.
 // Usage:
 //   DATABASE_URL=... \
-//   ADMIN_MASTER_EMAIL=nigel@axiona.com ADMIN_MASTER_PASSWORD='...' \
-//   ADMIN_AGENTS_EMAIL=omid@axiona.com ADMIN_AGENTS_PASSWORD='...' \
+//   ADMIN_MASTER_EMAIL=nigel@oculonstudio.com ADMIN_MASTER_PASSWORD='...' \
+//   ADMIN_AGENTS_EMAIL=omid@oculonstudio.com ADMIN_AGENTS_PASSWORD='...' \
 //   node scripts/seed-admins.mjs
 // Passwords are hashed with scrypt; plain passwords are never stored.
 import { randomBytes, scryptSync } from "node:crypto";

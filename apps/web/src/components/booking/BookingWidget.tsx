@@ -23,12 +23,12 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
   if (done) {
     return (
       <div className="rounded-2xl border border-[#00A898]/40 bg-[#00E5D1]/8 p-8 text-center">
-        <CalendarCheck className="w-10 h-10 mx-auto text-[#008A7E] dark:text-[#00E5D1]" />
+        <CalendarCheck className="w-10 h-10 mx-auto text-[#007A70] dark:text-[#00E5D1]" />
         <h3 className="mt-4 font-heading text-2xl font-semibold">Request sent!</h3>
         <p className="mt-2 text-slate-600 dark:text-zinc-400">
           We’re holding <b>{prettyDay(done.day)}</b> at <b>{prettySlot(done.slot)}</b> for you. You’ll get an email once we confirm — usually within a few hours.
         </p>
-        <button onClick={() => { setDone(null); setDay(null); setSlot(null); }} className="mt-6 text-sm font-medium text-[#008A7E] dark:text-[#00E5D1] cursor-pointer">Book another time</button>
+        <button onClick={() => { setDone(null); setDay(null); setSlot(null); }} className="mt-6 text-sm font-medium text-[#007A70] dark:text-[#00E5D1] cursor-pointer">Book another time</button>
       </div>
     );
   }
@@ -62,10 +62,10 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
       <section className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] p-5 sm:p-6">
         <h2 className="font-semibold">2. Pick a time</h2>
         {!day ? (
-          <p className="mt-3 text-sm text-slate-500 dark:text-zinc-400">Choose a highlighted day on the calendar. Times are Calgary time (MT).</p>
+          <p className="mt-3 text-sm text-slate-500 dark:text-zinc-400">Choose a highlighted day on the calendar. Times are Calgary time (MT) — outside Alberta? We’ll confirm the time in your time zone.</p>
         ) : (
           <>
-            <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{prettyDay(day)} · 20-minute video or phone call</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{prettyDay(day)} · 15-minute video or phone call</p>
             <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2">
               {SLOTS.map((s) => {
                 const free = slots.includes(s);
@@ -121,7 +121,7 @@ export function BookingWidget({ availability, topics }: { availability: Availabi
             <button disabled={pending} className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00E5D1] text-[#070709] text-sm font-semibold hover:bg-[#26F7E5] disabled:opacity-60 cursor-pointer">
               {pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <CalendarCheck className="w-4 h-4" />} Request {prettySlot(slot)} on {prettyDay(day, { month: "short", day: "numeric" })}
             </button>
-            <p className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400"><Clock className="w-3.5 h-3.5" /> 20 minutes <Video className="w-3.5 h-3.5 ml-2" /> Video or phone · free, no obligation</p>
+            <p className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400"><Clock className="w-3.5 h-3.5" /> 15 minutes <Video className="w-3.5 h-3.5 ms-2" /> Video or phone · free, no obligation</p>
           </form>
         )}
       </section>

@@ -9,7 +9,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
   return (
     <div className="text-center">
       <div className="mx-auto w-14 h-14 rounded-2xl bg-[#00E5D1]/12 border border-[#00E5D1]/30 flex items-center justify-center">
-        <MailCheck className="w-6 h-6 text-[#008A7E] dark:text-[#00E5D1]" />
+        <MailCheck className="w-6 h-6 text-[#007A70] dark:text-[#00E5D1]" />
       </div>
       <h1 className="mt-6 font-heading text-3xl font-semibold">Check your inbox</h1>
       <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400">
@@ -20,7 +20,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
           Demo mode: email sign-in isn’t configured yet. <Link href="/dashboard" className="underline">Open the demo dashboard</Link>.
         </p>
       )}
-      <Link href="/login" className="mt-8 inline-block text-sm text-[#008A7E] dark:text-[#00E5D1]">← Back to log in</Link>
+      <Link href="/login" className="mt-8 inline-block text-sm text-[#007A70] dark:text-[#00E5D1]">← Back to log in</Link>
     </div>
   );
 }

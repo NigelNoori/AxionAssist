@@ -20,7 +20,7 @@ export function RequestsInbox({ initial, me }: { initial: Req[]; me: string }) {
       <ul className="rounded-2xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] divide-y divide-[#D5E1E3] dark:divide-[#22222C] overflow-hidden h-fit">
         {reqs.map((r) => (
           <li key={r.id}>
-            <button onClick={() => setActiveId(r.id)} className={`w-full text-left px-4 py-3.5 cursor-pointer ${r.id === activeId ? "bg-[#00E5D1]/8" : "hover:bg-slate-50 dark:hover:bg-[#111116]"}`}>
+            <button onClick={() => setActiveId(r.id)} className={`w-full text-start px-4 py-3.5 cursor-pointer ${r.id === activeId ? "bg-[#00E5D1]/8" : "hover:bg-slate-50 dark:hover:bg-[#111116]"}`}>
               <div className="flex justify-between gap-2 text-sm font-medium"><span className="truncate">{r.subject}</span><span className="text-[11px] font-mono text-slate-400 shrink-0">{r.id}</span></div>
               <div className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">{r.client} · {r.type} · {r.updated}</div>
               <div className="mt-1.5 flex gap-1.5"><Badge tone={r.status === "done" ? "active" : r.status === "in progress" ? "running" : "new"}>{r.status}</Badge>{r.priority === "high" && <Badge tone="failed">high</Badge>}</div>
@@ -45,7 +45,7 @@ export function RequestsInbox({ initial, me }: { initial: Req[]; me: string }) {
           </header>
           <ol className="flex-1 p-5 space-y-3">
             {active.thread?.map((t, i) => (
-              <li key={i} className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm ${t.who === me ? "ml-auto bg-[#00E5D1] text-[#070709]" : "bg-slate-100 dark:bg-[#16161D]"}`}>
+              <li key={i} className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm ${t.who === me ? "ms-auto bg-[#00E5D1] text-[#070709]" : "bg-slate-100 dark:bg-[#16161D]"}`}>
                 <div className="text-[10.5px] font-mono uppercase opacity-60 mb-0.5">{t.who}</div>{t.text}
               </li>
             ))}

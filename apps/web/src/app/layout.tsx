@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import { SITE } from "@/lib/site";
+import { Translator } from "@/components/i18n/Translator";
+import { langInitScript } from "@/lib/i18n/config";
 import "./globals.css";
 
 // Self-hosted variable fonts (no runtime calls to Google — better for privacy & the VPS build).
@@ -28,15 +30,15 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Axion Assist — Websites & AI Assistants for Calgary Small Businesses",
-    template: "%s · Axion Assist",
+    default: "Oculon Studio — Websites & AI Agents · Calgary",
+    template: "%s · Oculon Studio",
   },
   description: SITE.description,
   applicationName: SITE.name,
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Axion Assist — Websites & AI Assistants for Calgary Small Businesses",
+    title: "Oculon Studio — Websites & AI Agents · Calgary",
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },
@@ -58,9 +60,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: langInitScript }} />
       </head>
       <body className="font-sans bg-[#F5F8F8] dark:bg-[#070709] text-[#0B1215] dark:text-[#F4F4F6] antialiased selection:bg-[#00E5D1]/30 selection:text-[#070709] dark:selection:text-white transition-colors duration-200">
         <ThemeProvider>{children}</ThemeProvider>
+        <Translator />
       </body>
     </html>
   );

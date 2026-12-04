@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bell, ChevronsLeft, ChevronsRight, LifeBuoy, LogOut, Menu, Phone, Search, Shield, X } from "lucide-react";
-import { AxionLogo, AxionMark } from "@/components/brand/AxionLogo";
+import { OculonLogo, OculonMark } from "@/components/brand/OculonLogo";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { DASHBOARD_NAV } from "./nav";
 import { adminNavFor } from "@/components/admin/nav";
 import type { AdminRole } from "@/lib/admin/roles";
@@ -16,7 +17,7 @@ export interface ShellViewer {
   demo: boolean;
   name: string;
   email: string;
-  /** Client: business name. Admin: "Axion Assist". */
+  /** Client: business name. Admin: "Oculon Studio". */
   workspace: string;
   plan?: string;
   /** Set for the admin panel. */
@@ -72,7 +73,7 @@ export function DashboardShell({
   const sidebar = (compact: boolean) => (
     <div className="flex h-full flex-col">
       <div className={`flex items-center h-16 px-4 ${compact ? "justify-center" : "justify-between"}`}>
-        <Link href={home} aria-label="Home">{compact ? <AxionMark size={20} /> : <AxionLogo size="sm" />}</Link>
+        <Link href={home} aria-label="Home">{compact ? <OculonMark size={20} /> : <OculonLogo size="sm" />}</Link>
       </div>
       {!compact && (
         <div className="mx-3 mb-3 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] px-3 py-2.5">
@@ -112,9 +113,9 @@ export function DashboardShell({
       {!compact && !admin && (
         <div className="m-3 rounded-xl border border-[#00E5D1]/30 bg-[#00E5D1]/8 p-3.5 text-xs">
           <div className="font-medium">Need a hand?</div>
-          <p className="mt-1 text-slate-600 dark:text-zinc-400">Your Axion team is a message away.</p>
+          <p className="mt-1 text-slate-600 dark:text-zinc-400">Your Oculon team is a message away.</p>
           <div className="mt-2.5 flex flex-col gap-1.5">
-            <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#008A7E] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
+            <Link href="/dashboard/requests" className="inline-flex items-center gap-1.5 text-[#007A70] dark:text-[#00E5D1] font-medium"><LifeBuoy className="w-3.5 h-3.5" /> Send a request</Link>
             <a href={`tel:${SITE.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400"><Phone className="w-3.5 h-3.5" /> {SITE.phone}</a>
           </div>
         </div>
@@ -131,13 +132,13 @@ export function DashboardShell({
       )}
       <div className="flex">
         {/* Desktop sidebar */}
-        <aside className={`hidden lg:block sticky top-0 h-screen shrink-0 border-r border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0B0B0F] transition-[width] duration-200 ${collapsed ? "w-[68px]" : "w-[248px]"}`}>
+        <aside className={`hidden lg:block sticky top-0 h-screen shrink-0 border-e border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0B0B0F] transition-[width] duration-200 ${collapsed ? "w-[68px]" : "w-[248px]"}`}>
           {sidebar(collapsed)}
           <button
             type="button"
             onClick={toggleCollapsed}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="absolute -right-3 top-20 w-6 h-6 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] flex items-center justify-center cursor-pointer"
+            className="absolute -end-3 top-20 w-6 h-6 rounded-full border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] flex items-center justify-center cursor-pointer"
           >
             {collapsed ? <ChevronsRight className="w-3.5 h-3.5" /> : <ChevronsLeft className="w-3.5 h-3.5" />}
           </button>
@@ -147,8 +148,8 @@ export function DashboardShell({
         {mobileOpen && (
           <div className="lg:hidden fixed inset-0 z-50">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
-            <aside className="absolute left-0 top-0 bottom-0 w-[280px] bg-white dark:bg-[#0B0B0F] border-r border-[#22222C]">
-              <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="absolute right-3 top-4 w-8 h-8 flex items-center justify-center cursor-pointer"><X className="w-4 h-4" /></button>
+            <aside className="absolute start-0 top-0 bottom-0 w-[280px] bg-white dark:bg-[#0B0B0F] border-e border-[#22222C]">
+              <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="absolute end-3 top-4 w-8 h-8 flex items-center justify-center cursor-pointer"><X className="w-4 h-4" /></button>
               {sidebar(false)}
             </aside>
           </div>
@@ -162,9 +163,9 @@ export function DashboardShell({
               className="flex-1 max-w-md flex items-center gap-2.5 h-9 px-3 rounded-lg border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#0D0D12] text-sm text-slate-500 dark:text-zinc-500 cursor-pointer"
             >
               <Search className="w-4 h-4" /> <span className="hidden sm:inline">Search or jump to…</span>
-              <kbd className="ml-auto hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#D5E1E3] dark:border-[#2A2A38]">⌘K</kbd>
+              <kbd className="ms-auto hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#D5E1E3] dark:border-[#2A2A38]">⌘K</kbd>
             </button>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               {admin ? (
                 <span className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#00E5D1]/12 text-[#007A70] dark:text-[#5CFFF0] text-xs font-mono"><Shield className="w-3.5 h-3.5" /> ADMIN</span>
               ) : (
@@ -173,6 +174,7 @@ export function DashboardShell({
                   <Notifications />
                 </>
               )}
+              <LanguageSwitcher compact />
               <ThemeToggle className="!w-9 !h-9 !rounded-lg" />
               <UserMenu initials={initials} name={viewer.name} email={viewer.email} signOut={signOut} admin={admin} />
             </div>
@@ -199,7 +201,7 @@ function UserMenu({ initials, name, email, signOut, admin }: { initials: string;
         {initials}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-60 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] shadow-2xl p-1.5 text-sm">
+        <div className="absolute end-0 mt-2 w-60 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] shadow-2xl p-1.5 text-sm">
           <div className="px-3 py-2">
             <div className="font-medium truncate">{name}</div>
             <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">{email}</div>
@@ -214,7 +216,7 @@ function UserMenu({ initials, name, email, signOut, admin }: { initials: string;
           )}
           <Link href="/" className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">Website</Link>
           <form action={signOut}>
-            <button className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D] cursor-pointer"><LogOut className="w-4 h-4" /> Sign out</button>
+            <button className="w-full text-start flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D] cursor-pointer"><LogOut className="w-4 h-4" /> Sign out</button>
           </form>
         </div>
       )}
@@ -304,10 +306,10 @@ function Notifications() {
     <div ref={ref} className="relative">
       <button onClick={() => setOpen((v) => !v)} aria-label={`Notifications (${unread} unread)`} aria-expanded={open} className="relative w-9 h-9 rounded-lg border border-[#D5E1E3] dark:border-[#22222C] flex items-center justify-center cursor-pointer">
         <Bell className="w-4 h-4" />
-        {unread > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00E5D1]" />}
+        {unread > 0 && <span className="absolute top-1.5 end-1.5 w-2 h-2 rounded-full bg-[#00E5D1]" />}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] shadow-2xl p-1.5 text-sm z-40">
+        <div className="absolute end-0 mt-2 w-80 rounded-xl border border-[#D5E1E3] dark:border-[#22222C] bg-white dark:bg-[#111116] shadow-2xl p-1.5 text-sm z-40">
           <div className="px-3 py-2 text-xs font-semibold text-slate-500 dark:text-zinc-400">Notifications</div>
           {NOTIFICATIONS.map((n) => (
             <Link key={n.id} href={n.href} onClick={() => setOpen(false)} className="flex gap-2.5 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16161D]">

@@ -31,7 +31,7 @@ export async function inviteMember(formData: FormData) {
   });
   await sendEmail({
     to: parsed.data.email,
-    subject: `${viewer.user.name} invited you to ${viewer.workspace.name} on Axion Assist`,
+    subject: `${viewer.user.name} invited you to ${viewer.workspace.name} on Oculon Studio`,
     html: `<p>You've been invited to join <b>${viewer.workspace.name}</b>.</p><p><a href="${SITE.url}/invite/${token}">Accept invite</a> (expires in 7 days)</p>`,
   });
   await db.insert(auditLogs).values({ actorId: viewer.user.id, workspaceId: viewer.workspace.id, action: "team.invite", target: parsed.data.email });

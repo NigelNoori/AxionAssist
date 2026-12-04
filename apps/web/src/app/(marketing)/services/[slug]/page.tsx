@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { SERVICES, getService } from "@/data/marketing";
+import { LISTED_SERVICES, SERVICES, getService } from "@/data/marketing";
+import { ServicePriceTag, WebExtrasBanner, WebTierGrid } from "@/components/marketing/PricingSections";
 import { Card, CtaBanner, Faq, PageHero, Section } from "@/components/site/PageParts";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 
@@ -13,13 +14,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  return { title: `${service.name} for Calgary businesses`, description: service.short };
+  return { title: service.name, description: service.short, alternates: { canonical: `/services/${service.slug}` } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const service = getService((await params).slug);
   if (!service) notFound();
-  const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const others = LISTED_SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -36,15 +37,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             Book a free call <ArrowRight className="w-4 h-4" />
           </Link>
           <span className="inline-flex items-center px-6 py-3 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm">
-            From <b className="mx-1">{service.priceFrom}</b> {service.priceNote}
+            <ServicePriceTag slug={service.slug} />
           </span>
         </div>
         <ul className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl">
           {service.benefits.map((b) => (
-            <li key={b} className="flex items-center gap-2 text-sm font-medium"><Check className="w-4 h-4 text-[#008A7E] dark:text-[#00E5D1]" />{b}</li>
+            <li key={b} className="flex items-center gap-2 text-sm font-medium"><Check className="w-4 h-4 text-[#007A70] dark:text-[#00E5D1]" />{b}</li>
           ))}
         </ul>
       </PageHero>
+
+      {service.slug === "websites" && (
+        <Section eyebrow="Packages · CAD" title="Web engineering pricing">
+          <WebTierGrid />
+          <WebExtrasBanner />
+        </Section>
+      )}
 
       <Section eyebrow="What you get" title="Features">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -74,7 +82,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <ul className="flex flex-wrap gap-3">
           {service.goodFor.map((t) => (
             <li key={t} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D5E1E3] dark:border-[#22222C] text-sm">
-              <Check className="w-3.5 h-3.5 text-[#008A7E] dark:text-[#00E5D1]" /> {t}
+              <Check className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" /> {t}
             </li>
           ))}
         </ul>

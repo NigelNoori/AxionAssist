@@ -130,7 +130,7 @@
   }
 }
 
-/* ---------- Axion signature: logo gradient + parallax helpers ---------- */
+/* ---------- Oculon signature: logo gradient + parallax helpers ---------- */
 .text-axion-gradient {
   background: linear-gradient(100deg, #00E5D1 0%, #5CFFF0 45%, #00B8A8 100%);
   -webkit-background-clip: text;
@@ -172,3 +172,9 @@
 .prose-axion table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .prose-axion th, .prose-axion td { border-bottom: 1px solid var(--glass-border); padding: 0.6em 0.5em; text-align: left; }
 .prose-axion strong { font-weight: 600; }
+
+/* ── Languages ─────────────────────────────────────────────── */
+/* Hide the page for a moment while French is applied (see lib/i18n/config.ts). */
+html.i18n-pending body { visibility: hidden; }
+/* Only shown on translated pages (e.g. "the English version governs"). */
+html:not([lang^="fr"]) .i18n-only { display: none; }

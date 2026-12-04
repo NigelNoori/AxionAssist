@@ -1,24 +1,25 @@
 export const SITE = {
-  name: "Axion Assist",
+  name: "Oculon Studio",
+  tagline: "Vision in Motion. Intelligence at Work.",
   url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   description:
-    "Websites and AI assistants for Calgary small businesses: chat, phone and text receptionists, social media replies, Google reviews and online booking.",
-  email: "hello@axiona.com",
+    "Calgary-based studio: custom websites with 3D & motion, and AI agents that answer calls, chats and reviews 24/7. Serving Calgary, Canada and beyond.",
+  email: "hello@oculonstudio.com",
   phone: "(403) 000-0000", // TODO(content): real business number
   location: "Calgary, Alberta",
-  serviceArea: "Calgary, Airdrie, Cochrane, Okotoks, Chestermere & area",
+  serviceArea: "Calgary and area, with clients across Canada and beyond",
   social: {
-    facebook: "https://facebook.com/axionassist",
-    instagram: "https://instagram.com/axionassist",
-    linkedin: "https://www.linkedin.com/company/axionassist",
+    facebook: "https://facebook.com/oculonstudio",
+    instagram: "https://instagram.com/oculonstudio",
+    linkedin: "https://www.linkedin.com/company/oculonstudio",
   },
 } as const;
 
 export const MARKETING_NAV = [
-  { label: "Websites", href: "/services/websites" },
-  { label: "AI Assistants", href: "/services/ai-chatbots" },
-  { label: "Phone & Text", href: "/services/ai-receptionist" },
-  { label: "Reviews", href: "/services/google-reviews" },
+  { label: "Services", href: "/services" },
+  { label: "Web Engineering", href: "/services/websites" },
+  { label: "AI Agents", href: "/services#ai-agents" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ] as const;

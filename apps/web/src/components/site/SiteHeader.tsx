@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { AxionLogo } from "@/components/brand/AxionLogo";
+import { OculonLogo } from "@/components/brand/OculonLogo";
 import { MagneticButton } from "@/components/marketing/MagneticButton";
 import { MARKETING_NAV } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useMarketing } from "./MarketingShell";
 
 export function SiteHeader() {
@@ -42,11 +43,11 @@ export function SiteHeader() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute left-0 right-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#008A7E] via-[#00E5D1] to-[#5CFFF0]"
+        className="absolute start-0 end-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#008A7E] via-[#00E5D1] to-[#5CFFF0]"
       />
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-6">
-        <Link href="/" aria-label="Axion Assist home" className="shrink-0 rounded-lg">
-          <AxionLogo size="md" />
+        <Link href="/" aria-label="Oculon Studio home" className="shrink-0 rounded-lg">
+          <OculonLogo size="md" />
         </Link>
 
         <nav aria-label="Primary" className="hidden xl:flex items-center gap-7 text-[13.5px] font-medium text-slate-600 dark:text-zinc-300">
@@ -62,7 +63,7 @@ export function SiteHeader() {
               {link.label}
               <span
                 aria-hidden="true"
-                className={`absolute left-0 -bottom-0.5 h-[1.5px] w-full origin-left bg-[#008A7E] dark:bg-[#00E5D1] transition-transform duration-200 ${
+                className={`absolute start-0 -bottom-0.5 h-[1.5px] w-full origin-left bg-[#008A7E] dark:bg-[#00E5D1] transition-transform duration-200 ${
                   isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                 }`}
               />
@@ -71,16 +72,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
+          <LanguageSwitcher />
           <ThemeToggle />
           <Link
             href="/login"
-            className="hidden md:inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#008A7E] dark:hover:text-[#00E5D1] transition-colors"
+            className="hidden md:inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#007A70] dark:hover:text-[#00E5D1] transition-colors"
           >
             Client login
           </Link>
-          <MagneticButton variant="outline" size="sm" onClick={() => openQuote()} className="hidden sm:inline-flex">
-            Free Quote
-          </MagneticButton>
+          <div className="hidden sm:block">
+            <MagneticButton variant="outline" size="sm" onClick={() => openQuote()}>
+              Free Quote
+            </MagneticButton>
+          </div>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -100,7 +104,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-2.5 text-[15px] text-slate-700 dark:text-zinc-200 hover:text-[#008A7E] dark:hover:text-[#00E5D1]"
+                className="py-2.5 text-[15px] text-slate-700 dark:text-zinc-200 hover:text-[#007A70] dark:hover:text-[#00E5D1]"
               >
                 {link.label}
               </Link>

@@ -21,7 +21,7 @@ export default async function AgentsPage() {
               <Td className="tabular-nums">{a.handled30d}</Td>
               <Td>{a.attention > 0 ? <Badge tone="new">{a.attention} to review</Badge> : <span className="text-slate-400">—</span>}</Td>
               <Td className="text-slate-500 dark:text-zinc-400">{a.lastActivity}</Td>
-              <Td><Link href={`/admin/agents/${a.id}`} className="text-[#008A7E] dark:text-[#00E5D1] font-medium">Open builder</Link></Td>
+              <Td><Link href={`/admin/agents/${a.id}`} className="text-[#007A70] dark:text-[#00E5D1] font-medium">Open builder</Link></Td>
             </tr>
           ))}
         </Table>

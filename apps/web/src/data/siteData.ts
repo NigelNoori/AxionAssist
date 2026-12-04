@@ -307,7 +307,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "marcus-aether",
     quote:
-      "Axion Assist transformed our launch from a static spec sheet into a real-time 3D showroom that qualifies buyers around the clock. Within ninety days our reservation pipeline more than tripled while our engineering team stayed focused on the vehicle.",
+      "Oculon Studio transformed our launch from a static spec sheet into a real-time 3D showroom that qualifies buyers around the clock. Within ninety days our reservation pipeline more than tripled while our engineering team stayed focused on the vehicle.",
     author: "Marcus Vance",
     role: "Founder & CEO",
     company: "Aether Mobility",
@@ -318,7 +318,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "elena-vanguard",
     quote:
-      "Our partners were skeptical an AI concierge could match the discretion expected by institutional clients. Axion built a private intake agent that handles complex conflict screening in seconds and saves our senior team 18 hours every week.",
+      "Our partners were skeptical an AI concierge could match the discretion expected by institutional clients. Oculon built a private intake agent that handles complex conflict screening in seconds and saves our senior team 18 hours every week.",
     author: "Elena Rostova",
     role: "Managing Partner",
     company: "Vanguard & Sterling LLP",
@@ -340,7 +340,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "devon-pulseflow",
     quote:
-      "Enterprise buyers finally understood our architecture in thirty seconds instead of thirty slides. Pairing the interactive 3D platform preview with Axion's custom AI qualification flow increased qualified enterprise demos by 164%.",
+      "Enterprise buyers finally understood our architecture in thirty seconds instead of thirty slides. Pairing the interactive 3D platform preview with Oculon's custom AI qualification flow increased qualified enterprise demos by 164%.",
     author: "Devon Alverez",
     role: "VP of Growth",
     company: "PulseFlow Telemetry",
@@ -400,7 +400,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
       },
       {
         heading: "Zero-Friction Qualification & CRM Sync",
-        body: "Instead of forcing prospects through twelve-field forms, an Axion AI agent gathers project scope, timeline, and budget naturally in three conversational turns—then writes structured records directly into HubSpot or Salesforce.",
+        body: "Instead of forcing prospects through twelve-field forms, an Oculon AI agent gathers project scope, timeline, and budget naturally in three conversational turns—then writes structured records directly into HubSpot or Salesforce.",
       },
       {
         heading: "Guardrails & Measurable ROI",
@@ -420,7 +420,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     sections: [
       {
         heading: "Compositor-Only Motion Discipline",
-        body: "Every animation on an Axion Assist flagship targets exclusively GPU compositor properties—transform and opacity—avoiding layout thrash completely even during complex scroll sequences.",
+        body: "Every animation on an Oculon Studio flagship targets exclusively GPU compositor properties—transform and opacity—avoiding layout thrash completely even during complex scroll sequences.",
       },
       {
         heading: "Procedural Geometry & Smart Hardware Detection",
