@@ -40,7 +40,7 @@ Axion Assist builds **websites and AI assistants for small businesses in Calgary
 
 | | What it is | Who uses it |
 |---|---|---|
-| **Marketing website** | Services (websites, AI chat, AI phone & text receptionist, Google reviews, local marketing), simple packages, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
+| **Marketing website** | Services (websites, AI chat, AI phone & text receptionist, AI social media assistant, Google reviews, local marketing), simple packages, blog, contact, and a live AI assistant that answers questions and books a free call. | Calgary business owners |
 | **Client dashboard** (`/dashboard`) | One place for the owner to see what their website and assistants did: inbox of calls/texts/chats/forms/reviews, leads & bookings, review replies, assistant on/off, website progress, business info, requests, billing. | Each client business |
 | **Admin panel** (`/admin`) | The Axion team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients — and (master admin only) revenue, team access, audit log, settings. | The Axion team (2 roles) |
 
@@ -200,7 +200,7 @@ Rules: new passwords need 12+ characters with a letter and a number, can't conta
 |---|---|
 | `/` | Home: 3D scroll-story hero + sections |
 | `/services` | Services overview |
-| `/services/websites` · `/ai-chatbots` · `/ai-receptionist` · `/google-reviews` · `/local-marketing` | Service pages |
+| `/services/websites` · `/ai-chatbots` · `/ai-receptionist` · `/google-reviews` · `/social-media` · `/local-marketing` | Service pages |
 | `/pricing` | Packages, add-ons, FAQ |
 | `/about` | About us |
 | `/blog` + 3 posts | MDX blog |
@@ -468,6 +468,7 @@ Full guide: **[docs/VPS_SETUP.md](docs/VPS_SETUP.md)** · Restores: **[docs/REST
 
 - [ ] Replace client-dashboard and admin sample data with database queries (inbox, bookings, reviews, builds, requests)
 - [ ] Phone & SMS provider (e.g. Twilio) for the AI receptionist and missed-call text back
+- [ ] Meta (Facebook & Instagram) app + Graph API access for the AI social media assistant
 - [ ] Google Business Profile API for review sync and posting replies
 - [ ] Google Calendar booking integration
 - [ ] Real prices, phone number, testimonials and case studies on the website
