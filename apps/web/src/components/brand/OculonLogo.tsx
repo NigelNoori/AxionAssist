@@ -3,7 +3,8 @@
  *
  * Vector version of the official logo: a camera iris inside an "eye" lens,
  * crossed by orbit paths and framed by a ring with crosshair ticks, in cyan
- * and slate on a deep navy tile.
+ * and slate. The background is transparent, so it sits on any surface; the
+ * navy tile from the original artwork is opt-in (`tile`) for app icons.
  *
  * Two levels of detail:
  *  - "full"   — the complete artwork, used at 64 px and up.
@@ -46,7 +47,6 @@ function FullArt({ tile }: { tile: boolean }) {
       </g>
       <path d="M-194 0A235.5 235.5 0 0 1 194 0A235.5 235.5 0 0 1 -194 0Z" fill="none" stroke={CYAN} strokeWidth="2.4" />
       <circle r="194" fill="none" stroke={CYAN} strokeWidth="4.4" />
-      <circle r="101" fill={BG} />
       <path
         d="M55.1 14.8Q77.0 -29.9 76.6 -65.8M14.8 55.1Q64.4 51.8 95.3 33.5M-40.3 40.3Q-12.7 81.6 18.7 99.3M-55.1 -14.8Q-77.0 29.9 -76.6 65.8M-14.8 -55.1Q-64.4 -51.8 -95.3 -33.5M40.3 -40.3Q12.7 -81.6 -18.7 -99.3"
         fill="none"
@@ -55,7 +55,7 @@ function FullArt({ tile }: { tile: boolean }) {
         strokeLinecap="round"
       />
       <circle r="101" fill="none" stroke={CYAN} strokeWidth="6.5" />
-      <circle r="57" fill={BG} stroke={MIST} strokeWidth="5" />
+      <circle r="57" fill="none" stroke={MIST} strokeWidth="5" />
       <circle r="12.5" fill={CYAN} />
       <g fill={SLATE}>
         <circle cy="-112" r="5.5" />
@@ -73,7 +73,7 @@ function SimpleArt({ tile }: { tile: boolean }) {
       {tile && TILE}
       <path d="M-188 0A235.5 235.5 0 0 1 188 0A235.5 235.5 0 0 1 -188 0Z" fill="none" stroke={SLATE} strokeWidth="12" />
       <circle r="188" fill="none" stroke={CYAN} strokeWidth="20" />
-      <circle r="104" fill={BG} stroke={CYAN} strokeWidth="22" />
+      <circle r="104" fill="none" stroke={CYAN} strokeWidth="22" />
       <circle r="50" fill="none" stroke={MIST} strokeWidth="16" />
       <circle r="20" fill={CYAN} />
     </>
@@ -86,13 +86,13 @@ type MarkProps = {
   className?: string;
   /** Accessible name. Pass "" when the mark sits next to visible brand text. */
   title?: string;
-  /** Leave out the navy tile. Only for surfaces that are already dark. */
-  bare?: boolean;
+  /** Put the mark on the navy tile from the original artwork (app icons). Off by default: transparent. */
+  tile?: boolean;
   detail?: "auto" | "full" | "simple";
 };
 
 /** The Oculon logo mark. */
-export function OculonMark({ size = 40, className = "", title = BRAND_NAME, bare = false, detail = "auto" }: MarkProps) {
+export function OculonMark({ size = 40, className = "", title = BRAND_NAME, tile = false, detail = "auto" }: MarkProps) {
   const full = detail === "full" || (detail === "auto" && size >= 64);
   return (
     <svg
@@ -105,7 +105,7 @@ export function OculonMark({ size = 40, className = "", title = BRAND_NAME, bare
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      {full ? <FullArt tile={!bare} /> : <SimpleArt tile={!bare} />}
+      {full ? <FullArt tile={tile} /> : <SimpleArt tile={tile} />}
     </svg>
   );
 }
