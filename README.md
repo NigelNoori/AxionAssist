@@ -139,23 +139,37 @@ Also: **Leads & bookings**, **Requests & help** (send a change request, see stat
 
 Sign in at **`/admin/login`** with email + password. There are two admins:
 
-| | Ni Admin (Nigel) | Om Admin (Omid) |
-|---|---|---|
-| Overview, client requests, meetings & bookings | ✅ | ✅ |
-| Builds & progress, AI agents (builder, tests, logs) | ✅ | ✅ |
-| Sales leads, marketing, clients (with revenue) | ✅ | ✅ |
-| Billing & revenue, settings | ✅ | ✅ |
-| Team & access, audit log | ✅ | ❌ |
+Both admins sign in the same way and see the same panel, with the same look and a "Welcome back, <name>" greeting. The only differences are the rows marked ❌ below.
 
-| Agents admin overview | Agent builder |
+| Access | Ni Admin (Nigel) | Om Admin (Omid) |
+|---|:---:|:---:|
+| Overview | ✅ | ✅ |
+| Client requests | ✅ | ✅ |
+| Meetings & bookings (calendar, RSVP, block days) | ✅ | ✅ |
+| Builds & progress | ✅ | ✅ |
+| AI agents (builder, tests, logs) | ✅ | ✅ |
+| Sales leads | ✅ | ✅ |
+| Marketing | ✅ | ✅ |
+| Clients (with revenue) and the client logins list | ✅ | ✅ |
+| Billing & revenue | ✅ | ✅ |
+| Settings | ✅ | ✅ |
+| Own profile: change name and password | ✅ | ✅ |
+| Team & access page | ✅ | ❌ |
+| Audit log | ✅ | ❌ |
+| Reset someone's password (temporary password) | ✅ | ❌ |
+| Change someone's sign-in email | ✅ | ❌ |
+
+Omid's menu simply doesn't show the ❌ items, and the app doesn't list his limits to him. If he opens one of those pages by URL, he's sent back to the overview, and the server refuses the reset and email-change actions for him.
+
+| Om Admin overview | Agent builder |
 |---|---|
-| <img src="docs/screenshots/32-admin-agents.jpg" alt="Agents admin overview" /> | <img src="docs/screenshots/33-agent-builder.jpg" alt="Agent builder" /> |
+| <img src="docs/screenshots/32-admin-agents.jpg" alt="Om Admin overview" /> | <img src="docs/screenshots/33-agent-builder.jpg" alt="Agent builder" /> |
 
-| Master admin overview | Builds board |
+| Ni Admin overview | Builds board |
 |---|---|
-| <img src="docs/screenshots/31-admin-master.jpg" alt="Master admin overview" /> | <img src="docs/screenshots/34-builds.jpg" alt="Builds board" /> |
+| <img src="docs/screenshots/31-admin-master.jpg" alt="Ni Admin overview" /> | <img src="docs/screenshots/34-builds.jpg" alt="Builds board" /> |
 
-| Client requests | Billing & revenue (master only) |
+| Client requests | Billing & revenue |
 |---|---|
 | <img src="docs/screenshots/36-requests.jpg" alt="Client requests" /> | <img src="docs/screenshots/35-admin-billing.jpg" alt="Admin billing" /> |
 
