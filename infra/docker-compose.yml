@@ -17,6 +17,14 @@ services:
 
   web:
     image: ${WEB_IMAGE:-ghcr.io/nigelnoori/axion-web:latest}
+    # Built on the server from the code in /opt/oculon (no registry login needed).
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: https://${DOMAIN}
+        NEXT_PUBLIC_CAL_LINK: ${NEXT_PUBLIC_CAL_LINK:-}
+    pull_policy: build
     restart: unless-stopped
     env_file: .env
     environment:
@@ -34,6 +42,8 @@ services:
 
   agents:
     image: ${AGENTS_IMAGE:-ghcr.io/nigelnoori/axion-agents:latest}
+    build: ../apps/agents
+    pull_policy: build
     restart: unless-stopped
     env_file: .env
     environment:
@@ -55,6 +65,9 @@ services:
       PGBACKREST_REPO1_S3_KEY: ${BACKUP_S3_KEY}
       PGBACKREST_REPO1_S3_KEY_SECRET: ${BACKUP_S3_SECRET}
       PGBACKREST_REPO1_CIPHER_PASS: ${BACKUP_ENCRYPTION_PASSPHRASE}
+      PGBACKREST_REPO1_S3_BUCKET: ${BACKUP_S3_BUCKET}
+      PGBACKREST_REPO1_S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-s3.ca-east-006.backblazeb2.com}
+      PGBACKREST_REPO1_S3_REGION: ${BACKUP_S3_REGION:-ca-east-006}
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./pgbackrest/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro

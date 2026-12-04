@@ -1,7 +1,7 @@
 # Deploying Oculon Studio to your own VPS
 
 Target: **one Ubuntu 24.04 LTS VPS in a Canadian data centre** (e.g. OVHcloud Beauharnois, DigitalOcean/Vultr Toronto).
-Start with **4 vCPU · 16 GB RAM · 160 GB+ NVMe**. Everything runs in Docker; only Caddy is exposed to the internet.
+Start with **4 vCPU · 8 GB RAM · 160 GB disk** (plenty for launch; resize to 16 GB later if needed). Everything runs in Docker; only Caddy is exposed to the internet.
 
 ```
 Internet ─▶ Caddy (80/443, HTTPS) ─▶ web (Next.js) ─▶ PgBouncer ─▶ Postgres + pgvector
@@ -10,55 +10,60 @@ Internet ─▶ Caddy (80/443, HTTPS) ─▶ web (Next.js) ─▶ PgBouncer ─�
 Postgres WAL + nightly backups ─▶ pgBackRest ─▶ Backblaze B2 / Cloudflare R2 (off-site, encrypted)
 ```
 
-## 1. Harden the server (once)
+## Before you start
+
+You need:
+- **A server**: Ubuntu 24.04, Canadian data centre (e.g. DigitalOcean Toronto), 4 vCPU / 8 GB RAM or more.
+- **DNS**: at your domain registrar, two **A records** pointing to the server's IP: `@` (oculonstudio.com) and `www`.
+- **Backblaze B2** (backups): a private bucket in the Toronto region (`ca-east-006`) and an application key for it.
+- **Resend** (email): add the domain, add the DNS records Resend shows, create an API key.
+- Optional: an **Anthropic API key** for the website chat.
+
+## 1. Prepare the server (as root, once)
+
+Open the server's console (DigitalOcean: Droplet → Access → Launch Droplet Console) and paste:
 
 ```bash
-adduser deploy && usermod -aG sudo deploy
-# copy your SSH key to /home/deploy/.ssh/authorized_keys, then in /etc/ssh/sshd_config:
-#   PasswordAuthentication no
-#   PermitRootLogin no
-sudo systemctl restart ssh
-sudo apt update && sudo apt install -y ufw fail2ban unattended-upgrades
-sudo ufw default deny incoming && sudo ufw allow OpenSSH && sudo ufw allow 80 && sudo ufw allow 443/tcp && sudo ufw allow 443/udp
-sudo ufw enable
-sudo dpkg-reconfigure -plow unattended-upgrades
-curl -fsSL https://get.docker.com | sh && sudo usermod -aG docker deploy
+curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | bash
 ```
 
-> Docker publishes ports past UFW. That's why only Caddy has `ports:` in `infra/docker-compose.yml`; Postgres, PgBouncer and Redis are reachable **only** on the internal Docker network.
+It updates the system, turns on automatic security updates, adds swap, installs Docker, creates the `deploy` user,
+opens only SSH/HTTP/HTTPS, turns off password and root SSH logins, downloads the code to `/opt/oculon`, and prints
+the values for GitHub (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`). Add those as repository **secrets** in
+GitHub → Settings → Secrets and variables → Actions.
 
-## 2. Get the code and secrets
+## 2. Settings (as deploy, once)
 
 ```bash
-sudo mkdir -p /opt/axion && sudo chown deploy /opt/axion
-git clone https://github.com/NigelNoori/AxionAssist.git /opt/axion
-cd /opt/axion/infra
-cp .env.example .env && cat ../.env.example >> .env   # fill every value
-chmod 600 .env
+su - deploy
+cd /opt/oculon/infra && ./scripts/setup-env.sh
 ```
 
-Point your domain's **A/AAAA** records at the VPS IP before starting (Caddy needs them to issue certificates).
+Generates every password and key, asks for Resend, Anthropic and Backblaze, and writes `infra/.env` (private, never
+committed). **Save the backup passphrase it prints in your password manager.**
 
-## 3. Start
+## 3. First start (as deploy, once)
 
 ```bash
-docker compose up -d --build
-./scripts/backup-init.sh        # creates the pgBackRest stanza + first full backup
-docker compose run --rm -e DATABASE_DIRECT_URL="postgresql://axion:$POSTGRES_PASSWORD@postgres:5432/axion" web node packages/db/migrate.mjs
-curl https://YOUR_DOMAIN/api/health
+./scripts/first-start.sh
 ```
 
-Create the two admin logins (Ni Admin and Om Admin):
+Checks the domain points here, builds and starts everything, creates the database tables, asks for the two admin
+passwords, starts nightly backups, and confirms `https://oculonstudio.com` is live (HTTPS certificates are automatic).
 
-```bash
-docker compose exec web sh -c 'cd packages/db && ADMIN_MASTER_EMAIL=nigel@oculonstudio.com ADMIN_MASTER_PASSWORD=... ADMIN_AGENTS_EMAIL=omid@oculonstudio.com ADMIN_AGENTS_PASSWORD=... node scripts/seed-admins.mjs'
-```
+Then in GitHub → Settings → Secrets and variables → Actions → **Variables**, add `DEPLOY_ENABLED` = `true`. From
+then on every push to `main` deploys automatically (`infra/scripts/deploy.sh`: update code → build → migrate →
+restart → health check).
+
+> Docker publishes ports past UFW. That's why only Caddy has `ports:` in `infra/docker-compose.yml`; Postgres,
+> PgBouncer and Redis are reachable **only** on the internal Docker network.
 
 ## 4. Backups (required)
 
-```bash
-crontab -e
-15 3 * * *  /opt/axion/infra/scripts/backup.sh >> /var/log/axion-backup.log 2>&1
+`first-start.sh` adds the nightly job (03:15) for you:
+
+```
+15 3 * * *  /opt/oculon/infra/scripts/backup.sh >> /var/log/oculon-backup.log 2>&1
 ```
 
 - WAL is archived continuously (`archive_timeout = 60s`) → point-in-time recovery.
@@ -73,9 +78,9 @@ crontab -e
 
 ## 6. CI/CD
 
-`.github/workflows/deploy.yml` builds the web and agents images, pushes them to GHCR, then SSHes into the VPS and runs `infra/scripts/deploy.sh` (pull → migrate → restart → health check).
+`.github/workflows/deploy.yml` test-builds the web and agents images (pushed to GHCR), then — once `DEPLOY_ENABLED` is `true` — SSHes into the VPS and runs `infra/scripts/deploy.sh`, which rebuilds on the server from `main` (no registry login needed).
 
-Set these repository secrets: `VPS_HOST`, `VPS_USER` (deploy), `VPS_SSH_KEY` (a deploy-only key). Make the GHCR packages private and run `docker login ghcr.io` once on the VPS with a read-only token.
+Repository secrets: `VPS_HOST`, `VPS_USER` (deploy), `VPS_SSH_KEY` (printed by `bootstrap.sh`). Repository variable: `DEPLOY_ENABLED=true`.
 
 ## 7. Scaling later
 

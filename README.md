@@ -455,7 +455,7 @@ Never commit real `.env` files; `.gitignore` already blocks them.
 Target: **Ubuntu 24.04 LTS in a Canadian data centre** (e.g. OVHcloud Beauharnois, DigitalOcean/Vultr Toronto), starting at **4 vCPU · 16 GB RAM · NVMe**.
 
 1. Harden the server (SSH keys only, UFW firewall, Fail2ban, automatic updates) and install Docker.
-2. Clone to `/opt/axion` and fill in `infra/.env`.
+2. Run the three setup scripts in `docs/VPS_SETUP.md` (bootstrap → setup-env → first-start).
 3. Run `docker compose up -d --build`, then `./scripts/backup-init.sh` and the migrations.
 4. Add the nightly backup cron job.
 5. Push to `main` → GitHub Actions builds the images, deploys over SSH and runs a health check.
