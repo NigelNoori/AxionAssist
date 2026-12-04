@@ -139,7 +139,7 @@ Also: **Leads & bookings**, **Requests & help** (send a change request, see stat
 
 Sign in at **`/admin/login`** with email + password. There are two admins:
 
-Both admins sign in the same way and see the same panel, with the same look and a "Welcome back, <name>" greeting. The only differences are the rows marked ❌ below.
+Both admins sign in the same way and have the same access to everything, with a "Welcome back, <name>" greeting.
 
 | Access | Ni Admin (Nigel) | Om Admin (Omid) |
 |---|:---:|:---:|
@@ -154,12 +154,10 @@ Both admins sign in the same way and see the same panel, with the same look and 
 | Billing & revenue | ✅ | ✅ |
 | Settings | ✅ | ✅ |
 | Own profile: change name and password | ✅ | ✅ |
-| Team & access page | ✅ | ❌ |
-| Audit log | ✅ | ❌ |
-| Reset someone's password (temporary password) | ✅ | ❌ |
-| Change someone's sign-in email | ✅ | ❌ |
-
-Omid's menu simply doesn't show the ❌ items, and the app doesn't list his limits to him. If he opens one of those pages by URL, he's sent back to the overview, and the server refuses the reset and email-change actions for him.
+| Team & access page | ✅ | ✅ |
+| Audit log | ✅ | ✅ |
+| Reset someone's password (temporary password) | ✅ | ✅ |
+| Change someone's sign-in email | ✅ | ✅ |
 
 | Om Admin overview | Agent builder |
 |---|---|
@@ -198,7 +196,7 @@ Needs migration `0005_accounts_passwords` (`pnpm db:migrate`).
 |---|---|
 | **Clients** (`/dashboard/settings`) | Edit name, alert phone, business details (owners only), alert preferences; change password |
 | **Both admins** (`/admin/profile`) | Edit their own name; change their own password |
-| **Nigel only** (Team page, Clients → Client logins) | Reset anyone's password to a one-time temporary password (they must pick a new one at next sign-in); change anyone's sign-in email |
+| **Both admins** (Team page, Clients → Client logins) | Reset anyone's password to a one-time temporary password (they must pick a new one at next sign-in); change anyone's sign-in email |
 | **Anyone** | `/forgot-password` emails a 1-hour, single-use reset link (needs `EMAIL_*` configured) |
 
 Rules: new passwords need 12+ characters with a letter and a number, can't contain the email name, and can't repeat the current one. Changing or resetting a password signs that person out everywhere else (cookie `iat` vs `users.password_changed_at`, and Auth.js sessions are deleted). Admins defined only in env vars (no database) can't be edited from the panel.
@@ -237,7 +235,7 @@ Rules: new passwords need 12+ characters with a letter and a number, can't conta
 <details>
 <summary><b>Admin</b></summary>
 
-`/admin/login` · `/admin` · `/requests` · `/meetings` · `/builds` · `/agents` · `/agents/[id]` · `/leads` · `/marketing` · `/clients` · `/billing` · `/settings` · `/profile` · Nigel only: `/team` · `/audit`
+`/admin/login` · `/admin` · `/requests` · `/meetings` · `/builds` · `/agents` · `/agents/[id]` · `/leads` · `/marketing` · `/clients` · `/billing` · `/settings` · `/profile` · `/team` · `/audit`
 
 </details>
 
