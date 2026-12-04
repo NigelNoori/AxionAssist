@@ -237,7 +237,7 @@ Rules: new passwords need 12+ characters with a letter and a number, can't conta
 <details>
 <summary><b>Admin</b></summary>
 
-`/admin/login` · `/admin` · `/requests` · `/meetings` · `/builds` · `/agents` · `/agents/[id]` · `/leads` · `/marketing` · `/clients` · master only: `/billing` · `/team` · `/audit` · `/settings`
+`/admin/login` · `/admin` · `/requests` · `/meetings` · `/builds` · `/agents` · `/agents/[id]` · `/leads` · `/marketing` · `/clients` · `/billing` · `/settings` · `/profile` · Nigel only: `/team` · `/audit`
 
 </details>
 
