@@ -27,7 +27,7 @@ You need:
 Open the server's terminal (Google Cloud: VM instances → **SSH**; DigitalOcean: Droplet → Access → Launch Droplet Console) and paste:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/NigelNoori/OculonStudio/main/infra/scripts/bootstrap.sh | sudo bash
 ```
 
 It updates the system, turns on automatic security updates, adds swap, installs Docker, creates the `deploy` user,

@@ -2,7 +2,7 @@
 # Step 1 of 3 — prepare a fresh Ubuntu 24.04 or Debian 12 server. Run ONCE as root,
 # or with sudo (Google Cloud "SSH" button, DigitalOcean console, ...):
 #
-#   curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/NigelNoori/OculonStudio/main/infra/scripts/bootstrap.sh | sudo bash
 #
 # It: updates the system, turns on automatic security updates, adds swap,
 # installs Docker, creates the "deploy" user, sets up the firewall (only SSH,
@@ -69,7 +69,11 @@ systemctl restart ssh || systemctl restart sshd
 
 echo "==> Code"
 if [ ! -d /opt/oculon/.git ]; then
-  git clone https://github.com/NigelNoori/AxionAssist.git /opt/oculon
+  git clone https://github.com/NigelNoori/OculonStudio.git /opt/oculon
+else
+  # Repo was renamed from AxionAssist: point an existing copy at the new address.
+  git -C /opt/oculon remote set-url origin https://github.com/NigelNoori/OculonStudio.git
+  git -C /opt/oculon pull --ff-only || true
 fi
 chown -R deploy:deploy /opt/oculon
 
@@ -79,7 +83,7 @@ cat <<EOF
 ────────────────────────────────────────────────────────────────────
  Server ready.  IP address: ${IP}
 
- 1) In GitHub → AxionAssist → Settings → Secrets and variables → Actions,
+ 1) In GitHub → OculonStudio → Settings → Secrets and variables → Actions,
     add these repository SECRETS:
       VPS_HOST     ${IP}
       VPS_USER     deploy

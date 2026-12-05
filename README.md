@@ -397,8 +397,8 @@ axion-assist/
 **Requirements:** Node.js 22+, pnpm 10+, and Docker (only to run Postgres and Redis locally). Python 3.13 is needed only if you work on `apps/agents`.
 
 ```bash
-git clone https://github.com/NigelNoori/AxionAssist.git
-cd AxionAssist
+git clone https://github.com/NigelNoori/OculonStudio.git
+cd OculonStudio
 pnpm install
 pnpm dev            # → http://localhost:3000  (demo mode, no keys needed)
 ```
