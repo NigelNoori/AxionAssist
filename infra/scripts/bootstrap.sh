@@ -25,7 +25,8 @@ fi
 
 echo "==> Updating the system"
 apt-get update -y && apt-get upgrade -y
-apt-get install -y ufw fail2ban unattended-upgrades git curl openssl
+apt-get install -y ufw fail2ban unattended-upgrades git curl openssl cron
+systemctl enable --now cron
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
 echo "==> Swap (helps while the site is being built)"
