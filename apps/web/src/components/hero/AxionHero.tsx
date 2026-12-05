@@ -397,7 +397,7 @@ function HeroIntro({ onQuote, onAi }: { onQuote: () => void; onAi: () => void })
       <div className="hidden sm:flex pt-5 border-t border-[#D5E1E3] dark:border-[#22222C] flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#0B1215] dark:text-zinc-200">
         <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Live in 2–3 weeks</span>
         <span className="inline-flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Answers 24/7</span>
-        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Data hosted in Canada</span>
+        <span className="inline-flex items-center gap-1.5"><LineChart className="w-3.5 h-3.5 text-[#007A70] dark:text-[#00E5D1]" />Encrypted &amp; backed up</span>
       </div>
     </motion.div>
   );
