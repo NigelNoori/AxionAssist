@@ -13,7 +13,10 @@ Postgres WAL + nightly backups ─▶ pgBackRest ─▶ Backblaze B2 / Cloudflar
 ## Before you start
 
 You need:
-- **A server**: Ubuntu 24.04, Canadian data centre (e.g. DigitalOcean Toronto), 4 vCPU / 8 GB RAM or more.
+- **A server**: Ubuntu 24.04 (or Debian 12), Canadian data centre, 8 GB RAM, 50 GB+ disk, **static IP**.
+  - Google Cloud: region `northamerica-northeast2` (Toronto) or `-northeast1` (Montréal), machine `e2-standard-2`,
+    boot disk 50 GB, tick **Allow HTTP traffic** and **Allow HTTPS traffic**, and under VPC network → IP addresses
+    **reserve** (promote) the VM's external IP so it never changes.
 - **DNS**: at your domain registrar, two **A records** pointing to the server's IP: `@` (oculonstudio.com) and `www`.
 - **Backblaze B2** (backups): a private bucket in the Toronto region (`ca-east-006`) and an application key for it.
 - **Resend** (email): add the domain, add the DNS records Resend shows, create an API key.
@@ -21,10 +24,10 @@ You need:
 
 ## 1. Prepare the server (as root, once)
 
-Open the server's console (DigitalOcean: Droplet → Access → Launch Droplet Console) and paste:
+Open the server's terminal (Google Cloud: VM instances → **SSH**; DigitalOcean: Droplet → Access → Launch Droplet Console) and paste:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | sudo bash
 ```
 
 It updates the system, turns on automatic security updates, adds swap, installs Docker, creates the `deploy` user,
@@ -35,7 +38,7 @@ GitHub → Settings → Secrets and variables → Actions.
 ## 2. Settings (as deploy, once)
 
 ```bash
-su - deploy
+sudo -iu deploy
 cd /opt/oculon/infra && ./scripts/setup-env.sh
 ```
 

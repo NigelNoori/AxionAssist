@@ -1,16 +1,27 @@
 #!/usr/bin/env bash
-# Step 1 of 3 — prepare a fresh Ubuntu 24.04 server. Run ONCE, as root
-# (e.g. in your provider's browser console):
+# Step 1 of 3 — prepare a fresh Ubuntu 24.04 or Debian 12 server. Run ONCE as root,
+# or with sudo (Google Cloud "SSH" button, DigitalOcean console, ...):
 #
-#   curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/NigelNoori/AxionAssist/main/infra/scripts/bootstrap.sh | sudo bash
 #
 # It: updates the system, turns on automatic security updates, adds swap,
 # installs Docker, creates the "deploy" user, sets up the firewall (only SSH,
 # HTTP and HTTPS open), creates the key GitHub uses to deploy, and downloads
 # the code to /opt/oculon. Safe to run again.
 set -euo pipefail
-[ "$(id -u)" = 0 ] || { echo "Please run as root."; exit 1; }
+[ "$(id -u)" = 0 ] || { echo "Please run with sudo:  curl ... | sudo bash"; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
+
+. /etc/os-release
+case "$ID" in ubuntu|debian) ;; *) echo "This script supports Ubuntu or Debian (found: $PRETTY_NAME)."; exit 1;; esac
+DISK_GB=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
+MEM_GB=$(awk '/MemTotal/{printf "%d", $2/1024/1024 + 0.5}' /proc/meminfo)
+if [ "$DISK_GB" -lt 25 ]; then
+  echo "Only ${DISK_GB} GB free on the disk. The site needs at least 30 GB (50 GB+ recommended)."
+  echo "Increase the boot disk size in your cloud console, restart the server, then run this again."
+  exit 1
+fi
+[ "$MEM_GB" -lt 4 ] && echo "Note: only ${MEM_GB} GB RAM. 8 GB is recommended; 4 GB swap will be added to help."
 
 echo "==> Updating the system"
 apt-get update -y && apt-get upgrade -y
@@ -48,7 +59,7 @@ ufw default allow outgoing >/dev/null
 ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw allow 443/udp >/dev/null
 ufw --force enable >/dev/null
 
-echo "==> SSH: keys only, no root login (your provider's browser console still works)"
+echo "==> SSH: keys only, no root login (your cloud provider's browser SSH/console still works)"
 cat > /etc/ssh/sshd_config.d/99-oculon.conf <<'EOF'
 PasswordAuthentication no
 KbdInteractiveAuthentication no
@@ -77,7 +88,7 @@ cat <<EOF
 $(cat /home/deploy/.ssh/github_deploy)
 
  2) Next, run step 2:
-      su - deploy
+      sudo -iu deploy
       cd /opt/oculon/infra && ./scripts/setup-env.sh
 ────────────────────────────────────────────────────────────────────
 EOF
