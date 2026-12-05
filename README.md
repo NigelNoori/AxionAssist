@@ -8,7 +8,7 @@
 
 **Websites and AI assistants (chat, phone & text, Google reviews) for Calgary small businesses — plus a client dashboard and a team admin panel.**
 
-Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQL + pgvector · Claude / Gemini / GPT · FastAPI · Docker on a Canadian VPS
+Next.js 16 · React 19 · TypeScript · Three.js · Tailwind CSS v4 · PostgreSQL + pgvector · Claude / Gemini / GPT · FastAPI · Docker on a Google Cloud VM
 
 <img src="docs/screenshots/01-hero.jpg" width="720" alt="Oculon Studio home page" />
 
@@ -46,7 +46,7 @@ Oculon Studio builds **websites and AI assistants for small businesses in Calgar
 | **Client dashboard** (`/dashboard`) | One place for the owner to see what their website and assistants did: inbox of calls/texts/chats/forms/reviews, leads & bookings, review replies, assistant on/off, website progress, business info, requests, billing. | Each client business |
 | **Admin panel** (`/admin`) | The Oculon team's workspace: client requests, meetings, build progress, AI agent builder + logs, sales leads, marketing, clients, billing & revenue, settings. | The Oculon team (2 admins) |
 
-Everything runs on **one VPS in Canada** (Docker Compose), so customer data stays in Canada.
+Everything runs on **one Google Cloud VM** (Docker Compose, United States region) with encrypted nightly backups to Backblaze B2 in Toronto.
 
 > **Demo mode:** with no database or client auth configured, `/dashboard` shows an example business (“Bow River Plumbing & Heating”) and `/admin` shows sample clients. The admin panel **always** requires its password login. All names and numbers in screenshots are fictional.
 
