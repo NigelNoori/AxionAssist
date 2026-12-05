@@ -132,7 +132,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 pt-6 border-t border-[#D5E1E3] dark:border-[#22222C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-zinc-500">
-          <div>© {new Date().getFullYear()} Oculon Studio. All rights reserved. Data hosted in Canada.</div>
+          <div>© {new Date().getFullYear()} Oculon Studio. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Privacy</Link>
             <Link href="/terms" className="hover:text-[#0B1215] dark:hover:text-zinc-200">Terms</Link>

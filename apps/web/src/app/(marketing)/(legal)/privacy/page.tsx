@@ -69,6 +69,7 @@ export default function PrivacyPage() {
       <h2>5. Data Isolation, Security &amp; Retention</h2>
       <ul>
         <li><strong>Multi-Tenant Isolation:</strong> Each business client&rsquo;s data is logically isolated at the database level using PostgreSQL Row-Level Security (RLS).</li>
+        <li><strong>Storage Location:</strong> Our servers are hosted by Google Cloud in the United States. Personal information may therefore be stored and processed outside Canada, where it may be subject to the laws of that country, including lawful access by its courts, law enforcement and national security authorities.</li>
         <li><strong>Encryption:</strong> Data is encrypted in transit via HTTPS/TLS, and stored integration credentials are encrypted at rest using AES-256-GCM.</li>
         <li><strong>Retention:</strong> We retain personal information only as long as necessary to deliver our services, maintain booking and opt-out compliance records, or meet legal requirements. Upon request or account termination, personal data is deleted or anonymized in accordance with applicable law.</li>
       </ul>

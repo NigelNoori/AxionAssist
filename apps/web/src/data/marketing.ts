@@ -48,7 +48,7 @@ export const SERVICES: Service[] = [
       { title: "Custom design", body: "Your brand, your photos, your services — no cookie-cutter template." },
       { title: "Local SEO setup", body: "Page titles, Google Business Profile link, map, service areas (Calgary, Airdrie, Okotoks, Cochrane…)." },
       { title: "Online booking & forms", body: "Let customers book, request a quote or call with one tap." },
-      { title: "Fast & secure", body: "Hosted in Canada with HTTPS, backups and updates included." },
+      { title: "Fast & secure", body: "Secure hosting with HTTPS, daily backups and updates included." },
       { title: "Easy updates", body: "Ask for changes from your dashboard — we handle them." },
       { title: "Optional 3D & motion", body: "Want something that stands out? We can add animation and 3D product views." },
     ],
@@ -359,7 +359,7 @@ export const PRICING_FAQS = [
   { q: "Why are prices shown as a range?", a: "Website prices depend on the number of pages and how much custom design, motion and 3D you need. After a free discovery call you get a fixed quote — no surprises." },
   { q: "Can I start small and add later?", a: "Yes. Start with a website or a single AI agent and add more later." },
   { q: "What if I already have a website?", a: "Any AI agent can be added to your current site, or we can redesign it." },
-  { q: "Where is my data stored?", a: "On servers in Canada. AI requests are processed by trusted AI providers under agreements that don't let them train on your data." },
+  { q: "Where is my data stored?", a: "On secure Google Cloud servers in the United States, with encrypted connections and encrypted daily backups. We never sell your data. AI requests are processed by trusted AI providers under agreements that don't let them train on your data." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -377,7 +377,7 @@ export const WHY_US = [
   { title: "Calgary-based, remote-friendly", body: "We meet in person in Calgary or on video anywhere, know the local market, and answer the phone." },
   { title: "Built for small business", body: "Clear prices, no long contracts, and tools that save you time every week." },
   { title: "You stay in control", body: "See every call, chat, lead and review in one simple dashboard." },
-  { title: "Your data stays in Canada", body: "Hosted on Canadian servers, with privacy built in." },
+  { title: "Your data is protected", body: "Encrypted, backed up daily and never sold or used for marketing." },
 ];
 
 export const PROCESS = [

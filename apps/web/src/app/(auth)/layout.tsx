@@ -18,7 +18,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </h2>
           <p className="mt-4 text-zinc-400 max-w-md">Your Oculon Studio dashboard shows what your AI assistants handled, your new leads and bookings, your Google reviews and your website project.</p>
         </div>
-        <p className="relative font-mono text-xs text-zinc-500">Data hosted in Canada</p>
+        <p className="relative font-mono text-xs text-zinc-500">Encrypted &amp; backed up daily</p>
       </aside>
       <main className="relative flex flex-col">
         <div className="flex items-center justify-between p-6">
